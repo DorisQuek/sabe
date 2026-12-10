@@ -152,6 +152,21 @@ button.mo[aria-pressed=true]{background:var(--ink);color:var(--bg)}button.mo[ari
 .tip.on{opacity:1}
 .tip b{display:block;font:500 13px/1.5 Geist,"Helvetica Neue",Arial,sans-serif;color:#e9e8e3}.tip i{display:block;font:400 13px/1.5 Geist,"Helvetica Neue",Arial,sans-serif;font-style:normal;color:#c9c8c2}.tip span{display:block;color:#a9a8a2}.tip div+div{margin-top:8px}
 body.home #foot{display:none}
+/* Zoomable map (MapLibre + MapTiler). Drawn over the SVG map once it has loaded; without a key the SVG map stays. */
+.glmap{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;background:#121212}
+.glmap.on{opacity:1}
+.gd{width:22px;height:22px;padding:0;margin:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;outline:none}
+.gd::before{content:"";width:6px;height:6px;border-radius:50%;background:#d9d8d2;transition:background .25s}
+.gd::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;border:1px solid #e9e8e3;opacity:0;transition:opacity .25s}
+.gd.on::after,.gd:focus-visible::after{opacity:1}
+.mapv.hov .gd:not(.on):not(:focus-visible)::before{background:#6b6a65}
+.mapv .maplibregl-ctrl-bottom-right{right:calc(var(--m) - 10px);bottom:14px}
+.mapv .maplibregl-ctrl-group{background:rgba(27,27,26,.85);border:1px solid #2c2c29;box-shadow:none}
+.mapv .maplibregl-ctrl-group button+button{border-top-color:#2c2c29}
+.mapv .maplibregl-ctrl-group .maplibregl-ctrl-icon{filter:invert(.85)}
+.mapv .maplibregl-ctrl-attrib{background:transparent;color:#6b6a65;font:400 10px/1.4 "Geist Mono",ui-monospace,monospace}
+.mapv .maplibregl-ctrl-attrib a{color:#6b6a65}
+.mapv .maplibregl-ctrl-attrib-button{filter:invert(.7)}
 </style>
 <template id="t-map">
 <section class="mapv" id="mv"><div class="tip" id="tip" aria-live="polite"></div></section>
@@ -443,6 +458,74 @@ function vMap(){
  const go=g=>{const u=uses[g.dataset.id];const codes=new Set(u.map(x=>x.i.code));location.hash=u.length===1||codes.size===1&&new Set(u.map(x=>x.s.sid)).size===1?u[0].s.sid:[...codes].sort()[0]};
  mv.querySelectorAll(".site-d").forEach(g=>{g.addEventListener("focus",()=>show(g));g.addEventListener("blur",hide);
   g.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go(g)}})});
+ glMap(mv,ids,uses);
+}
+/* ---------- zoomable map ----------
+   The SVG map above shows at once. If map-key.js gives a MapTiler key, MapLibre loads and a zoomable map of the
+   same sites fades in over it: hover a dot for its studios, click to open them, double-click to zoom in close,
+   double-click again to zoom back out. Without the key (or offline) the SVG map simply stays. */
+const ML="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl";
+let mlP=null,keyP=null;
+const loadKey=()=>keyP||(keyP=new Promise(res=>{if(window.MAPTILER_KEY!==undefined)return res(window.MAPTILER_KEY);
+ const sc=document.createElement("script");sc.src="map-key.js";sc.onload=()=>res(window.MAPTILER_KEY||"");sc.onerror=()=>res("");document.head.appendChild(sc)}));
+const loadML=()=>mlP||(mlP=new Promise((res,rej)=>{if(window.maplibregl)return res();
+ const l=document.createElement("link");l.rel="stylesheet";l.href=ML+".css";document.head.appendChild(l);
+ const sc=document.createElement("script");sc.src=ML+".js";sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)}));
+function dropGL(){if(window.__gl){window.__gl.remove();window.__gl=null}}
+async function glMap(mv,ids,uses){
+ const KEY=(await loadKey()||"").trim();if(!KEY||!ids.length)return;
+ try{await loadML()}catch(e){return}
+ if(!document.body.contains(mv))return;
+ dropGL();
+ const T=id=>`https://api.maptiler.com/tiles/${id}/tiles.json?key=${encodeURIComponent(KEY)}`;
+ const lvl0=["==",["get","level"],0],my=["==",["get","iso_a2"],"MY"];
+ const style={version:8,sources:{c:{type:"vector",url:T("countries")},o:{type:"vector",url:T("v3")}},layers:[
+  {id:"sea",type:"background",paint:{"background-color":"#121212"}},
+  {id:"land",type:"fill",source:"c","source-layer":"administrative",filter:lvl0,paint:{"fill-color":["case",my,"#1b1b1a","#151514"]}},
+  {id:"inland",type:"fill",source:"o","source-layer":"water",minzoom:9,paint:{"fill-color":"#121212"}},
+  {id:"roads",type:"line",source:"o","source-layer":"transportation",minzoom:9,filter:["!=",["get","class"],"ferry"],
+   paint:{"line-color":"#e9e8e3","line-opacity":["interpolate",["linear"],["zoom"],9,.04,13,.09,17,.14],"line-width":["interpolate",["linear"],["zoom"],9,.3,14,.7,18,2]}},
+  {id:"buildings",type:"fill",source:"o","source-layer":"building",minzoom:14,paint:{"fill-color":"#e9e8e3","fill-opacity":.05,"fill-outline-color":"rgba(233,232,227,.14)"}},
+  {id:"coast-nb",type:"line",source:"c","source-layer":"administrative",filter:["all",lvl0,["!",my]],paint:{"line-color":"#262624","line-width":.6}},
+  {id:"coast",type:"line",source:"c","source-layer":"administrative",filter:["all",lvl0,my],paint:{"line-color":"#4a4a46","line-width":["interpolate",["linear"],["zoom"],5,.7,12,1.1,16,1.5]}}]};
+ const ll=id=>[SITES[id].ll[1],SITES[id].ll[0]];
+ const b=ids.reduce((b,id)=>b.extend(ll(id)),new maplibregl.LngLatBounds(ll(ids[0]),ll(ids[0])));
+ const pad=()=>mv.clientWidth<700?{top:130,bottom:170,left:44,right:56}:{top:150,bottom:90,left:160,right:160};
+ const box=document.createElement("div");box.className="glmap";mv.prepend(box);
+ const map=new maplibregl.Map({container:box,style,bounds:b,fitBoundsOptions:{padding:pad(),maxZoom:9},maxBounds:[[80,-20],[140,26]],
+  attributionControl:false,dragRotate:false,pitchWithRotate:false,doubleClickZoom:false});
+ window.__gl=map;map.touchZoomRotate.disableRotation();
+ map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-right");
+ map.addControl(new maplibregl.AttributionControl({compact:true}),"bottom-right");
+ const fitAll=()=>{map.resize();map.fitBounds(b,{padding:pad(),maxZoom:9,duration:0})};
+ map.once("load",()=>{fitAll();box.classList.add("on");setTimeout(()=>mv.querySelector("svg")?.remove(),800)});
+ const tip=$("#tip");
+ const go=id=>{const u=uses[id];const codes=new Set(u.map(x=>x.i.code));location.hash=u.length===1||codes.size===1&&new Set(u.map(x=>x.s.sid)).size===1?u[0].s.sid:[...codes].sort()[0]};
+ const els={};
+ const show=id=>{const el=els[id],r=el.getBoundingClientRect(),m=mv.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const grp=[id,...ids.filter(x=>{if(x===id)return false;const q=els[x].getBoundingClientRect();return Math.hypot(q.left+q.width/2-cx,q.top+q.height/2-cy)<8})];
+  tip.innerHTML=grp.map(x=>{const rows=[...new Map(uses[x].map(u=>[u.s.sid,u])).values()].sort((a,c)=>a.s.sid.localeCompare(c.s.sid));
+   return `<div><b>${esc(PINLOC[x]||SITES[x].n)}</b>`+rows.map(u=>`<i>${esc(u.s.title||"")}</i><span>${PSHORT[u.i.p.id]} / ${u.s.y<3?esc(u.s.name):"Design Studio 5–6 · "+esc(u.s.no.split("· ").pop())}</span>`).join("")+`</div>`}).join("");
+  tip.style.left=(cx-m.left)+"px";tip.style.top=(cy-m.top)+"px";
+  tip.style.transform=cx-m.left>m.width-240?"translate(calc(-100% - 14px),-50%)":"translate(14px,-50%)";
+  Object.values(els).forEach(e=>e.classList.toggle("on",e===el));tip.classList.add("on");mv.classList.add("hov")};
+ const hide=()=>{tip.classList.remove("on");mv.classList.remove("hov");Object.values(els).forEach(e=>e.classList.remove("on"))};
+ // double-click a dot: zoom in close; double-click it again: back to the view from before
+ let back=null;
+ const zoomTo=id=>{hide();
+  if(back&&back.id===id){const v=back.view;back=null;map.flyTo({...v,duration:1400,essential:true});return}
+  const view=back?back.view:{center:map.getCenter(),zoom:map.getZoom()};back={id,view};
+  map.flyTo({center:ll(id),zoom:16.5,duration:1800,essential:true})};
+ ids.forEach(id=>{const el=document.createElement("button");el.type="button";el.className="gd";els[id]=el;let t=0;
+  el.addEventListener("mouseenter",()=>show(id));el.addEventListener("mouseleave",hide);
+  el.addEventListener("focus",()=>show(id));el.addEventListener("blur",hide);
+  el.addEventListener("click",e=>{e.stopPropagation();clearTimeout(t);t=setTimeout(()=>go(id),280)});
+  el.addEventListener("dblclick",e=>{e.stopPropagation();e.preventDefault();clearTimeout(t);zoomTo(id)});
+  new maplibregl.Marker({element:el}).setLngLat(ll(id)).addTo(map);
+  el.setAttribute("aria-label",SITES[id].n+". Click to open its studios, double-click to zoom in.")});
+ map.on("movestart",hide);
+ let moved=false;map.on("dragstart",()=>moved=true);map.on("zoomstart",e=>{if(e.originalEvent)moved=true});
+ new ResizeObserver(()=>{if(!moved&&!back)fitAll()}).observe(mv);
 }
 function vPicker(code){
  view.innerHTML=$("#t-home").innerHTML;
@@ -540,7 +623,7 @@ function route(){
  else if(h==="sites"||h.startsWith("site-")){vSites();where="sites";if(h!=="sites")focus=h}
  else if(h==="people"){vPeople();where="people"}
  else{vMap()}
- document.body.classList.toggle("home",where==="home");if(where!=="home"&&window.__mro){window.__mro.disconnect();window.__mro=null}document.querySelectorAll(".tnav a").forEach(a=>a.classList.toggle("cur",a.dataset.w===where));
+ document.body.classList.toggle("home",where==="home");if(where!=="home")dropGL();if(where!=="home"&&window.__mro){window.__mro.disconnect();window.__mro=null}document.querySelectorAll(".tnav a").forEach(a=>a.classList.toggle("cur",a.dataset.w===where));
  document.title=where==="home"?"SABE Studios and Community":({studios:"Studios",community:"Community",recognition:"Recognition",sites:"Sites",people:"People"}[where])+" · SABE";
  if(focus){const t=document.getElementById(focus);if(t){t.classList.add("hit");requestAnimationFrame(()=>t.scrollIntoView({block:"start"}));setTimeout(()=>t.classList.add("done"),1600)}}
  else scrollTo(0,0);
