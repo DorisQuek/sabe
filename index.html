@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+/* Fresh copy after every publish: GitHub Pages lets browsers keep a page for 10 minutes. The page knows its own
+   build; version.json (never cached) names the newest one. If they differ, reload once from the server. */
+window.BUILD="2026-12-10a";
+fetch("version.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
+ if(!v||v.build===BUILD)return;const k="sabe-reload-"+v.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);
+ const u=new URL(location.href);u.searchParams.set("v",v.build);location.replace(u.href)}).catch(()=>{});
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SABE Studios and Community</title>
 <meta name="claude:search" content="An archive website for a school of architecture: every design studio by year, programme and semester intake, and a separate section for community projects, grants, student activities and exhibitions. Visitors move through dropdown menus or a calendar grid of intakes into each studio's theme and exploration, and a site register ready for a map. It looks like a quiet, calm archive register with a dark opening panel.">
@@ -171,11 +179,14 @@ body.home #foot{display:none}
 .gcap{width:min(300px,70vw);color:#e9e8e3;font:400 13px/1.5 Geist,"Helvetica Neue",Arial,sans-serif;pointer-events:auto;cursor:default;animation:gcap .45s ease}
 @keyframes gcap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .gcap b{display:block;font-weight:500;font-size:13px}
-.gcap .st{margin-top:12px}.gcap .st i{display:block;font-style:normal;font-size:16px;line-height:1.3;color:#f2f2ee}
+.gcap .st{margin-top:14px}.gcap .st:first-child{margin-top:0}.gcap .st i{display:block;font-style:normal;font-size:16px;line-height:1.3;color:#f2f2ee}
 .gcap .st span{display:block;font:400 11px/1.6 "Geist Mono",ui-monospace,monospace;color:#a9a8a2}
 .gcap .st p{margin:4px 0 0;color:#c9c8c2}
+.gcap .st p+span,.gcap .st i+span{margin-top:6px}
+.mapv::after{content:"";position:absolute;inset:0;z-index:25;pointer-events:none;background:var(--bg);opacity:0;transition:opacity .45s ease .4s}
+.mapv.diving::after{opacity:1}
 .gcap .hint{margin-top:14px;font:400 11px/1.6 "Geist Mono",ui-monospace,monospace;color:#8a8984}
-.gcap .gback{margin-top:6px;padding:0;border:0;background:none;color:#a9a8a2;font:400 11px/1.6 "Geist Mono",ui-monospace,monospace;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.gcap .gback{margin-top:12px;padding:0;border:0;background:none;color:#a9a8a2;font:400 11px/1.6 "Geist Mono",ui-monospace,monospace;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .gcap .gback:hover{color:#fff}
 @media(max-width:700px){.gcap{width:min(240px,62vw)}.gcap .st i{font-size:14px}}
 </style>
@@ -326,7 +337,13 @@ const SITES={
  "zoo-negara":{n:"KL Zoo (Week 1 visit)",t:"KL",town:"Kuala Lumpur (Ulu Klang)",ll:[3.2101,101.7583]},
  "taiping-zoo":{n:"Zone 2 · Taiping Zoo & Night Safari",t:"TPG",town:"Taiping",ll:[4.8570,100.7530]},
  "maxwell":{n:"Zone 1 · Maxwell base camp",t:"TPG",town:"Taiping",ll:[4.8615,100.7660]},
- "sepetang":{n:"Zone 3 · Sepetang mangrove forest reserve",t:"TPG",town:"Kuala Sepetang",ll:[4.8350,100.6290]}
+ "sepetang":{n:"Zone 3 · Sepetang mangrove forest reserve",t:"TPG",town:"Kuala Sepetang",ll:[4.8350,100.6290]},
+ "penang-hill":{n:"Penang Hill (Bukit Bendera)",t:"PNG",town:"Penang",ll:[5.4247,100.2689]},
+ "ksp-village":{n:"Site A · Kuala Sepetang fishing village",t:"TPG",town:"Kuala Sepetang",ll:[4.8381,100.6286]},
+ "ksp-charcoal":{n:"Site B · Kuala Sepetang charcoal kilns",t:"TPG",town:"Kuala Sepetang",ll:[4.8391,100.6370]},
+ "kampung-laut":{n:"Kampung Laut, across the Kelantan River from Kota Bharu",t:"KB",town:"Kota Bharu",ll:[6.1544,102.2310]},
+ "hcmc-cau-bong":{n:"Site 01 · Gia Dinh Ward, Cau Bong canal",t:"HCM",town:"Ho Chi Minh City",ll:[10.7979,106.7003],tbc:1},
+ "hcmc-an-nhon":{n:"Site 02 · An Nhon Ward, Go Vap",t:"HCM",town:"Ho Chi Minh City",ll:[10.8371,106.6829],tbc:1}
 };
 
 const S=[
@@ -382,10 +399,58 @@ const EXTRA={
  "unit-b":{title:"Unzooing",sub:"architecture for others-than-humans",site:"Taiping Zoo, Taiping"}};
 const TRIPS={"sem-1": [{"t": "No field trip: the site is the campus itself, the Block A–B bridge and slope"}], "sem-2": [{"t": "Construction hardware store, material survey"}, {"t": "Klang River along Old Klang Road, site visits", "url": "https://www.instagram.com/sabe_ucsi/reel/DZM92BJyCKA/"}, {"t": "Klang River Festival, 6 June", "url": "https://www.instagram.com/sabe_ucsi/p/DZP80kpk08y/"}], "sem-3": [{"t": "Kristang Settlement, Melaka"}, {"t": "Tasik Titiwangsa, near the Astaka, pavilion site"}], "sem-4": [{"t": "Pasar Batu 4½, Old Klang Road Market"}, {"t": "Ipoh: Ipoh Central Market and adaptive reuse projects"}], "unit-a": [{"t": "Melaka, Jonker Street to Bukit Cina"}, {"t": "Lightcraft, industry visit, 26 May", "url": "https://www.instagram.com/sabe_ucsi/p/DYzAJOhk3HO/", "tbc": 1}], "unit-b": [{"t": "KL Zoo, Week 1"}, {"t": "Taiping: Taiping Zoo, Maxwell base camp and the Sepetang mangrove reserve"}]};
 S.forEach(s=>Object.assign(s,EXTRA[s.id]||{},{trips:TRIPS[s.id]||[]}));
+/* ---------- September 2025 intake (2509), Degree Architecture: from the project briefs ---------- */
+const S25=[
+{id:"sem-1",y:1,no:"Semester 1",name:"Design Studio 1",code:"BEA1015",lead:"Nicholas Ng",town:"—",area:75,scale:"15 cm → 75 sqm",sites:[],pins:[],
+ title:"From Prosthetic to Habitat",sub:"an everyday object becomes a space for living",site:"No real site: an imagined cluster of dwellings",trips:[],
+ head:"Architecture begins with an everyday object taken apart.",
+ theme:"Architecture is the mediation between structure and the human body, shaped by hidden proportions, rhythms and joints. The studio begins not with buildings but with an everyday object, treated as a surrogate body or prosthetic, and follows it from fragment to shared ecology to a space that can be lived in.",
+ ex:["Each student takes apart an everyday object of two or more parts, draws its anatomy and reduces it to points (fasteners and joints), lines (axes and members) and planes (shells and skins). They rebuild its structural logic as a light frame model, 15 to 30 cm across, and present the process as a hand-drawn A2 triptych.",
+     "The prosthetic is then scaled to the body, wearable, handheld or attachable, and transformed through Antoni Di Mari's operative verbs, with a 1:1 test of material and joinery. Groups gather their prosthetics into a shared ecology of 1.1 to 1.8 m, joined by hinges, overlaps and interlocks, agree on an archetype and tell its story in an A3 accordion book.",
+     "Finally each prosthetic becomes one continuous space of 50–75 sqm, up to two storeys, for the group's archetype, with no loose furniture and light brought in through timber openings and filters. Six to seven spaces form a cluster ordered by at least two principles, such as axis, datum, rhythm or hierarchy, set out in a 1:50 site model."],
+ p:[{w:20,t:"Fragments of the Everyday",site:[]},{w:30,t:"Ecologies of the Everyday",site:[]},{w:50,t:"Assemblies of Inhabitation",site:[]}]},
+{id:"sem-2",y:1,no:"Semester 2",name:"Design Studio 2",code:"BEA1055",lead:"Bakhtiar Amir and Ts Maliza Ismail",town:"PNG",area:150,scale:"50 → 150 sqm",sites:["penang-hill"],pins:["penang-hill"],
+ title:"Architecture of Impermanence",sub:"mobile living on Penang Hill",site:"Penang Hill, Penang Island",trips:[{t:"Penang Hill, three-day site visit"}],
+ head:"Architecture of impermanence: nomadism, mobility and the space in between.",
+ theme:"Architecture has long been bound to firmness, utility and beauty. In an age of fast urbanisation, climate uncertainty and shifting ways of living, the studio looks for architecture that is flexible rather than fixed and adaptive rather than eternal: moments rather than monuments. It reads Yona Friedman's mobile architecture, Deleuze and Guattari's nomad and Archigram's Walking City.",
+ ex:["Students begin with mobility itself. In three groups, land, water and sky, they dissect mobile mechanisms and draw them into a shared database, then build an apparatus of liminal traversal: a speculative device, after Theo Jansen's Strandbeest, that tests how movement and impermanence might be lived in.",
+     "A three-day trip to Penang Hill follows: steep slopes, narrow ridges and hidden plateaus, once colonial bungalows and walking trails, now heritage, tourism and research. Framing views to and from the hill, each student designs a core living space of about 50 sqm for one or two people that carries the apparatus into architecture.",
+     "The core then grows into a morphogrammatic prototype: an impermanent house of about 150 sqm for three to four people, at least 40% timber, where living, eating, playing and working are shaped by its mechanics. If it looks like a conventional house, the brief warns, it probably is."],
+ p:[{w:20,t:"Apparatus of Liminal Traversal",site:[]},{w:30,t:"Site Appreciation and Core Space Strategies",site:["penang-hill"]},{w:50,t:"A Morphogrammatic Prototype",site:["penang-hill"]}]},
+{id:"sem-3",y:2,no:"Semester 3",name:"Design Studio 3",code:"BEA2018",lead:"Doris Quek and Chan Chiew Chuen",town:"TPG",area:450,scale:"300–450 sqm",sites:["ksp-village","ksp-charcoal"],pins:["ksp-village","ksp-charcoal"],
+ title:"Community Commons",sub:"shared life in Kuala Sepetang",site:"Kuala Sepetang, Perak: the fishing village and the charcoal kilns",trips:[{t:"Little Giraffe Community Library, study visit"},{t:"Kuala Sepetang: fishing village and charcoal kilns"}],
+ head:"Community Commons: architecture as an act of care.",
+ theme:"A commons is a shared space, open to all and looked after together. Unlike single-use buildings, commons are fluid frameworks that adapt to the rhythms of care, labour, learning and celebration, where the individual and the collective meet. The studio asks how architecture can hold these values: modest yet vital, open yet grounded, with materials that carry memory and meaning.",
+ ex:["The studio starts with how space brings people together. After visiting the Little Giraffe Community Library and two commons of their own choice, students draw sectional perspectives and build sectional models through five lenses: empowerment, gathering, intergenerational, cultural exchange and productive spaces.",
+     "It then moves to Kuala Sepetang, once Port Weld, the end of Malaysia's first railway. Its charcoal kilns, fed by the Matang mangrove's 30-year harvest cycle, and its fishing villages of cockle beds and dried prawns form a living industrial heritage. Students map everyday life on verandahs, jetties and kiln edges and gather their findings into a book.",
+     "The final project is a community commons of 300–450 sqm, one or two storeys, on one of two grounds: within the fishing village or at the charcoal factory threshold. It combines productive, cultural exchange and intergenerational space, and follows the town's rhythms of work, leisure, ecology and tourism rather than standing as a monument."],
+ p:[{w:20,t:"Community Commons",site:[]},{w:30,t:"Industrial Heritage Study and Site Analysis",site:["ksp-village","ksp-charcoal"]},{w:50,t:"Visitor Interpretive Centre",site:["ksp-village","ksp-charcoal"]}]},
+{id:"sem-4",y:2,no:"Semester 4",name:"Design Studio 4",code:"BEA2068",lead:"To be confirmed",tbc:1,town:"KB",area:1200,scale:"800–1,200 m²",sites:["kampung-laut"],pins:["kampung-laut"],partners:"Universiti Malaysia Kelantan (UMK)",
+ title:"Cultural Immersive Centre",sub:"performing arts and heritage in Kampung Laut, Kelantan",site:"Kampung Laut, Kota Bharu, Kelantan",trips:[{t:"Kampung Laut and Kota Bharu, Kelantan: site study with UMK"}],
+ head:"Kota Bharu as a living cultural centre.",
+ theme:"Kota Bharu holds a special place in Malaysia's cultural and religious landscape, with its craftsmanship, Islamic heritage and community life. The studio imagines it as a living cultural centre for exhibitions, crafts, performance and heritage learning, and reads it through three lenses: music and architecture, the body and architecture through dance, and storytelling and mythology.",
+ ex:["Working with students of Universiti Malaysia Kelantan (UMK), the studio surveys Kampung Laut across the Kelantan River from Kota Bharu: figure-ground, movement, day and night uses, people and culture, climate and the senses. A literature review runs alongside, and the study ends by marking out two sites.",
+     "Each student then studies one Kelantanese performing art, wayang kulit, dikir barat or mak yong, abstracts its rhythm, movement and story, and turns it into a spatial intervention in Kampung Laut, a village with a long history as a place of Islamic teaching and gathering.",
+     "The final project is a cultural immersive centre of 800–1,200 m² with communal space for up to 40 users: galleries for crafts and textiles, spaces for performance, workshops for batik and wood carving, and grounds for festivals, growing from the Project 2 intervention."],
+ p:[{w:20,t:"Dissection and Intervention: Site and Literature",site:["kampung-laut"]},{w:30,t:"Dissection and Intervention: Performing Arts",site:["kampung-laut"]},{w:50,t:"Cultural Immersive Centre",site:["kampung-laut"]}]},
+{id:"unit-a",y:3,no:"Semester 5 · Unit A",name:"Ho Chi Minh City",label:"Design Studio 5 · Unit A",code:"BEA3018",lead:"James Lim",town:"HCM",area:2000,scale:"2,000 m²",sites:["hcmc-cau-bong","hcmc-an-nhon"],pins:["hcmc-cau-bong","hcmc-an-nhon"],partners:"Van Lang University",
+ title:"Alley and Canal Architecture",sub:"Ho Chi Minh City, with Van Lang University",site:"Gia Dinh Ward and An Nhon Ward, Ho Chi Minh City",trips:[{t:"Design workshop with Van Lang University, Ho Chi Minh City"}],
+ head:"Tolerance and participation, in the alleys and canals of Ho Chi Minh City.",
+ theme:"Tolerance is the ability to link and suture parts: the precision of a detail, the fit of a programme, the fit of a proposal into an existing city, as much social and political as technical. Participation means having a share in design, planning, building and management. The unit reads Richard Sennett's Building and Dwelling and Rem Koolhaas's Elements of Architecture, and takes them to Vietnam.",
+ ex:["Project 1, Elemental of Vietnam, joins reading, research and observation. Students study a21 Studio's The Myst and Vo Trong Nghia's office, and record how buildings in Vietnam reuse space, choose materials and outgrow their programmes: party walls, balconies, roofs, openings and repeated patterns.",
+     "In a design workshop with Van Lang University, the Vietnam team maps two one-acre sites and their 100 m surroundings: in Gia Dinh Ward beside the Cau Bong canal, and in An Nhon Ward, Go Vap, beside the Lang canal, dense neighbourhoods of narrow alleys; a smaller team works on a site in Kuala Lumpur. Each student sets an urban strategy and tests buildings in 1:500 and 1:200 models.",
+     "The final project, Alley and Canal Architecture, is about work and everyday life: a museum, institution or community centre of 2,000 m² on one acre, two to four storeys, carried through urban, building and detail design."],
+ p:[{w:20,t:"Elemental of Vietnam",site:[]},{w:30,t:"Contextual + Strategies",site:["hcmc-cau-bong","hcmc-an-nhon"]},{w:50,t:"Alley and Canal Architecture",site:["hcmc-cau-bong","hcmc-an-nhon"]}]}
+];
+
 
 /* ---------- map: one dot per studio, and its label ---------- */
-const PIN={"sem-1":"ucsi-bridge","sem-2":"klang-river-okr","sem-3":"kristang","sem-4":"pasar-batu","unit-a":"poh-san-teng","unit-b":"taiping-zoo"};
-const PINLOC={"ucsi-bridge":"Kuala Lumpur / UCSI University campus","klang-river-okr":"Kuala Lumpur / Klang River, Old Klang Road","kristang":"Melaka / Kristang Settlement","poh-san-teng":"Melaka / Jonker Street to Bukit Cina","pasar-batu":"Kuala Lumpur / Pasar Batu 4½, Old Klang Road","taiping-zoo":"Taiping / Taiping Zoo"};
+const PIN0={"sem-1":"ucsi-bridge","sem-2":"klang-river-okr","sem-3":"kristang","sem-4":"pasar-batu","unit-a":"poh-san-teng","unit-b":"taiping-zoo"};
+S.forEach(s=>s.pins=[PIN0[s.id]]);
+const PINLOC={"ucsi-bridge":"Kuala Lumpur / UCSI University campus","klang-river-okr":"Kuala Lumpur / Klang River, Old Klang Road","kristang":"Melaka / Kristang Settlement","poh-san-teng":"Melaka / Jonker Street to Bukit Cina","pasar-batu":"Kuala Lumpur / Pasar Batu 4½, Old Klang Road","taiping-zoo":"Taiping / Taiping Zoo","penang-hill":"Penang / Penang Hill","ksp-village":"Kuala Sepetang / fishing village","ksp-charcoal":"Kuala Sepetang / charcoal kilns","kampung-laut":"Kota Bharu / Kampung Laut","hcmc-cau-bong":"Ho Chi Minh City / Cau Bong canal, Gia Dinh Ward","hcmc-an-nhon":"Ho Chi Minh City / An Nhon Ward, Go Vap"};
+const TOWNS={KL:"Kuala Lumpur",MLK:"Melaka",TPG:"Taiping",PNG:"Penang",KB:"Kota Bharu",HCM:"Ho Chi Minh City"};
+/* label for a studio in map tips: intake, programme, studio */
+const slab=u=>`${u.i.code} · ${PSHORT[u.i.p.id]} / ${u.s.label||(u.s.y<3?u.s.name:"Design Studio 5–6 · "+u.s.no.split("· ").pop())}`;
 const PSHORT={ar:"Deg.AR",ia:"Deg.IA",march:"M.Arch",dar:"Dip.AR",dia:"Dip.IA"};
 
 /* ---------- programmes, intakes, content ---------- */
@@ -396,9 +461,9 @@ const PROG=[
  {id:"dar",lvl:"Diploma",name:"Architecture",full:"Diploma in Architecture",months:[1,5,9],n:4,yrs:2,tbc:1},
  {id:"dia",lvl:"Diploma",name:"Interior Architecture",full:"Diploma in Interior Architecture",months:[1,5,9],n:4,yrs:2,tbc:1}
 ];
-const YEARS=[2026];
+const YEARS=[2025,2026];
 const MON=["","January","February","March","April","May","June","July","August","September","October","November","December"];
-const CONTENT={"2603-ar":S};
+const CONTENT={"2509-ar":S25,"2603-ar":S};
 const INT={};
 YEARS.forEach(y=>PROG.forEach(p=>p.months.forEach(m=>{const code=String(y%100)+String(m).padStart(2,"0");const id=code+"-"+p.id;
  INT[id]={id,code,y,m,p,studios:(CONTENT[id]||[]).map(s=>Object.assign({},s,{sid:id+"-"+s.id}))}})));
@@ -437,7 +502,7 @@ function vMap(){
  view.innerHTML=$("#t-map").innerHTML;
  const mv=$("#mv"),tip=$("#tip");
  const P=(lat,lon)=>[(lon-MAPD.L0)*MAPD.K*MAPD.S,(MAPD.A1-lat)*MAPD.S];
- const uses={};Object.values(INT).forEach(i=>i.studios.forEach(s=>{const id=PIN[s.id];if(id)(uses[id]=uses[id]||[]).push({i,s})}));
+ const uses={};Object.values(INT).forEach(i=>i.studios.forEach(s=>(s.pins||[]).forEach(id=>{if(id&&SITES[id])(uses[id]=uses[id]||[]).push({i,s})})));
  const ids=Object.keys(SITES).filter(id=>uses[id]);
  const pts=ids.map(id=>P(...SITES[id].ll));
  const x0=Math.min(...pts.map(p=>p[0])),x1=Math.max(...pts.map(p=>p[0])),y0=Math.min(...pts.map(p=>p[1])),y1=Math.max(...pts.map(p=>p[1]));
@@ -456,7 +521,7 @@ function vMap(){
   const grp=[g,...gs.filter(x=>{if(x===g)return false;const q=x.querySelector(".dot").getBoundingClientRect();return Math.hypot(q.left+q.width/2-cx,q.top+q.height/2-cy)<8})];
   tip.innerHTML=grp.map(x=>{const id=x.dataset.id;
    const rows=[...new Map(uses[id].map(u=>[u.s.sid,u])).values()].sort((a,b)=>a.s.sid.localeCompare(b.s.sid));
-   return `<div><b>${esc(PINLOC[id]||SITES[id].n)}</b>`+rows.map(u=>`<i>${esc(u.s.title||"")}</i><span>${PSHORT[u.i.p.id]} / ${u.s.y<3?esc(u.s.name):"Design Studio 5–6 · "+esc(u.s.no.split("· ").pop())}</span>`).join("")+`</div>`}).join("");
+   return `<div><b>${esc(PINLOC[id]||SITES[id].n)}</b>`+rows.map(u=>`<i>${esc(u.s.title||"")}</i><span>${esc(slab(u))}</span>`).join("")+`</div>`}).join("");
   tip.style.left=(r.left+r.width/2-m.left)+"px";tip.style.top=(r.top+r.height/2-m.top)+"px";
   const flip=r.left-m.left>m.width-220;tip.style.transform=flip?"translate(calc(-100% - 14px),-50%)":"translate(14px,-50%)";
   mv.querySelectorAll(".site-d.on").forEach(x=>x!==g&&x.classList.remove("on"));g.classList.add("on");tip.classList.add("on");mv.classList.add("hov")};
@@ -478,7 +543,7 @@ function vMap(){
 const ML="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl";
 let mlP=null,keyP=null;
 const loadKey=()=>keyP||(keyP=new Promise(res=>{if(window.MAPTILER_KEY!==undefined)return res(window.MAPTILER_KEY);
- const sc=document.createElement("script");sc.src="map-key.js";sc.onload=()=>res(window.MAPTILER_KEY||"");sc.onerror=()=>res("");document.head.appendChild(sc)}));
+ const sc=document.createElement("script");sc.src="map-key.js?v="+window.BUILD;sc.onload=()=>res(window.MAPTILER_KEY||"");sc.onerror=()=>res("");document.head.appendChild(sc)}));
 const loadML=()=>mlP||(mlP=new Promise((res,rej)=>{if(window.maplibregl)return res();
  const l=document.createElement("link");l.rel="stylesheet";l.href=ML+".css";document.head.appendChild(l);
  const sc=document.createElement("script");sc.src=ML+".js";sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)}));
@@ -524,7 +589,7 @@ async function glMap(mv,ids,uses){
  const show=id=>{const tip=$("#tip"),mv=MV(),el=els[id],r=el.getBoundingClientRect(),m=mv.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
   const grp=[id];
   tip.innerHTML=grp.map(x=>{const rows=[...new Map(uses[x].map(u=>[u.s.sid,u])).values()].sort((a,c)=>a.s.sid.localeCompare(c.s.sid));
-   return `<div><b>${esc(PINLOC[x]||SITES[x].n)}</b>`+rows.map(u=>`<i>${esc(u.s.title||"")}</i><span>${PSHORT[u.i.p.id]} / ${u.s.y<3?esc(u.s.name):"Design Studio 5–6 · "+esc(u.s.no.split("· ").pop())}</span>`).join("")+`</div>`}).join("");
+   return `<div><b>${esc(PINLOC[x]||SITES[x].n)}</b>`+rows.map(u=>`<i>${esc(u.s.title||"")}</i><span>${esc(slab(u))}</span>`).join("")+`</div>`}).join("");
   tip.style.left=(cx-m.left)+"px";tip.style.top=(cy-m.top)+"px";
   tip.style.transform=cx-m.left>m.width-240?"translate(calc(-100% - 14px),-50%)":"translate(14px,-50%)";
   Object.values(els).forEach(e=>e.classList.toggle("on",e===el));tip.classList.add("on");mv.classList.add("hov")};
@@ -541,12 +606,18 @@ async function glMap(mv,ids,uses){
   map.addLayer({id:"bnd-line",type:"line",source:"bnd",paint:{"line-color":"#e9e8e3","line-opacity":.55,"line-width":1,"line-dasharray":[3,3]}});
   map.on("mouseenter","bnd-fill",()=>{map.getCanvas().style.cursor="pointer";map.setPaintProperty("bnd-line","line-opacity",1);map.setPaintProperty("bnd-fill","fill-opacity",.07)});
   map.on("mouseleave","bnd-fill",()=>{map.getCanvas().style.cursor="";map.setPaintProperty("bnd-line","line-opacity",.55);map.setPaintProperty("bnd-fill","fill-opacity",.03)});
-  map.on("click","bnd-fill",e=>{if(focus)go(focus)})};
+  map.on("click","bnd-fill",e=>{if(focus)enter(focus,e.lngLat)})};
+ // into the studio: the map dives in towards the click, fades to the page colour, then the page opens
+ let entering=false;
+ const enter=(id,at)=>{if(entering)return;entering=true;cap?.remove();cap=null;hide();
+  const mv=MV();mv.classList.add("diving");
+  map.flyTo({center:at||ll(id),zoom:Math.min(map.getZoom()+2.6,20),duration:900,essential:true,easing:t=>t*t});
+  setTimeout(()=>{entering=false;go(id);requestAnimationFrame(()=>document.getElementById("mv")?.classList.remove("diving"))},850)};
  if(map.loaded())addBnd();else map.once("load",addBnd);
  let back=null,focus=null,cap=null,moved=false;
  const capHTML=id=>{const rows=[...new Map(uses[id].map(u=>[u.s.sid,u])).values()].sort((a,c)=>a.s.sid.localeCompare(c.s.sid));
-  return `<b>${esc(PINLOC[id]||SITES[id].n)}</b>`+rows.map(u=>`<div class="st"><i>${esc(u.s.title||u.s.name)}</i><span>${PSHORT[u.i.p.id]} / ${u.s.y<3?esc(u.s.name):"Design Studio 5–6 · "+esc(u.s.no.split("· ").pop())}</span>${u.s.head?`<p>${esc(u.s.head)}</p>`:""}</div>`).join("")
-   +`<div class="hint">Click inside the boundary to open the studio</div><button type="button" class="gback">← Back</button>`};
+  return rows.map(u=>`<div class="st"><i>${esc(u.s.title||u.s.name)}</i><p>${esc(u.i.p.lvl+" in "+u.i.p.name)} · ${esc(u.s.label||(u.s.y<3?u.s.name:"Design Studio 5–6 · "+u.s.no.split("· ").pop()))} · ${MON[u.i.m]} ${u.i.y}</p><span>${u.s.tbc?"Lecturers to be confirmed":"Led by "+esc(u.s.lead)}</span></div>`).join("")
+   +`<button type="button" class="gback">← Back</button>`};
  const clearFocus=()=>{focus=null;cap?.remove();cap=null;map.getSource("bnd")?.setData(EMPTY)};
  const unfocus=()=>{if(!back)return clearFocus();const v=back.view;back=null;clearFocus();map.flyTo({...v,duration:1400,essential:true})};
  const focusSite=id=>{hide();clearFocus();
@@ -577,7 +648,7 @@ async function glMap(mv,ids,uses){
  const unhover=()=>{if(hov){fs(hov,{hover:false});hov=null;map.getCanvas().style.cursor="";hide()}};
  const stTip=(code,pt)=>{const S=stSites[code],tip=$("#tip"),mv=MV();
   tip.innerHTML=`<div><b>${esc(S.name)}</b></div>`+S.ids.map(x=>{const rows=[...new Map(uses[x].map(u=>[u.s.sid,u])).values()];
-   return `<div><i>${esc((PINLOC[x]||SITES[x].n).split(" / ").pop())}</i>`+rows.map(u=>`<span>${esc(u.s.title||u.s.name)} · ${PSHORT[u.i.p.id]}</span>`).join("")+`</div>`}).join("");
+   return `<div><i>${esc((PINLOC[x]||SITES[x].n).split(" / ").pop())}</i>`+rows.map(u=>`<span>${esc(u.s.title||u.s.name)} · ${u.i.code} · ${PSHORT[u.i.p.id]}</span>`).join("")+`</div>`}).join("");
   tip.style.left=pt.x+"px";tip.style.top=pt.y+"px";
   tip.style.transform=pt.x>mv.clientWidth-260?"translate(calc(-100% - 18px),-50%)":"translate(18px,-50%)";
   tip.classList.add("on")};
@@ -602,7 +673,7 @@ async function glMap(mv,ids,uses){
    if(overview()&&c){if(c!==hov){unhover();hov=c;fs(c,{hover:true})}const r=el.getBoundingClientRect(),m=MV().getBoundingClientRect();stTip(c,{x:r.left+r.width/2-m.left,y:r.top+r.height/2-m.top})}else show(id)});
   el.addEventListener("mouseleave",()=>{unhover();hide()});
   el.addEventListener("focus",()=>show(id));el.addEventListener("blur",hide);
-  el.addEventListener("click",e=>{e.stopPropagation();clearTimeout(t);t=setTimeout(()=>focus===id?go(id):overview()&&siteState[id]?goState(siteState[id]):focusSite(id),250)});
+  el.addEventListener("click",e=>{e.stopPropagation();clearTimeout(t);t=setTimeout(()=>focus===id?enter(id):overview()&&siteState[id]?goState(siteState[id]):focusSite(id),250)});
   el.addEventListener("dblclick",e=>{e.stopPropagation();e.preventDefault();clearTimeout(t);focus?unfocus():focusSite(id)});
   new maplibregl.Marker({element:el}).setLngLat(ll(id)).addTo(map);
   el.setAttribute("aria-label",SITES[id].n+". Click to zoom in to the site.")});
@@ -640,7 +711,7 @@ function vIntake(i,focus){
  let body="";
  if(st.length){
   const max=Math.max(...st.map(s=>s.area));
-  body=`<nav aria-label="Studios"><div class="ladder">${st.map(s=>{const k=Math.sqrt(s.area/max);return `<a class="rung" href="#${s.sid}"><span class="town">${s.town}</span><span class="blk" style="width:${Math.max(8,Math.round(k*70))}%;height:${Math.max(5,Math.round(k*64))}px"></span><b>${esc(s.title||s.name)}</b><small>${esc(s.no.replace("Semesters 5–6 · ",""))} · ${esc(s.scale)}</small></a>`}).join("")}</div><div class="lcap lab"><span>Block size = floor area of each studio's final project</span><span>KL Kuala Lumpur · MLK Melaka · TPG Taiping</span></div></nav>
+  body=`<nav aria-label="Studios"><div class="ladder">${st.map(s=>{const k=Math.sqrt(s.area/max);return `<a class="rung" href="#${s.sid}"><span class="town">${s.town}</span><span class="blk" style="width:${Math.max(8,Math.round(k*70))}%;height:${Math.max(5,Math.round(k*64))}px"></span><b>${esc(s.title||s.name)}</b><small>${esc(s.no.replace("Semesters 5–6 · ",""))} · ${esc(s.scale)}</small></a>`}).join("")}</div><div class="lcap lab"><span>Block size = floor area of each studio's final project</span><span>${[...new Set(st.map(s=>s.town))].filter(t=>TOWNS[t]).map(t=>t+" "+TOWNS[t]).join(" · ")}</span></div></nav>
   ${i.code==="2603"&&i.p.id==="ar"?`<p class="lab" style="margin:18px 0 0">Semester roundup: <a href="https://www.instagram.com/sabe_ucsi/p/DXf9gLsE-Tz/" target="_blank" rel="noopener">This semester's site trips (Architecture) on Instagram ↗</a></p>`:""}<div class="sibs"><span class="lab">Show</span>${[["all","All studios"],["1","Year 1"],["2","Year 2"],["3","Year 3 units"]].map(([k,t])=>`<button class="f" data-y="${k}" aria-pressed="${k==="all"}">${t}</button>`).join("")}</div>
   <div id="studioList">${st.map(s=>`
   <section class="s g" id="${s.sid}" data-y="${s.y}">
@@ -652,7 +723,7 @@ function vIntake(i,focus){
  }else{
   body=`<p class="empty">Nothing filed yet for this intake. Each studio's theme, exploration, projects and sites go here once its briefs are in.</p>${Array.from({length:P.n},(_,k)=>`<div class="slot" id="${i.id}-studio-${k+1}"><b>Design Studio ${k+1}</b><p>Theme and studio exploration to add · studio leaders · sites</p></div>`).join("")}`;
  }
- view.innerHTML=head([["Home","#home"],["Studios","#studios"],[String(i.y),"#studios"],[`${P.lvl} · ${P.name}`,"#studios"],[`${label(i)} · ${i.code}`,"#"+i.id]],`${esc(P.full)}, ${label(i)}`,`${P.n} design studios. ${st.length?"Semesters 5 and 6 share two vertical units.":""} Other intakes: ${sibs.map(x=>x.id===i.id?`<b>${x.code}</b>`:`<a href="#${x.id}">${x.code}</a>`).join(" · ")}`)+`<div class="wrap">${body}</div>`;
+ view.innerHTML=head([["Home","#home"],["Studios","#studios"],[String(i.y),"#studios"],[`${P.lvl} · ${P.name}`,"#studios"],[`${label(i)} · ${i.code}`,"#"+i.id]],`${esc(P.full)}, ${label(i)}`,`${st.length&&st.length<P.n?`${st.length} design studios so far, from this semester's briefs. Unit B of Semesters 5 and 6 is still to be added.`:`${P.n} design studios. ${st.length?"Semesters 5 and 6 share two vertical units.":""}`} Other intakes: ${sibs.map(x=>x.id===i.id?`<b>${x.code}</b>`:`<a href="#${x.id}">${x.code}</a>`).join(" · ")}`)+`<div class="wrap">${body}</div>`;
  wireSliders(view);
  const bar=view.querySelector(".sibs");
  if(bar)bar.addEventListener("click",e=>{const b=e.target.closest("button[data-y]");if(!b)return;bar.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));view.querySelectorAll("section.s").forEach(sec=>sec.hidden=!(b.dataset.y==="all"||sec.dataset.y===b.dataset.y))});
