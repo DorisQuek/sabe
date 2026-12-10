@@ -5,7 +5,7 @@
 <script>
 /* Fresh copy after every publish: GitHub Pages lets browsers keep a page for 10 minutes. The page knows its own
    build; version.json (never cached) names the newest one. If they differ, reload once from the server. */
-window.BUILD="2026-12-10a";
+window.BUILD="2026-12-10b";
 fetch("version.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
  if(!v||v.build===BUILD)return;const k="sabe-reload-"+v.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);
  const u=new URL(location.href);u.searchParams.set("v",v.build);location.replace(u.href)}).catch(()=>{});
@@ -167,6 +167,9 @@ body.home #foot{display:none}
 .gd::before{content:"";width:6px;height:6px;border-radius:50%;background:#d9d8d2;transition:background .25s}
 .gd::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;border:1px solid #e9e8e3;opacity:0;transition:opacity .25s}
 .gd.on::after,.gd:focus-visible::after{opacity:1}
+.mapv.ov .gd:not(.pd),.mapv:not(.ov) .gd.pd{visibility:hidden;pointer-events:none}
+.gd.pd:hover::after{opacity:1}
+.tip span.me{color:#f2f2ee}
 .mapv.hov .gd:not(.on):not(:focus-visible)::before{background:#6b6a65}
 .mapv .maplibregl-ctrl-bottom-right{right:calc(var(--m) - 10px);bottom:14px}
 .mapv .maplibregl-ctrl-group{background:rgba(27,27,26,.85);border:1px solid #2c2c29;box-shadow:none}
@@ -176,6 +179,17 @@ body.home #foot{display:none}
 .mapv .maplibregl-ctrl-attrib a{color:#6b6a65}
 .mapv .maplibregl-ctrl-attrib-button{filter:invert(.7)}
 /* close-up: a short caption beside the site, and a boundary line around it that opens the studio */
+.gtabs{position:absolute;left:var(--m);bottom:22px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:60%}
+.gtabs button{display:flex;align-items:center;gap:7px;padding:7px 14px;border:1px solid #3a3a37;border-radius:999px;background:rgba(18,18,18,.8);color:#a9a8a2;font:400 12px/1 "Geist Mono",ui-monospace,monospace;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.gtabs button em{font-style:normal;font-size:15px;line-height:0}
+.gtabs button:hover{color:#f2f2ee;border-color:#6b6a65}
+.gtabs button[aria-selected=true]{color:#121212;background:#e9e8e3;border-color:#e9e8e3}
+.gtabs .gnote{flex-basis:100%;margin:4px 2px 0;font:400 11px/1.5 "Geist Mono",ui-monospace,monospace;color:#8a8984}
+.glmap.lp .gd{visibility:hidden!important;pointer-events:none!important}
+.glmap:not(.lp) .gx{visibility:hidden;pointer-events:none}
+.gx{width:22px;height:22px;padding:0;margin:0;border:0;background:transparent;cursor:pointer;color:#e9e8e3;font:300 16px/22px Geist,sans-serif}
+.gx::before{content:"×"}
+@media(max-width:700px){.gtabs{left:16px;bottom:18px}}
 .gcap{width:min(300px,70vw);color:#e9e8e3;font:400 13px/1.5 Geist,"Helvetica Neue",Arial,sans-serif;pointer-events:auto;cursor:default;animation:gcap .45s ease}
 @keyframes gcap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .gcap b{display:block;font-weight:500;font-size:13px}
@@ -448,6 +462,8 @@ const S25=[
 const PIN0={"sem-1":"ucsi-bridge","sem-2":"klang-river-okr","sem-3":"kristang","sem-4":"pasar-batu","unit-a":"poh-san-teng","unit-b":"taiping-zoo"};
 S.forEach(s=>s.pins=[PIN0[s.id]]);
 const PINLOC={"ucsi-bridge":"Kuala Lumpur / UCSI University campus","klang-river-okr":"Kuala Lumpur / Klang River, Old Klang Road","kristang":"Melaka / Kristang Settlement","poh-san-teng":"Melaka / Jonker Street to Bukit Cina","pasar-batu":"Kuala Lumpur / Pasar Batu 4½, Old Klang Road","taiping-zoo":"Taiping / Taiping Zoo","penang-hill":"Penang / Penang Hill","ksp-village":"Kuala Sepetang / fishing village","ksp-charcoal":"Kuala Sepetang / charcoal kilns","kampung-laut":"Kota Bharu / Kampung Laut","hcmc-cau-bong":"Ho Chi Minh City / Cau Bong canal, Gia Dinh Ward","hcmc-an-nhon":"Ho Chi Minh City / An Nhon Ward, Go Vap"};
+/* Community and commissioned projects for the map's Projects tab: {t:title, place, y:year, ll:[lat,lng], url:"#..."} */
+const PROJECTS=[];
 const TOWNS={KL:"Kuala Lumpur",MLK:"Melaka",TPG:"Taiping",PNG:"Penang",KB:"Kota Bharu",HCM:"Ho Chi Minh City"};
 /* label for a studio in map tips: intake, programme, studio */
 const slab=u=>`${u.i.code} · ${PSHORT[u.i.p.id]} / ${u.s.label||(u.s.y<3?u.s.name:"Design Studio 5–6 · "+u.s.no.split("· ").pop())}`;
@@ -552,7 +568,7 @@ async function glMap(mv,ids,uses){
  try{await loadML()}catch(e){return}
  if(!document.body.contains(mv))return;
  // Coming back to the home page: put the same map back, exactly where it was. No redraw, no old drawing underneath.
- if(window.__gl){mv.querySelector("svg")?.remove();mv.prepend(window.__glBox);window.__gl.resize();window.__glRO.disconnect();window.__glRO.observe(mv);return}
+ if(window.__gl){mv.querySelector("svg")?.remove();mv.prepend(window.__glBox);window.__gl.resize();window.__glRO.disconnect();window.__glRO.observe(mv);window.__glMode?.();return}
  // First visit: fade the drawn map out while the zoomable map loads, so the two never show on top of each other.
  const svg=mv.querySelector("svg");if(svg){svg.style.transition="opacity .3s";svg.style.opacity="0"}
  const MV=()=>document.getElementById("mv")||mv;
@@ -578,12 +594,24 @@ async function glMap(mv,ids,uses){
  window.__gl=map;map.touchZoomRotate.disableRotation();
  map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-right");
  map.addControl(new maplibregl.AttributionControl({compact:true}),"bottom-right");
+ // Tabs: Studios (design studio sites, ·) and Projects (community and commissioned projects, ×; listed in PROJECTS)
+ const tabs=document.createElement("div");tabs.className="gtabs";tabs.setAttribute("role","tablist");
+ tabs.innerHTML=`<button type="button" role="tab" data-l="studio" aria-selected="true"><em>·</em>Studios</button><button type="button" role="tab" data-l="project" aria-selected="false"><em>×</em>Projects</button><p class="gnote" hidden>Community project locations will be added here.</p>`;
+ box.appendChild(tabs);
+ tabs.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+  tabs.querySelectorAll("button").forEach(x=>x.setAttribute("aria-selected",x===t));
+  const pr=t.dataset.l==="project";box.classList.toggle("lp",pr);tabs.querySelector(".gnote").hidden=!(pr&&!PROJECTS.length);
+  $("#tip")?.classList.remove("on")});
+ ["mousedown","click","dblclick","wheel"].forEach(ev=>tabs.addEventListener(ev,e=>e.stopPropagation()));
  // never zoom out further than this view
  const fitAll=()=>{map.resize();map.setMinZoom(null);map.fitBounds(b,{padding:pad(),maxZoom:9,duration:0});map.setMinZoom(map.getZoom()-.3)};
  let loaded=false;
  map.once("load",()=>{loaded=true;fitAll();box.classList.add("on");svg?.remove()});
  // if the map cannot load (offline, key refused), bring the drawn map back
- setTimeout(()=>{if(!loaded&&svg){svg.style.opacity="1";box.remove();window.__gl=null;window.__glBox=null;map.remove()}},8000);
+ // give up on the zoomable map after 8 s of the page being in view (a tab opened in the background doesn't draw yet)
+ const giveUp=()=>{if(document.hidden)return void document.addEventListener("visibilitychange",()=>setTimeout(giveUp,8000),{once:true});
+  if(!loaded&&svg){svg.style.opacity="1";box.remove();window.__gl=null;window.__glBox=null;map.remove()}};
+ setTimeout(giveUp,8000);
  const go=id=>{const u=uses[id];const codes=new Set(u.map(x=>x.i.code));location.hash=u.length===1||codes.size===1&&new Set(u.map(x=>x.s.sid)).size===1?u[0].s.sid:[...codes].sort()[0]};
  const els={};
  const show=id=>{const tip=$("#tip"),mv=MV(),el=els[id],r=el.getBoundingClientRect(),m=mv.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
@@ -614,6 +642,9 @@ async function glMap(mv,ids,uses){
   map.flyTo({center:at||ll(id),zoom:Math.min(map.getZoom()+2.6,20),duration:900,essential:true,easing:t=>t*t});
   setTimeout(()=>{entering=false;go(id);requestAnimationFrame(()=>document.getElementById("mv")?.classList.remove("diving"))},850)};
  if(map.loaded())addBnd();else map.once("load",addBnd);
+ // in a close-up, a click anywhere outside the boundary goes back to the view from before
+ map.on("click",e=>{if(!focus||entering||!map.getLayer("bnd-fill"))return;
+  if(!map.queryRenderedFeatures(e.point,{layers:["bnd-fill"]}).length)unfocus()});
  let back=null,focus=null,cap=null,moved=false;
  const capHTML=id=>{const rows=[...new Map(uses[id].map(u=>[u.s.sid,u])).values()].sort((a,c)=>a.s.sid.localeCompare(c.s.sid));
   return rows.map(u=>`<div class="st"><i>${esc(u.s.title||u.s.name)}</i><p>${esc(u.i.p.lvl+" in "+u.i.p.name)} · ${esc(u.s.label||(u.s.y<3?u.s.name:"Design Studio 5–6 · "+u.s.no.split("· ").pop()))} · ${MON[u.i.m]} ${u.i.y}</p><span>${u.s.tbc?"Lecturers to be confirmed":"Led by "+esc(u.s.lead)}</span></div>`).join("")
@@ -627,7 +658,7 @@ async function glMap(mv,ids,uses){
   map.flyTo({center:ll(id),zoom:small?16.4:17,offset:small?[0,-150]:[-200,0],duration:1800,essential:true});
   map.once("moveend",()=>{if(focus!==id)return;const el=document.createElement("div");el.className="gcap";el.innerHTML=capHTML(id);
    el.querySelector(".gback").addEventListener("click",e=>{e.stopPropagation();unfocus()});
-   ["mousedown","dblclick","wheel"].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation()));
+   ["mousedown","click","dblclick","wheel"].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation()));
    const rpx=R/(40075016.7*Math.cos(ll(id)[1]*Math.PI/180)/(512*2**map.getZoom()))+28;
    cap=new maplibregl.Marker({element:el,anchor:small?"top":"left",offset:small?[0,rpx]:[rpx,0]}).setLngLat(ll(id)).addTo(map)})};
  // ---- States: hover outlines a state and lists its sites; click zooms to the state so its dots spread apart ----
@@ -648,7 +679,7 @@ async function glMap(mv,ids,uses){
  const unhover=()=>{if(hov){fs(hov,{hover:false});hov=null;map.getCanvas().style.cursor="";hide()}};
  const stTip=(code,pt)=>{const S=stSites[code],tip=$("#tip"),mv=MV();
   tip.innerHTML=`<div><b>${esc(S.name)}</b></div>`+S.ids.map(x=>{const rows=[...new Map(uses[x].map(u=>[u.s.sid,u])).values()];
-   return `<div><i>${esc((PINLOC[x]||SITES[x].n).split(" / ").pop())}</i>`+rows.map(u=>`<span>${esc(u.s.title||u.s.name)} · ${u.i.code} · ${PSHORT[u.i.p.id]}</span>`).join("")+`</div>`}).join("");
+   return `<div><i>${esc((PINLOC[x]||SITES[x].n).split(" / ").pop())}</i>`+rows.map(u=>`<span data-sid="${u.s.sid}">${esc(u.s.title||u.s.name)} · ${u.i.code} · ${PSHORT[u.i.p.id]}</span>`).join("")+`</div>`}).join("");
   tip.style.left=pt.x+"px";tip.style.top=pt.y+"px";
   tip.style.transform=pt.x>mv.clientWidth-260?"translate(calc(-100% - 18px),-50%)":"translate(18px,-50%)";
   tip.classList.add("on")};
@@ -677,6 +708,36 @@ async function glMap(mv,ids,uses){
   el.addEventListener("dblclick",e=>{e.stopPropagation();e.preventDefault();clearTimeout(t);focus?unfocus():focusSite(id)});
   new maplibregl.Marker({element:el}).setLngLat(ll(id)).addTo(map);
   el.setAttribute("aria-label",SITES[id].n+". Click to zoom in to the site.")});
+ // ---- Overview: one dot per project, spread apart where projects share a town; zoomed in: one dot per real site ----
+ const proj={};ids.forEach(id=>uses[id].forEach(u=>{(proj[u.s.sid]=proj[u.s.sid]||{u,pins:[]}).pins.push(id)}));
+ const pms=Object.entries(proj).map(([sid,P])=>{const el=document.createElement("button");el.type="button";el.className="gd pd";
+  const at=[P.pins.reduce((a,id)=>a+ll(id)[0],0)/P.pins.length,P.pins.reduce((a,id)=>a+ll(id)[1],0)/P.pins.length],id0=P.pins[0];
+  let t=0;
+  el.addEventListener("mouseenter",()=>{const c=siteState[id0];if(!c)return;if(c!==hov){unhover();hov=c;fs(c,{hover:true})}
+   const r=el.getBoundingClientRect(),m=MV().getBoundingClientRect();stTip(c,{x:r.left+r.width/2-m.left,y:r.top+r.height/2-m.top});
+   $("#tip").querySelectorAll("span").forEach(x=>x.classList.toggle("me",x.dataset.sid===sid))});
+  el.addEventListener("mouseleave",unhover);
+  el.addEventListener("click",e=>{e.stopPropagation();clearTimeout(t);t=setTimeout(()=>siteState[id0]?goState(siteState[id0]):focusSite(id0),250)});
+  el.addEventListener("dblclick",e=>{e.stopPropagation();e.preventDefault();clearTimeout(t);focusSite(id0)});
+  const mk=new maplibregl.Marker({element:el}).setLngLat(at).addTo(map);
+  el.setAttribute("aria-label",`${P.u.s.title||P.u.s.name}, ${label(P.u.i)}. Click to zoom in to the state.`);
+  return {mk,at}});
+ const spread=()=>{const pts=pms.map(p=>map.project(p.at)),grp=pts.map((_,k)=>k);
+  const root=k=>grp[k]===k?k:(grp[k]=root(grp[k]));
+  pts.forEach((a,k)=>pts.forEach((c,j)=>{if(j>k&&Math.hypot(a.x-c.x,a.y-c.y)<14)grp[root(j)]=root(k)}));
+  const cl={};pts.forEach((_,k)=>(cl[root(k)]=cl[root(k)]||[]).push(k));
+  Object.values(cl).forEach(m=>{const n=m.length,cx=m.reduce((a,k)=>a+pts[k].x,0)/n,cy=m.reduce((a,k)=>a+pts[k].y,0)/n,
+   r=n<2?0:11/(2*Math.sin(Math.PI/n));
+   m.forEach((k,q)=>{const a=-Math.PI/2+q*2*Math.PI/n;pms[k].mk.setOffset([cx-pts[k].x+r*Math.cos(a),cy-pts[k].y+r*Math.sin(a)])})})};
+ const mode=()=>{const ov=overview();MV().classList.toggle("ov",ov);if(ov)spread()};
+ map.on("zoom",mode);map.on("moveend",mode);mode();window.__glMode=mode;
+ PROJECTS.forEach(P=>{const el=document.createElement("button");el.type="button";el.className="gx";
+  el.addEventListener("mouseenter",()=>{const tip=$("#tip"),r=el.getBoundingClientRect(),m=MV().getBoundingClientRect();
+   tip.innerHTML=`<div><b>${esc(P.t)}</b>${P.place?`<i>${esc(P.place)}</i>`:""}${P.y?`<span>${P.y}</span>`:""}</div>`;
+   tip.style.left=r.left+r.width/2-m.left+"px";tip.style.top=r.top+r.height/2-m.top+"px";tip.style.transform="translate(18px,-50%)";tip.classList.add("on")});
+  el.addEventListener("mouseleave",hide);
+  el.addEventListener("click",e=>{e.stopPropagation();if(P.url)location.hash=P.url;else map.flyTo({center:[P.ll[1],P.ll[0]],zoom:15,essential:true})});
+  new maplibregl.Marker({element:el}).setLngLat([P.ll[1],P.ll[0]]).addTo(map);el.setAttribute("aria-label",P.t)});
  map.on("movestart",hide);
  map.on("dragstart",()=>moved=true);map.on("zoomstart",e=>{if(e.originalEvent)moved=true});
  window.__glRO=new ResizeObserver(()=>{if(!moved&&!back)fitAll()});window.__glRO.observe(mv);
