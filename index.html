@@ -5,7 +5,7 @@
 <script>
 /* Fresh copy after every publish: GitHub Pages lets browsers keep a page for 10 minutes. The page knows its own
    build; version.json (never cached) names the newest one. If they differ, reload once from the server. */
-window.BUILD="2026-12-10b";
+window.BUILD="2026-12-10c";
 fetch("version.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
  if(!v||v.build===BUILD)return;const k="sabe-reload-"+v.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);
  const u=new URL(location.href);u.searchParams.set("v",v.build);location.replace(u.href)}).catch(()=>{});
@@ -65,7 +65,7 @@ body.home{--bg:#121212;--ink:#e9e8e3;--mute:#8f8e88;--rule:#2c2c29;--hl:#1e1e1c;
 @media(max-width:760px){.logo span{display:none}.tnav{font-size:13px;gap:12px}}
 </style>
 <a class="logo" href="#home"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"></svg><span><b>School of Architecture and Built Environment</b>UCSI University</span></a>
-<nav class="tnav" aria-label="Sections"><a href="#studios" data-w="studios">Studios</a><a href="#community" data-w="community">Community</a><a href="#recognition" data-w="recognition">Recognition</a></nav>
+<nav class="tnav" aria-label="Sections"><a href="#studios" data-w="studios">Studios</a><a href="#community" data-w="community">Community</a><a href="#recognition" data-w="recognition">Recognition</a><a href="#publication" data-w="publication">Publication</a></nav>
 
 <main id="view"></main>
 
@@ -76,7 +76,7 @@ footer p{margin:0 0 8px;max-width:92ch}
 footer{padding-right:110px!important}
 </style>
 <footer class="wrap" id="foot">
-  <p class="fnav"><a href="#home">Map</a><a href="#studios">Studios</a><a href="#community">Community</a><a href="#recognition">Recognition</a><a href="#sites">Sites</a><a href="#people">People</a></p>
+  <p class="fnav"><a href="#home">Map</a><a href="#studios">Studios</a><a href="#community">Community</a><a href="#recognition">Recognition</a><a href="#publication">Publication</a><a href="#sites">Sites</a><a href="#people">People</a></p>
   <p>School of Architecture and Built Environment, UCSI University · 1, Jalan UCSI, UCSI Heights, Cheras 56000 Kuala Lumpur · sabe@ucsiuniversity.edu.my</p>
   <p>Studio texts are drawn from the project briefs filed in E-Filing (Design Stream). <span class="tbc">Programme titles, studio leaders' full names and site coordinates are to be confirmed before publishing.</span></p>
 </footer>
@@ -90,7 +90,18 @@ footer{padding-right:110px!important}
 .crumb span::before{content:"›";margin-right:10px;color:var(--rule)}
 .vh h1{grid-column:1/span 7;font-size:clamp(32px,4vw,52px);line-height:1.08}
 .vh .lede{grid-column:8/span 5;margin:0;color:var(--mute);max-width:46ch}
-@media(max-width:900px){.vh h1,.vh .lede{grid-column:1/-1}}
+.pubh{align-items:start}.pubh h1{font-size:clamp(28px,3vw,40px)}
+.pmenu{grid-column:8/span 5;list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.pmenu>li{border-bottom:1px solid var(--rule)}
+.pmenu>li>a{display:flex;align-items:center;gap:10px;padding:7px 0;text-decoration:none;font-size:16px}
+.pmenu>li>a span{flex:1}.pmenu small{font:400 11px/1 "Geist Mono",ui-monospace,monospace;color:var(--mute)}
+.pmenu i{width:7px;height:7px;margin:0 3px 4px;border:solid currentColor;border-width:0 1.4px 1.4px 0;transform:rotate(45deg);transition:transform .25s ease,margin .25s ease}
+.pmenu>li.on>a i{transform:rotate(-135deg);margin:4px 3px 0}
+.pmenu i.dot,.pmenu>li.on>a i.dot{width:9px;height:9px;margin:0 2px;border:1.3px solid currentColor;border-radius:50%;transform:none}.pmenu>li.on>a i.dot{background:currentColor}.pmenu>li>a:hover span{text-decoration:underline;text-underline-offset:3px}
+.pmenu ol{list-style:none;margin:0 0 8px;padding:0 0 0 2px;animation:gcap .3s ease}
+.pmenu ol button{display:block;width:100%;text-align:left;padding:3px 0;border:0;background:none;color:var(--mute);font-size:13.5px;line-height:1.4;cursor:pointer}
+.pmenu ol button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.vh h1,.vh .lede,.pmenu{grid-column:1/-1}}
 .chipbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .f{border:1px solid var(--rule);font-size:13.5px;padding:6px 12px;min-height:38px;color:var(--mute);text-decoration:none;display:inline-flex;align-items:center}
 .f:hover{color:var(--ink);border-color:var(--mute)}
@@ -99,6 +110,22 @@ footer{padding-right:110px!important}
 </style>
 
 <style>
+
+/* books: cover on the card, and the flip-through viewer */
+.bk{display:block;width:100%;padding:0;border:0;background:#ecebe6;cursor:pointer;position:relative;aspect-ratio:4/5;overflow:hidden}
+.bk .lab{position:absolute;left:12px;bottom:10px;color:var(--ink);background:var(--bg);padding:3px 7px}
+.bk.nocov{display:flex;flex-direction:column;justify-content:space-between;padding:22px;box-sizing:border-box;cursor:default}.bk.nocov b{font:500 20px/1.25 Geist,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}.bk.nocov .lab{position:static;align-self:flex-start;background:none;padding:0;color:var(--mute)}
+.fb{cursor:default;outline-offset:3px}
+.bk.cov{cursor:default}.bk.cov .fbp{inset:14px;cursor:default}
+.fbp{position:absolute;inset:18px 16% 44px;perspective:1600px;cursor:pointer}
+.fbp>img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.18))}
+.fbl{position:absolute;inset:0;transform-origin:left center;transition:transform .55s cubic-bezier(.45,.05,.3,1),opacity .55s ease;backface-visibility:hidden}
+.fbl img{width:100%;height:100%;object-fit:contain;display:block}
+.fbl.out.go{transform:rotateY(-95deg);opacity:0}.fbl.in{transform:rotateY(-95deg);opacity:0}.fbl.in.go{transform:none;opacity:1}
+.fbb{position:absolute;bottom:8px;width:34px;height:28px;padding:0;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font-size:14px;cursor:pointer}
+.fbb.prev{right:50px}.fbb.next{right:12px}.fbb:disabled{opacity:.3;cursor:default}.fbb:hover:not(:disabled){border-color:var(--ink)}
+.bk .fbn{bottom:12px}
+.bk.fb:hover img{transform:none}
 /* HOME: pick a year, then a semester; the semester lists every programme that ran and its studios */
 .front{padding:clamp(130px,14vw,190px) var(--m) clamp(56px,7vw,96px)}
 .ttl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(24px,3vw,48px);row-gap:18px;align-items:end}
@@ -111,6 +138,11 @@ footer{padding-right:110px!important}
 .years{display:flex;gap:8px;flex-wrap:wrap}
 .yb{font-size:15px;padding:6px 14px;min-height:40px;border:1px solid var(--rule);color:var(--mute)}
 .yb[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+.cts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+.gpick{margin:8px 0 40px}
+a.mo.ct{color:var(--ink);text-decoration:none}a.mo.ct b{font:500 15px/1.2 Geist,"Helvetica Neue",Arial,sans-serif}a.mo.ct span{color:var(--mute)}
+a.mo.ct[aria-pressed=true]{background:var(--ink);color:var(--bg)}a.mo.ct[aria-pressed=true] span{color:var(--bg);opacity:.7}
+a.mo.ct:hover:not([aria-pressed=true]){background:var(--hl)}
 .months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:stretch}
 .mo{display:flex;flex-direction:column;gap:6px;padding:8px 8px 10px;border-left:1px solid var(--rule);min-height:64px;text-align:left;color:var(--mute);font:400 12px/1.2 "Geist Mono",ui-monospace,monospace}
 .mo:first-child{border-left:0}
@@ -136,13 +168,23 @@ button.mo[aria-pressed=true]{background:var(--ink);color:var(--bg)}button.mo[ari
 .sts span{display:block;font-size:14px;line-height:1.45;margin-top:4px}
 .sts .todo span{color:var(--mute)}
 .sts span i{font-style:normal;color:var(--mute)}
+@media(min-width:901px){
+ .sts{display:flex;gap:8px}
+ .sts>li{flex:1 1 0;min-width:0;transition:flex-grow .35s cubic-bezier(.2,.7,.2,1)}
+ .sts>li:hover,.sts>li:focus-within{flex-grow:4}
+ .sts b,.sts span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .sts span i{display:none}
+ .sts>li:hover span,.sts>li:focus-within span{white-space:normal}
+ .sts>li:hover span i,.sts>li:focus-within span i{display:inline}
+}
+@media(min-width:901px) and (prefers-reduced-motion:reduce){.sts>li{transition:none}}
 .commh{margin-top:clamp(56px,7vw,104px)}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:1px solid var(--rule)}
 .cgrid a{padding:18px 18px 22px 0;text-decoration:none;border-bottom:1px solid var(--rule)}
 .cgrid a b{display:block;font:500 16px/1.4 Geist,"Helvetica Neue",Arial,sans-serif}
 .cgrid a span{font-size:13px;color:var(--mute)}
 .cgrid a:hover b{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:900px){.ttl h1,.ttl p{grid-column:1/-1}.prog{grid-template-columns:minmax(0,1fr)}.prow{grid-template-columns:minmax(0,1fr);gap:10px}.months{grid-template-columns:repeat(6,minmax(0,1fr))}.mo:nth-child(7){border-left:0}.mo{border-top:1px solid var(--rule)}}
+@media(max-width:900px){.cts{grid-template-columns:repeat(2,minmax(0,1fr))}.cts .mo:nth-child(3){border-left:0}.cts .mo:nth-child(n+3){border-top:1px solid var(--rule)}.ttl h1,.ttl p{grid-column:1/-1}.prog{grid-template-columns:minmax(0,1fr)}.prow{grid-template-columns:minmax(0,1fr);gap:10px}.months{grid-template-columns:repeat(6,minmax(0,1fr))}.mo:nth-child(7){border-left:0}.mo{border-top:1px solid var(--rule)}}
 </style>
 <style>
 /* HOME = the map, edge to edge under the logo and links; no words until a dot is hovered, then only its semesters */
@@ -163,6 +205,7 @@ body.home #foot{display:none}
 /* Zoomable map (MapLibre + MapTiler). Drawn over the SVG map once it has loaded; without a key the SVG map stays. */
 .glmap{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;background:#121212}
 .glmap.on{opacity:1}
+.glmap:not(.on){pointer-events:none}
 .gd{width:22px;height:22px;padding:0;margin:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;outline:none}
 .gd::before{content:"";width:6px;height:6px;border-radius:50%;background:#d9d8d2;transition:background .25s}
 .gd::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;border:1px solid #e9e8e3;opacity:0;transition:opacity .25s}
@@ -183,12 +226,26 @@ body.home #foot{display:none}
 .gtabs button{display:flex;align-items:center;gap:7px;padding:7px 14px;border:1px solid #3a3a37;border-radius:999px;background:rgba(18,18,18,.8);color:#a9a8a2;font:400 12px/1 "Geist Mono",ui-monospace,monospace;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
 .gtabs button em{font-style:normal;font-size:15px;line-height:0}
 .gtabs button:hover{color:#f2f2ee;border-color:#6b6a65}
-.gtabs button[aria-selected=true]{color:#121212;background:#e9e8e3;border-color:#e9e8e3}
+.gtabs button[aria-pressed=true]{color:#121212;background:#e9e8e3;border-color:#e9e8e3}
+.glmap.lc .gcl{display:none}
+.gcl{position:absolute;inset:0;pointer-events:none;z-index:3}
+.gclab{position:absolute;pointer-events:auto;padding:2px 4px;border:0;background:transparent;color:#a9a8a2;font:400 11px/14px "Geist Mono",ui-monospace,monospace;letter-spacing:.02em;cursor:pointer;white-space:nowrap}
+.gclab:hover,.gclab.on,.gclab:focus-visible{color:#fff}
+.gtabs button em.eo{width:7px;height:7px;border:1.2px solid currentColor;border-radius:50%;box-sizing:border-box}
 .gtabs .gnote{flex-basis:100%;margin:4px 2px 0;font:400 11px/1.5 "Geist Mono",ui-monospace,monospace;color:#8a8984}
-.glmap.lp .gd{visibility:hidden!important;pointer-events:none!important}
-.glmap:not(.lp) .gx{visibility:hidden;pointer-events:none}
+.glmap.lp .gd,.glmap.ls .gx,.glmap.lc .garr{opacity:.18!important;pointer-events:none!important;transition:opacity .3s}
+.glmap.lc .garr{opacity:0!important}
+.gd,.gx,.garr{transition:opacity .3s}
+#tip .tgo{display:block;font-style:normal;margin-top:6px;font-size:12px;opacity:.8}
 .gx{width:22px;height:22px;padding:0;margin:0;border:0;background:transparent;cursor:pointer;color:#e9e8e3;font:300 16px/22px Geist,sans-serif}
 .gx::before{content:"×"}
+.gx.go::before{content:"";display:block;width:8px;height:8px;margin:6px;border:1.3px solid #e9e8e3;border-radius:50%;box-sizing:border-box}
+.garr{width:0;height:0;pointer-events:none}
+.mapv .garr svg{position:absolute;left:0;top:0;width:260px;height:260px;max-width:none;transform:translate(-50%,-50%);overflow:visible}
+
+.garr span{opacity:0;transition:opacity .25s}.garr.on span{opacity:1}
+.garr span{position:absolute;font:400 11px/1 "Geist Mono",ui-monospace,monospace;color:#c9c8c2;white-space:nowrap;letter-spacing:.02em}
+
 @media(max-width:700px){.gtabs{left:16px;bottom:18px}}
 .gcap{width:min(300px,70vw);color:#e9e8e3;font:400 13px/1.5 Geist,"Helvetica Neue",Arial,sans-serif;pointer-events:auto;cursor:default;animation:gcap .45s ease}
 @keyframes gcap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -202,6 +259,7 @@ body.home #foot{display:none}
 .gcap .hint{margin-top:14px;font:400 11px/1.6 "Geist Mono",ui-monospace,monospace;color:#8a8984}
 .gcap .gback{margin-top:12px;padding:0;border:0;background:none;color:#a9a8a2;font:400 11px/1.6 "Geist Mono",ui-monospace,monospace;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .gcap .gback:hover{color:#fff}
+.gcap .st[data-sid]{cursor:pointer}.gcap .st[data-sid]:hover i,.gcap .st[data-sid]:focus-visible i{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.gcap .st[data-sid]:hover i::after{content:" →"}
 @media(max-width:700px){.gcap{width:min(240px,62vw)}.gcap .st i{font-size:14px}}
 </style>
 <template id="t-map">
@@ -243,11 +301,12 @@ body.home #foot{display:none}
 <style>
 /* INTAKE view: one programme, one semester */
 .ladder{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
-.rung{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:20px 16px;border-left:1px solid var(--rule);text-decoration:none;min-height:220px;position:relative}
+.rung{display:flex;flex-direction:column;justify-content:flex-start;gap:14px;padding:18px 16px 22px;border-left:1px solid var(--rule);text-decoration:none;min-height:170px;position:relative}
 .rung:first-child{border-left:0}
 .rung:hover{background:var(--hl)}
-.rung .blk{background:var(--mute);opacity:.55;align-self:flex-start}
-.rung .town{position:absolute;top:18px;left:16px;font:400 12px/1 "Geist Mono",ui-monospace,monospace;color:var(--mute)}
+.rung .blk{background:var(--ink);align-self:flex-start;margin-top:auto;position:relative}.rung .blk i{position:absolute;left:0;bottom:0;border:1.5px solid var(--bg);border-left:0;border-bottom:0}
+.rung .rn{display:flex;align-items:baseline;gap:10px}.rung .rn em{font:500 44px/1 Geist,"Helvetica Neue",Arial,sans-serif;font-style:normal;letter-spacing:-.02em}
+.rung .town{font:400 12px/1 "Geist Mono",ui-monospace,monospace;color:var(--mute)}
 .rung b{font:600 16px/1.25 Geist,"Helvetica Neue",Arial,sans-serif}
 .rung small{font-size:12.5px;line-height:1.35;color:var(--mute)}
 .lcap{display:flex;justify-content:space-between;gap:12px;padding:12px 0 0;flex-wrap:wrap}
@@ -281,7 +340,7 @@ section.s{border-top:1px solid var(--ink);padding:clamp(40px,5vw,72px) 0 clamp(7
 .slot b{font:600 20px/1.2 Geist,"Helvetica Neue",Arial,sans-serif}
 .slot p{margin:0;color:var(--mute)}
 @media(max-width:900px){.sl{grid-column:1/-1;position:static}.c{grid-column:1/-1}.slot{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.plist li{grid-template-columns:minmax(0,1fr)}.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}.rung{min-height:150px;padding-top:44px;border-top:1px solid var(--rule)}.rung .blk{max-height:36px;max-width:55%}.rung:nth-child(odd){border-left:0}}
+@media(max-width:600px){.plist li{grid-template-columns:minmax(0,1fr)}.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}.rung{min-height:120px;border-top:1px solid var(--rule)}.rung .blk{max-height:36px;max-width:55%}.rung:nth-child(odd){border-left:0}}
 </style>
 
 <style>
@@ -301,6 +360,14 @@ section.s{border-top:1px solid var(--ink);padding:clamp(40px,5vw,72px) 0 clamp(7
 .sg{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))!important}
 
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:40px 32px;padding-bottom:40px}
+.yr{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;border-top:1px solid var(--rule);padding-top:28px;margin-bottom:24px}
+.yr .yl{color:var(--mute);margin:0;position:sticky;top:96px;align-self:start}
+.cards.sm{grid-template-columns:repeat(5,minmax(0,1fr));gap:48px 28px;padding-bottom:32px}
+@media(max-width:1200px){.cards.sm{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:960px){.cards.sm{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pmenu .psec{padding:14px 0 4px;color:var(--mute);border:0}.pmenu .psec:first-child{padding-top:0}
+.sld video{width:100%;height:100%;object-fit:cover;display:block}
+.cards.sm .card h3{font-size:15.5px}.cards.sm .card .cd{font-size:13.5px}
+@media(max-width:700px){.yr{grid-template-columns:minmax(0,1fr);gap:14px}.yr .yl{position:static}.cards.sm{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 16px}}
 .card .ci{display:block;aspect-ratio:4/5;overflow:hidden;background:var(--hl)}
 .card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
 .card .ci:hover img{transform:scale(1.03)}
@@ -320,6 +387,8 @@ section.s{border-top:1px solid var(--ink);padding:clamp(40px,5vw,72px) 0 clamp(7
 .reg td.n{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute);font-size:13px}
 .reg tr.hit td{background:var(--hl)}
 .reg a{text-underline-offset:3px;text-decoration-color:var(--mute)}
+.csh{margin:0 0 10px;font:400 12px/1.4 "Geist Mono",ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.csec .cats{margin-bottom:34px}
 .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:1px solid var(--ink);margin-bottom:40px}
 .cat{padding:22px 20px 26px 0;border-bottom:1px solid var(--rule);text-decoration:none}
 .cat b{font:600 19px/1.25 Geist,"Helvetica Neue",Arial,sans-serif;display:block}
@@ -356,12 +425,12 @@ const SITES={
  "ksp-village":{n:"Site A · Kuala Sepetang fishing village",t:"TPG",town:"Kuala Sepetang",ll:[4.8381,100.6286]},
  "ksp-charcoal":{n:"Site B · Kuala Sepetang charcoal kilns",t:"TPG",town:"Kuala Sepetang",ll:[4.8391,100.6370]},
  "kampung-laut":{n:"Kampung Laut, across the Kelantan River from Kota Bharu",t:"KB",town:"Kota Bharu",ll:[6.1544,102.2310]},
- "hcmc-cau-bong":{n:"Site 01 · Gia Dinh Ward, Cau Bong canal",t:"HCM",town:"Ho Chi Minh City",ll:[10.7979,106.7003],tbc:1},
- "hcmc-an-nhon":{n:"Site 02 · An Nhon Ward, Go Vap",t:"HCM",town:"Ho Chi Minh City",ll:[10.8371,106.6829],tbc:1}
+ "hcmc-cau-bong":{n:"Site 01 · Gia Dinh Ward, Cau Bong canal",t:"HCM",town:"Ho Chi Minh City",ll:[10.7979,106.7003]},
+ "hcmc-an-nhon":{n:"Site 02 · An Nhon Ward, Go Vap",t:"HCM",town:"Ho Chi Minh City",ll:[10.8371,106.6829]}
 };
 
 const S=[
-{id:"sem-1",y:1,no:"Semester 1",name:"Design Studio 1",code:"BEA1015",lead:"Nicholas Ng",town:"KL",area:75,scale:"1:1 → 75 sqm",sites:["ucsi-bridge"],
+{id:"sem-1",y:1,no:"Semester 1",name:"Design Studio 1",code:"BEA1015",lead:"Nicholas Ng · Chan Chiew Chuan · Shawn Leishman",town:"KL",area:75,scale:"1:1 → 75 sqm",sites:["ucsi-bridge"],
  head:"Architecture begins at the scale of the body.",
  theme:"Before buildings, rooms or structure, there is posture, reach, pause and repetition. The studio treats the body not as something to represent but as something to measure, condition and alter, and asks what happens when a repeated daily ritual is deliberately recalibrated through spatial intervention.",
  ex:["The studio works upward from one body. Each student observes a real person performing a daily ritual, such as a café worker at the counter or a family member at the stove, and measures their reach, posture and pauses. They then build a 1:1 cardboard fragment, no taller than 1200 mm, that changes how the ritual is performed by a measurable amount.",
@@ -431,7 +500,7 @@ const S25=[
      "A three-day trip to Penang Hill follows: steep slopes, narrow ridges and hidden plateaus, once colonial bungalows and walking trails, now heritage, tourism and research. Framing views to and from the hill, each student designs a core living space of about 50 sqm for one or two people that carries the apparatus into architecture.",
      "The core then grows into a morphogrammatic prototype: an impermanent house of about 150 sqm for three to four people, at least 40% timber, where living, eating, playing and working are shaped by its mechanics. If it looks like a conventional house, the brief warns, it probably is."],
  p:[{w:20,t:"Apparatus of Liminal Traversal",site:[]},{w:30,t:"Site Appreciation and Core Space Strategies",site:["penang-hill"]},{w:50,t:"A Morphogrammatic Prototype",site:["penang-hill"]}]},
-{id:"sem-3",y:2,no:"Semester 3",name:"Design Studio 3",code:"BEA2018",lead:"Doris Quek and Chan Chiew Chuen",town:"TPG",area:450,scale:"300–450 sqm",sites:["ksp-village","ksp-charcoal"],pins:["ksp-village","ksp-charcoal"],
+{id:"sem-3",y:2,no:"Semester 3",name:"Design Studio 3",code:"BEA2018",lead:"Doris Quek and Chan Chiew Chuen",town:"TPG",area:450,scale:"300–450 sqm",sites:["ksp-village"],pins:["ksp-village"],
  title:"Community Commons",sub:"shared life in Kuala Sepetang",site:"Kuala Sepetang, Perak: the fishing village and the charcoal kilns",trips:[{t:"Little Giraffe Community Library, study visit"},{t:"Kuala Sepetang: fishing village and charcoal kilns"}],
  head:"Community Commons: architecture as an act of care.",
  theme:"A commons is a shared space, open to all and looked after together. Unlike single-use buildings, commons are fluid frameworks that adapt to the rhythms of care, labour, learning and celebration, where the individual and the collective meet. The studio asks how architecture can hold these values: modest yet vital, open yet grounded, with materials that carry memory and meaning.",
@@ -447,7 +516,7 @@ const S25=[
      "Each student then studies one Kelantanese performing art, wayang kulit, dikir barat or mak yong, abstracts its rhythm, movement and story, and turns it into a spatial intervention in Kampung Laut, a village with a long history as a place of Islamic teaching and gathering.",
      "The final project is a cultural immersive centre of 800–1,200 m² with communal space for up to 40 users: galleries for crafts and textiles, spaces for performance, workshops for batik and wood carving, and grounds for festivals, growing from the Project 2 intervention."],
  p:[{w:20,t:"Dissection and Intervention: Site and Literature",site:["kampung-laut"]},{w:30,t:"Dissection and Intervention: Performing Arts",site:["kampung-laut"]},{w:50,t:"Cultural Immersive Centre",site:["kampung-laut"]}]},
-{id:"unit-a",y:3,no:"Semester 5 · Unit A",name:"Ho Chi Minh City",label:"Design Studio 5 · Unit A",code:"BEA3018",lead:"James Lim",town:"HCM",area:2000,scale:"2,000 m²",sites:["hcmc-cau-bong","hcmc-an-nhon"],pins:["hcmc-cau-bong","hcmc-an-nhon"],partners:"Van Lang University",
+{id:"unit-a",y:3,no:"Semester 5 · Unit A",name:"Ho Chi Minh City",one:1,label:"Design Studio 5 · Unit A",code:"BEA3018",lead:"James Lim",town:"HCM",area:2000,scale:"2,000 m²",sites:["hcmc-cau-bong","hcmc-an-nhon"],pins:["hcmc-cau-bong","hcmc-an-nhon"],partners:"Van Lang University",
  title:"Alley and Canal Architecture",sub:"Ho Chi Minh City, with Van Lang University",site:"Gia Dinh Ward and An Nhon Ward, Ho Chi Minh City",trips:[{t:"Design workshop with Van Lang University, Ho Chi Minh City"}],
  head:"Tolerance and participation, in the alleys and canals of Ho Chi Minh City.",
  theme:"Tolerance is the ability to link and suture parts: the precision of a detail, the fit of a programme, the fit of a proposal into an existing city, as much social and political as technical. Participation means having a share in design, planning, building and management. The unit reads Richard Sennett's Building and Dwelling and Rem Koolhaas's Elements of Architecture, and takes them to Vietnam.",
@@ -463,7 +532,7 @@ const PIN0={"sem-1":"ucsi-bridge","sem-2":"klang-river-okr","sem-3":"kristang","
 S.forEach(s=>s.pins=[PIN0[s.id]]);
 const PINLOC={"ucsi-bridge":"Kuala Lumpur / UCSI University campus","klang-river-okr":"Kuala Lumpur / Klang River, Old Klang Road","kristang":"Melaka / Kristang Settlement","poh-san-teng":"Melaka / Jonker Street to Bukit Cina","pasar-batu":"Kuala Lumpur / Pasar Batu 4½, Old Klang Road","taiping-zoo":"Taiping / Taiping Zoo","penang-hill":"Penang / Penang Hill","ksp-village":"Kuala Sepetang / fishing village","ksp-charcoal":"Kuala Sepetang / charcoal kilns","kampung-laut":"Kota Bharu / Kampung Laut","hcmc-cau-bong":"Ho Chi Minh City / Cau Bong canal, Gia Dinh Ward","hcmc-an-nhon":"Ho Chi Minh City / An Nhon Ward, Go Vap"};
 /* Community and commissioned projects for the map's Projects tab: {t:title, place, y:year, ll:[lat,lng], url:"#..."} */
-const PROJECTS=[];
+const PROJECTS=[]; // filled from COMM entries that carry map points (pts), below COMM
 const TOWNS={KL:"Kuala Lumpur",MLK:"Melaka",TPG:"Taiping",PNG:"Penang",KB:"Kota Bharu",HCM:"Ho Chi Minh City"};
 /* label for a studio in map tips: intake, programme, studio */
 const slab=u=>`${u.i.code} · ${PSHORT[u.i.p.id]} / ${u.s.label||(u.s.y<3?u.s.name:"Design Studio 5–6 · "+u.s.no.split("· ").pop())}`;
@@ -488,14 +557,23 @@ const label=i=>`${MON[i.m]} ${i.y}`;
 /* community records: add one object per entry, e.g.
    {id:"klang-river-2026",cat:"community-projects",y:2026,t:"Title",place:"Where",with:"Partners",studio:"2603-ar-sem-2",site:"klang-river-okr",d:"One line"} */
 const GROUPS={community:{t:"Community",full:"Community projects and experimental courses",d:"Live projects with communities and partners, and courses that try new ways of teaching. Each entry can link back to the studio and the place it grew from."},
+ publication:{t:"Publication",full:"Publications and press",d:"Books, articles and press about the School's studios, projects and people."},
  recognition:{t:"Recognition",full:"Awards, recognition, collaboration and hall of fame",d:"What the School's students, staff and projects have been recognised for, who they have worked with, and the people and works the School keeps as its hall of fame."}};
-const CATS={"community-projects":{g:"community",t:"Community projects",d:"Live projects and builds with communities, NGOs and local councils."},
- "experimental-courses":{g:"community",t:"Experimental courses",d:"Electives, workshops and short courses that test new ways of teaching."},
+/* sec: the heading a category sits under on its group page (Community projects › Colllab, Location; ...) */
+const CATS={"colllab":{g:"community",sec:"Community projects",t:"Colllab",d:"Community projects by Colllab with SABE students and staff, since 2020."},
+ "community-projects":{g:"community",sec:"Community projects",t:"Location",d:"On-site projects, festivals and live builds with communities and partners."},
+ "material-fab":{g:"community",sec:"Experimental courses",t:"Material & Fab",d:"Electives and workshops in materials, making and digital fabrication."},
+ "cinematic":{g:"community",sec:"Experimental courses",t:"Cinematic Architecture",d:"Courses that read the city through walking, framing and film."},
+ "books":{g:"publication",sec:"Self-published",t:"Books",d:"Books by the School and its lecturers, and yearbooks from the studios."},
+ "handbooks":{g:"publication",sec:"Self-published",t:"Handbooks",d:"Construction handbooks from Colllab live builds. Click a handbook to turn its pages."},
+ "press":{g:"publication",sec:"Featured in",t:"Press",d:"Newspaper and magazine features about the School's studios, projects and people."},
  "awards":{g:"recognition",t:"Awards",d:"Awards and competitions won by students, staff and projects."},
- "recognition":{g:"recognition",t:"Recognition",d:"Publications, exhibitions, invitations and other public recognition."},
+ "exhibitions":{g:"recognition",t:"Exhibitions and invitations",d:"Exhibitions, invitations, juries and other public recognition."},
  "collaboration":{g:"recognition",t:"Collaboration",d:"Partners in industry, government, NGOs and other universities."},
  "hall-of-fame":{g:"recognition",t:"Hall of fame",d:"Outstanding graduates, works and people the School keeps on record."}};
-const COMM=[{"id": "ig-194", "cat": "awards", "y": 2026, "date": "April 15, 2026", "ym": "2026-04", "t": "Future Design Star Award (Gold), Lean Soong Hong", "place": "", "with": "Future Design Star Award", "d": "Gold award.", "url": "https://www.instagram.com/sabe_ucsi/p/DXJe9awk71l/", "imgs": ["img/ig-194.jpg"], "video": false}, {"id": "ig-191", "cat": "awards", "y": 2026, "date": "April 19, 2026", "ym": "2026-04", "t": "Future Design Star Award 2026 finalist, Goh Yee Her", "place": "", "with": "Future Design Star Award", "d": "Top 3 finalist from UCSI.", "url": "https://www.instagram.com/sabe_ucsi/p/DXT7AIIE8yV/", "imgs": ["img/ig-191.jpg"], "video": false}, {"id": "ig-192", "cat": "awards", "y": 2026, "date": "April 17, 2026", "ym": "2026-04", "t": "Future Design Star Award 2026 finalist, Goo Shu Han", "place": "", "with": "Future Design Star Award", "d": "Top 3 finalist from UCSI.", "url": "https://www.instagram.com/sabe_ucsi/p/DXQguNeE8-o/", "imgs": ["img/ig-192.jpg"], "video": false}, {"id": "ig-170", "cat": "awards", "y": 2026, "date": "May 14, 2026", "ym": "2026-05", "t": "Bronze Award, Poster Category, 18th RISM ISCU 2026, Michelle Lau", "place": "", "with": "RISM", "d": "", "url": "https://www.instagram.com/sabe_ucsi/p/DYUNfrYE3xK/", "imgs": ["img/ig-170.jpg"], "video": false}, {"id": "ig-77", "cat": "awards", "y": 2026, "date": "August 13, 2026", "ym": "2026-08", "t": "INDEX 2026, 2nd place, Superjury Spatial Category, Lee Yong Jia", "place": "", "with": "INDEX 2026", "d": "", "url": "https://www.instagram.com/sabe_ucsi/p/Db-on4Ek9mP/", "imgs": ["img/ig-77.jpg"], "video": false}, {"id": "ig-32", "cat": "awards", "y": 2026, "date": "November 01, 2026", "ym": "2026-11", "t": "PAM-PAASWE Academic Excellence Award (Part 2), Puveryanca Priya", "place": "", "with": "PAM, PAASWE", "d": "", "url": "https://www.instagram.com/sabe_ucsi/p/DfMoNPfE8Tz/", "imgs": ["img/ig-32.jpg"], "video": false}, {"id": "ig-36", "cat": "awards", "y": 2026, "date": "October 29, 2026", "ym": "2026-11", "t": "PAM-PAASWE Academic Excellence Award (Part 1), Andrew Yong", "place": "", "with": "PAM, PAASWE", "d": "", "url": "https://www.instagram.com/sabe_ucsi/p/DfE54mKkz3T/", "imgs": ["img/ig-36.jpg"], "video": false}, {"id": "ig-3", "cat": "recognition", "y": 2026, "date": "2026-12", "ym": "2026-12", "t": "New publication: One Ember One Vision, a century of charcoal", "place": "Kuala Sepetang", "with": "", "d": "Book on the charcoal heritage of Kuala Sepetang.", "url": "https://www.instagram.com/sabe_ucsi/reel/DgPk4XPp4nt/", "imgs": ["img/ig-3.jpg"], "video": true}, {"id": "ig-43", "cat": "recognition", "y": 2026, "date": "October 18, 2026", "ym": "2026-10", "t": "Penang Monthly: Rethinking industrial heritage, charcoal as black gold in Kuala Sepetang", "place": "Kuala Sepetang", "with": "Penang Monthly, Colllab", "d": "Article by William Tham.", "url": "https://www.instagram.com/sabe_ucsi/p/Deoh-Aak88p/", "imgs": ["img/ig-43.jpg"], "video": false}, {"id": "ig-48", "cat": "recognition", "y": 2026, "date": "October 02, 2026", "ym": "2026-10", "t": "Rising Reflections: Chiang Kai-shek Memorial Hall ideas exhibition", "place": "Taipei", "with": "", "d": "Text by Scarlet Koon; model 'New grounds'.", "url": "https://www.instagram.com/sabe_ucsi/p/DeBGNyzE7p4/", "imgs": ["img/ig-48.jpg"], "video": false}, {"id": "ig-129", "cat": "recognition", "y": 2026, "date": "2026-06", "ym": "2026-06", "t": "TANAHAIR exhibition, Asia Museum of Modern Art", "place": "Taichung", "with": "Asia Museum of Modern Art", "d": "Navigating Asianness from Malaysia.", "url": "https://www.instagram.com/doris_____q/p/DZ6dx11vDBW/", "imgs": ["img/ig-129.jpg"], "video": false}, {"id": "ig-99", "cat": "recognition", "y": 2026, "date": "2026-07", "ym": "2026-07", "t": "Gibert&Tan named among 20 Best Architecture and Design Firms in Malaysia", "place": "", "with": "", "d": "Studio of Dr Michael Gibert and Tan Seok Foong.", "url": "https://www.instagram.com/sabe_ucsi/p/DbAYnQtTKPC/", "imgs": ["img/ig-99.jpg"], "video": false}, {"id": "ig-93", "cat": "recognition", "y": 2026, "date": "July 28, 2026", "ym": "2026-07", "t": "Prof Teoh Chee Keong on the KLAF 2026 competition jury", "place": "MITEC, Kuala Lumpur", "with": "KLAF 2026", "d": "29 July to 1 August.", "url": "https://www.instagram.com/sabe_ucsi/p/DbU-cPck0oi/", "imgs": ["img/ig-93.jpg"], "video": false}, {"id": "ig-96", "cat": "recognition", "y": 2026, "date": "July 24, 2026", "ym": "2026-07", "t": "Sin Chew Daily feature: 石隆門, tradition and modernity", "place": "", "with": "Sin Chew Daily", "d": "", "url": "https://www.instagram.com/sabe_ucsi/p/DbMneLlzlIT/", "imgs": ["img/ig-96.jpg"], "video": false}, {"id": "ig-176", "cat": "recognition", "y": 2026, "date": "May 06, 2026", "ym": "2026-05", "t": "Sin Chew Daily: 与河共生, living with the river", "place": "Klang River", "with": "Sin Chew Daily", "d": "", "url": "https://www.instagram.com/sabe_ucsi/p/DYCSx6PE1uC/", "imgs": ["img/ig-176.jpg"], "video": false}, {"id": "ig-193", "cat": "recognition", "y": 2026, "date": "April 15, 2026", "ym": "2026-04", "t": "The Star: A story of resilience and respect", "place": "", "with": "The Star", "d": "Diploma in Architecture feature.", "url": "https://www.instagram.com/sabe_ucsi/p/DXN_WW7k8XK/", "imgs": ["img/ig-193.jpg"], "video": false}, {"id": "ig-152", "cat": "recognition", "y": 2026, "date": "2026-06", "ym": "2026-06", "t": "Malaysian Architecture Week: MAW Award drawings and models presentation", "place": "UR-MU, Kuala Lumpur", "with": "MAW, PAM", "d": "Borak session, 6 June.", "url": "https://www.instagram.com/sabe_ucsi/p/DY9g_sek1VG/", "imgs": ["img/ig-152.jpg"], "video": false}, {"id": "ig-199", "cat": "recognition", "y": 2026, "date": "January 22, 2026", "ym": "2026-01", "t": "R+N GradEx Exhibition 2026", "place": "", "with": "", "d": "", "url": "https://www.instagram.com/sabe_ucsi/p/DTz8CStk0Wj/", "imgs": ["img/ig-199.jpg"], "video": false}, {"id": "ig-114", "cat": "recognition", "y": 2026, "date": "2026-07", "ym": "2026-07", "t": "over//ground: Master of Architecture thesis review and exhibition", "place": "The LINC KL", "with": "", "d": "10 to 12 July.", "url": "https://www.instagram.com/sabe_ucsi/reel/Dah1OE_pBlq/", "imgs": ["img/ig-114.jpg"], "video": true}, {"id": "ig-140", "cat": "recognition", "y": 2026, "date": "2026-07", "ym": "2026-07", "t": "Beyond D' Grid: Interior Architecture final year exhibition", "place": "The LINC KL", "with": "", "d": "17 to 19 July.", "url": "https://www.instagram.com/reverie.dwg/p/DZhEnf7zK_3/", "imgs": ["img/ig-140.jpg"], "video": false}, {"id": "ig-119", "cat": "recognition", "y": 2026, "date": "2026-07", "ym": "2026-07", "t": "Architecture Graduation Show 2026: Unit A Malacca, Unit B Unzooing Taiping Zoo", "place": "Kuala Lumpur", "with": "", "d": "23 to 25 July; MONO: Traces of Coexistence.", "url": "https://www.instagram.com/sabe_ucsi/p/DaXK6IzzzWp/", "imgs": ["img/ig-119.jpg"], "video": false}, {"id": "ig-166", "cat": "hall-of-fame", "y": 2026, "date": "2026-05", "ym": "2026-05", "t": "Master of Architecture thesis by Robin Waweru Wambugu", "place": "", "with": "", "d": "Featured as a thoughtful and rigorous thesis.", "url": "https://www.instagram.com/sabe_ucsi/reel/DYgbnVYzcOJ/", "imgs": ["img/ig-166.jpg"], "video": true}, {"id": "ig-107", "cat": "community-projects", "y": 2026, "date": "2026-07", "ym": "2026-07", "t": "CYCU × UCSI USR International Workshop: Living with Water, ending in a live build", "place": "Taiping", "with": "CYCU (Taiwan), Colllab", "d": "5 to 11 July: Maxwell Hill, Burmese Pool, Taiping Lake Gardens; mudbrick and bamboo.", "url": "https://www.instagram.com/sabe_ucsi/p/DasPbezE7u-/", "imgs": ["img/ig-107.jpg"], "video": false}, {"id": "ig-165", "cat": "community-projects", "y": 2026, "date": "2026-07", "ym": "2026-07", "t": "Kuala Sepetang: a living model for sustainable development", "place": "Kuala Sepetang", "with": "Look Port Weld, Netseco", "d": "Three-day international conference and workshop, 31 July to 2 August.", "url": "https://www.instagram.com/lookportweld/p/DYgzjhpRaZW/", "imgs": ["img/ig-165.jpg"], "video": false}, {"id": "ig-68", "cat": "community-projects", "y": 2026, "date": "August 28, 2026", "ym": "2026-09", "t": "Natural Dye + Silkscreen Workshop and Rasa Pasar exhibition", "place": "GMBB, Kuala Lumpur", "with": "Gap Space, Colllab, GMBB", "d": "12 and 13 September.", "url": "https://www.instagram.com/gap__space/p/Dck1PPgx9bp/", "imgs": ["img/ig-68.jpg"], "video": false}, {"id": "ig-137", "cat": "community-projects", "y": 2026, "date": "June 16, 2026", "ym": "2026-06", "t": "Klang River Festival with Semester 2", "place": "Klang River, Kuala Lumpur", "with": "Klang River Festival", "d": "Design Studio 2 at the riverside.", "url": "https://www.instagram.com/sabe_ucsi/p/DZpQXKKk473/", "imgs": ["img/ig-137.jpg"], "video": false}, {"id": "ig-200", "cat": "community-projects", "y": 2026, "date": "2026-01", "ym": "2026-01", "t": "Reflections of New Village: projection and heritage exhibition", "place": "", "with": "Grassspace", "d": "11 new villages.", "url": "https://www.instagram.com/grassspace_design/reel/DTzE1pEEjuN/", "imgs": ["img/ig-200.jpg"], "video": true}, {"id": "ig-14", "cat": "experimental-courses", "y": 2026, "date": "2026-11", "ym": "2026-11", "t": "Unfolding Daylight: Material and Fabrication elective", "place": "UCSI University", "with": "", "d": "Sun-printed fabric lamps over altered umbrella frames, led by Doris Quek.", "url": "https://www.instagram.com/doris_____q/reel/Df6xiFIPnXg/", "imgs": ["img/ig-14.jpg"], "video": true}, {"id": "ig-21", "cat": "experimental-courses", "y": 2026, "date": "November 10, 2026", "ym": "2026-11", "t": "A Tour in the City: urban sketching walk", "place": "Kuala Lumpur", "with": "", "d": "14 November, from MRT Pasar Seni.", "url": "https://www.instagram.com/ucsiais/p/DfkBx6VSciz/", "imgs": ["img/ig-21.jpg"], "video": false}, {"id": "ig-163", "cat": "experimental-courses", "y": 2026, "date": "May 21, 2026", "ym": "2026-08", "t": "Kuala Lumpur to Suzhou: Interfaces of Experience, summer workshop", "place": "Suzhou, China", "with": "XJTLU", "d": "17 to 21 August, with digital fabrication at XJTLU.", "url": "https://www.instagram.com/sabe_ucsi/p/DYmey-lk5KF/", "imgs": ["img/ig-163.jpg"], "video": false}, {"id": "ig-185", "cat": "collaboration", "y": 2026, "date": "April 25, 2026", "ym": "2026-04", "t": "Sonic Dialogues: from Suzhou to Kuala Lumpur, lecture series", "place": "UCSI University", "with": "XJTLU Department of Architecture", "d": "Part 1, 27 April; Part 2, 18 May.", "url": "https://www.instagram.com/sabe_ucsi/p/DXlHBjyk-MK/", "imgs": ["img/ig-185.jpg"], "video": false}, {"id": "ig-70", "cat": "collaboration", "y": 2026, "date": "August 27, 2026", "ym": "2026-08", "t": "Suzhou Arts and Culture Festival: student work exhibition", "place": "Suzhou, China", "with": "XJTLU", "d": "30 and 31 August.", "url": "https://www.instagram.com/sabe_ucsi/p/Dci7xPME3zl/", "imgs": ["img/ig-70.jpg"], "video": false}, {"id": "ig-63", "cat": "collaboration", "y": 2026, "date": "September 11, 2026", "ym": "2026-09", "t": "Hybrid architecture from Nigeria's Igbo palaces to Shanghai's copytowns", "place": "Online", "with": "FUTO, Nigeria", "d": "21 September.", "url": "https://www.instagram.com/sabe_ucsi/p/DdJTqHckygp/", "imgs": ["img/ig-63.jpg"], "video": false}, {"id": "ig-162", "cat": "collaboration", "y": 2026, "date": "May 21, 2026", "ym": "2026-05", "t": "Open lecture and book launch, University of Warsaw visit", "place": "UCSI University", "with": "University of Warsaw", "d": "25 May.", "url": "https://www.instagram.com/sabe_ucsi/p/DYoKWAmTN6g/", "imgs": ["img/ig-162.jpg"], "video": false}, {"id": "ig-181", "cat": "collaboration", "y": 2026, "date": "April 30, 2026", "ym": "2026-05", "t": "Kuliah Tamu: guest lecture, adjunct professor programme", "place": "Online", "with": "Universitas Brawijaya", "d": "2 May.", "url": "https://www.instagram.com/sabe_ucsi/p/DXyajeVExN1/", "imgs": ["img/ig-181.jpg"], "video": false}, {"id": "ig-111", "cat": "collaboration", "y": 2026, "date": "2026-08", "ym": "2026-08", "t": "UUCC 1st International Multidisciplinary Conference", "place": "", "with": "", "d": "10 to 16 August.", "url": "https://www.instagram.com/sabe_ucsi/p/DanX-_ZTXNC/", "imgs": ["img/ig-111.jpg"], "video": false}, {"id": "ig-122", "cat": "collaboration", "y": 2026, "date": "2026-06", "ym": "2026-06", "t": "SABE guest talk: from copytowns to megacities", "place": "UCSI University", "with": "University of Nottingham Ningbo China", "d": "30 June.", "url": "https://www.instagram.com/sabe_ucsi/p/DaG-cUvIjys/", "imgs": ["img/ig-122.jpg"], "video": false}, {"id": "ig-189", "cat": "collaboration", "y": 2026, "date": "April 21, 2026", "ym": "2026-04", "t": "Sugarcrete: a global material for a global crisis", "place": "Online", "with": "University of East London", "d": "23 April.", "url": "https://www.instagram.com/sabe_ucsi/p/DXYvdJnEzCx/", "imgs": ["img/ig-189.jpg"], "video": false}];
+const COMM=[{"id": "pub-lenggong", "cat": "books", "y": 2023, "date": "2023", "ym": "2023-09", "t": "(Un)covering Lenggong Valley: Architecture and Archaeology", "place": "Lenggong Valley, Perak", "with": "Edited by James Lim and Sharon Ong", "d": "Nearly two million years of human history in the Lenggong Valley, with its village and small-town architecture, researched and drawn with SABE students. Published by Suburbia with SABE, UCSI University.", "url": "", "imgs": ["img/books/lenggong.jpg"], "cover": 1, "video": false, "pts": [{"ll": [5.1053, 100.9748]}]}, {"id": "hb-assemble", "cat": "handbooks", "y": 2020, "date": "13 Dec 2020", "ym": "2020-12", "t": "Assemble to Assembly: the construction handbook", "place": "Taman Keramat, Kuala Lumpur", "with": "Colllab", "d": "28 pages, drawn so volunteers and residents could build the Keramat Garden Library step by step.", "url": "", "imgs": ["img/books/assemble/01.jpg"], "video": false, "book": {"dir": "img/books/assemble", "n": 28}}, {"id": "hb-public-play", "cat": "handbooks", "y": 2020, "date": "Dec 2020", "ym": "2020-12", "t": "Public Play: the construction handbook", "place": "Kampung Belemang, Muar, Johor", "with": "Colllab", "d": "40 pages, a cut list for every step so villagers and students could build the playscape cubes together.", "url": "", "imgs": ["img/books/public-play/01.jpg"], "video": false, "book": {"dir": "img/books/public-play", "n": 40}}, {"id": "hb-goodwheel", "cat": "handbooks", "y": 2022, "date": "Nov 2022", "ym": "2022-11", "t": "Goodwheel For All: the dog wheelchair handbook", "place": "C.A.S.H animal shelter, Cheras, Selangor", "with": "Colllab", "d": "16 pages, tested twice by first-year students before the shelter owner assembled the flat-pack herself.", "url": "", "imgs": ["img/books/goodwheel/01.jpg"], "video": false, "book": {"dir": "img/books/goodwheel", "n": 16}}, {"id": "pub-bajautopia", "cat": "books", "y": 2022, "date": "2022", "ym": "2022-01", "t": "Bajautopia: Tales of Borneo's Sea Nomads", "place": "Semporna, Sabah", "with": "Edited by Dr Ng Keng Khoon and Ar. Farah Aliza Badaruddin", "d": "Essays and architectural research from SABE's final-year design studio on the future of the Bajau Laut community in Sabah.", "url": "", "imgs": ["img/books/bajautopia.jpg"], "video": false, "pts": [{"ll": [4.479, 118.611], "tbc": 1}], "cover": 1}, {"id": "cl-keramat", "cat": "colllab", "y": 2020, "date": "2020-09", "ym": "2020-09", "t": "Keramat Garden Library", "place": "AU2 ROLPOP, Rumah Pangsa Taman Keramat, Kuala Lumpur", "with": "Kelab Kebun Rumah Pangsa AU2, MyStarfish Foundation", "d": "A children's library built inside the AU2 flats' community garden, at the residents' own request: 24 bent-ply walls and 51 benches made at UCSI's Makelab. It was Colllab's founding project.", "url": "https://dorisquek.github.io/project.html?p=keramat", "lk": "Project page", "imgs": ["img/colllab/keramat-1.jpg", "img/colllab/keramat-2.jpg", "img/colllab/keramat-3.jpg"], "video": false, "pts": [{"ll": [3.16849, 101.74703], "n": "AU2 ROLPOP, Rumah Pangsa Taman Keramat"}]}, {"id": "cl-duologue", "cat": "colllab", "y": 2020, "date": "2020-06", "ym": "2020-06", "t": "Duologue", "place": "Online", "with": "SABE, UCSI University, MyStarfish Foundation", "d": "When the studios closed in 2020, SABE students ran a live online talk series. Each Duologue paired two speakers across a line, such as engineer and architect or city and community, with a student moderator.", "url": "https://dorisquek.github.io/project.html?p=duologue", "lk": "Project page", "imgs": ["img/colllab/duologue-1.jpg", "img/colllab/duologue-2.jpg", "img/colllab/duologue-3.jpg"], "video": false}, {"id": "cl-public-plays", "cat": "colllab", "y": 2020, "date": "2020-12", "ym": "2020-12", "t": "Public Plays · Belemang Playscape", "place": "Kampung Belemang, Muar, Johor", "with": "Khind Starfish Foundation, Muar River Times, Kawan Studio", "d": "A village that had gone years without a playground built its own. Over ten days, students, online volunteers and villagers put together a timber playscape from a construction handbook anyone could follow.", "url": "https://dorisquek.github.io/project.html?p=public-plays", "lk": "Project page", "imgs": ["img/colllab/public-plays-1.jpg", "img/colllab/public-plays-2.jpg", "img/colllab/public-plays-3.jpg"], "video": false, "pts": [{"ll": [2.15046, 102.61821]}]}, {"id": "cl-paws-eden", "cat": "colllab", "y": 2022, "date": "2022-05", "ym": "2022-05", "t": "Paw's Eden", "place": "C.A.S.H animal shelter, Bandar Mahkota Cheras, Selangor", "with": "Khind Starfish Foundation, C.A.S.H", "d": "A shaded play structure for the healthy dogs of a shelter of more than 200 animals, and a wheelchair design anyone can make for the injured ones. First-year students tested the handbook and built it on site.", "url": "https://dorisquek.github.io/project.html?p=paws-eden", "lk": "Project page", "imgs": ["img/colllab/paws-eden-1.jpg", "img/colllab/paws-eden-2.jpg", "img/colllab/paws-eden-3.jpg"], "video": false, "pts": [{"ll": [3.0569, 101.7898]}]}, {"id": "cl-reel-life", "cat": "colllab", "y": 2023, "date": "2023-02", "ym": "2023-02", "t": "Reel Life Archival", "place": "Pangkor Island and Kuala Sepetang, Perak", "with": "Design Studio 3, Interior Architecture Design 5, Kim Guan Fishery, Hoo Huat Boat Builder", "d": "An archive of Malaysia's coastal industries through interviews, photography, mapping, film and measured drawings, made with SABE studios. The name holds three reels: the fishing reel, the film reel and real life.", "url": "https://dorisquek.github.io/project.html?p=reel-life", "lk": "Project page", "imgs": ["img/colllab/reel-life-1.jpg", "img/colllab/reel-life-2.jpg", "img/colllab/reel-life-3.jpg"], "video": false}, {"id": "cl-unreel", "cat": "colllab", "y": 2023, "date": "2023-07", "ym": "2023-07", "t": "Unreel Pangkor Living Museum", "place": "Pekan Pangkor, Pangkor Island, Perak", "with": "Hello Pangkor, Kim Guan Fishery, Hoo Huat Boat Builder", "d": "A living museum built inside working places, the Kim Guan anchovy fishery and the Hoo Huat boatyard, so fading coastal trades are shown where they are still practised. Twelve students and eight Colllab members built it on site.", "url": "https://dorisquek.github.io/project.html?p=unreel", "lk": "Project page", "imgs": ["img/colllab/unreel-1.jpg", "img/colllab/unreel-2.jpg", "img/colllab/unreel-3.jpg"], "video": false, "pts": [{"ll": [4.23033, 100.57381], "n": "Pekan Pangkor, Pulau Pangkor"}]}, {"id": "cl-light-up-sinderut", "cat": "colllab", "y": 2024, "date": "2024-12", "ym": "2024-12", "t": "Light-Up Sinderut and Nyamuk", "place": "Kampung Ulu Sinderut (2024) and Kampung Nyamuk (2025), Kuala Lipis, Pahang", "with": "Lightup Borneo, Monash Malaysia Engineers Without Borders", "d": "River-powered electricity for Semai Orang Asli villages: river water runs through pipes to turn a small turbine, a faster route to power than the grid. Colllab and SABE members wired the boards at UCSI and laid the pipes on site.", "url": "https://dorisquek.github.io/project.html?p=light-up-sinderut", "lk": "Project page", "imgs": ["img/colllab/light-up-sinderut-1.jpg", "img/colllab/light-up-sinderut-2.jpg", "img/colllab/light-up-sinderut-3.jpg"], "video": false, "pts": [{"ll": [4.16484, 101.58179], "n": "Ulu Sinderut and Kampung Nyamuk, Lipis, Pahang"}]}, {"id": "cl-reimagining-charcoal", "cat": "colllab", "y": 2024, "date": "2024-10", "ym": "2024-10", "t": "Re:imagining Charcoal", "place": "Kuala Sepetang, Perak, and London, UK", "with": "Unit H, University of East London, British Council", "d": "A UK–Malaysia collaboration asking how Kuala Sepetang's mangrove charcoal, most of it exported, could stay and work locally. Kiln waste and shells became new materials, tested at UCSI's Makelab.", "url": "https://dorisquek.github.io/project.html?p=reimagining-charcoal", "lk": "Project page", "imgs": ["img/colllab/reimagining-charcoal-1.jpg", "img/colllab/reimagining-charcoal-2.jpg", "img/colllab/reimagining-charcoal-3.jpg"], "video": false, "pts": [{"ll": [4.83717, 100.63488]}], "to": {"n": "London", "ll": [51.5074, -0.1278]}}, {"id": "cl-gap-space", "cat": "colllab", "y": 2024, "date": "2024-09", "ym": "2024-09", "t": "Gap_Space.Pasar", "place": "Pasar Batu 4½, Old Klang Road, Kuala Lumpur", "with": "空想队 Daydreamer, Village Vision 新新村, Crew No.6, DuniaMotif, Story Thinker, KongsiKL", "d": "What can a market hold in its quiet hours? The student team 空想队 Daydreamer, guided by Colllab, turned the Old Klang Road 4½ Mile market's empty afternoons and evenings back into a place for the community.", "url": "https://dorisquek.github.io/project.html?p=gap-space", "lk": "Project page", "imgs": ["img/colllab/gap-space-1.jpg", "img/colllab/gap-space-2.jpg", "img/colllab/gap-space-3.jpg"], "video": false, "pts": [{"ll": [3.09248, 101.67529]}]}, {"id": "cl-new-villages", "cat": "colllab", "y": 2025, "date": "2025-09", "ym": "2025-09", "t": "Reflections of New Villages", "place": "Selangor New Villages; exhibited at SJK(C) Pandamaran, Klang", "with": "UCSI University, Grassspace Design, The Human Workshop", "d": "Eleven New Villages in Selangor documented as places still lived and shaped today: five months of filming, interviews and oral histories, with community workers, culture keepers and makers.", "url": "https://dorisquek.github.io/project.html?p=new-villages", "lk": "Project page", "imgs": ["img/colllab/new-villages-1.jpg", "img/colllab/new-villages-2.jpg", "img/colllab/new-villages-3.jpg"], "video": false, "pts": [{"ll": [3.0083, 101.4163], "n": "Kampung Baru Pandamaran, Klang (exhibition)", "tbc": 1}]}, {"id": "cl-creative-archival", "cat": "colllab", "y": 2025, "date": "2025-10", "ym": "2025-10", "t": "Creative Archival Workshop with NUS", "place": "Old Klang Road pasar, Kuala Lumpur", "with": "NUS College, Singapore", "d": "Over two days in the Old Klang Road pasar, NUS College students worked through the Creative Archival method: part of a two-year collaboration with NUS College.", "url": "https://dorisquek.github.io/project.html?p=creative-archival", "lk": "Project page", "imgs": ["img/colllab/creative-archival-1.jpg", "img/colllab/creative-archival-2.jpg", "img/colllab/creative-archival-3.jpg"], "video": false, "pts": [{"ll": [3.0935, 101.6795]}], "to": {"n": "Singapore", "s": "SG", "ll": [1.2966, 103.7764]}}, {"id": "ig-194", "cat": "awards", "y": 2026, "date": "April 15, 2026", "ym": "2026-04", "t": "Future Design Star Award (Gold), Lean Soong Hong", "place": "", "with": "Future Design Star Award", "d": "Gold award.", "url": "https://www.instagram.com/sabe_ucsi/p/DXJe9awk71l/", "imgs": ["img/ig-194.jpg", "img/ig-194-2.jpg", "img/ig-194-3.jpg", "img/ig-194-4.jpg", "img/ig-194-5.jpg", "img/ig-194-6.jpg", "img/ig-194-7.jpg", "img/ig-194-8.jpg"], "video": false}, {"id": "ig-191", "cat": "awards", "y": 2026, "date": "April 19, 2026", "ym": "2026-04", "t": "Future Design Star Award 2026 finalist, Goh Yee Her", "place": "", "with": "Future Design Star Award", "d": "Top 3 finalist from UCSI.", "url": "https://www.instagram.com/sabe_ucsi/p/DXT7AIIE8yV/", "imgs": ["img/ig-191.jpg", "img/ig-191-2.jpg", "img/ig-191-3.jpg", "img/ig-191-4.jpg", "img/ig-191-5.jpg", "img/ig-191-6.jpg", "img/ig-191-7.jpg", "img/ig-191-8.jpg", "img/ig-191-9.jpg"], "video": false}, {"id": "ig-192", "cat": "awards", "y": 2026, "date": "April 17, 2026", "ym": "2026-04", "t": "Future Design Star Award 2026 finalist, Goo Shu Han", "place": "", "with": "Future Design Star Award", "d": "Top 3 finalist from UCSI.", "url": "https://www.instagram.com/sabe_ucsi/p/DXQguNeE8-o/", "imgs": ["img/ig-192.jpg", "img/ig-192-2.jpg", "img/ig-192-3.jpg", "img/ig-192-4.jpg", "img/ig-192-5.jpg", "img/ig-192-6.jpg", "img/ig-192-7.jpg", "img/ig-192-8.jpg"], "video": false}, {"id": "ig-170", "cat": "awards", "y": 2026, "date": "May 14, 2026", "ym": "2026-05", "t": "Bronze Award, Poster Category, 18th RISM ISCU 2026, Michelle Lau", "place": "", "with": "RISM", "d": "", "url": "https://www.instagram.com/sabe_ucsi/p/DYUNfrYE3xK/", "imgs": ["img/ig-170.jpg", "img/ig-170-2.jpg", "img/ig-170-3.jpg", "img/ig-170-4.jpg"], "video": false}, {"id": "ig-77", "cat": "awards", "y": 2026, "date": "August 13, 2026", "ym": "2026-08", "t": "INDEX 2026, 2nd place, Superjury Spatial Category, Lee Yong Jia", "place": "", "with": "INDEX 2026", "d": "", "url": "https://www.instagram.com/sabe_ucsi/p/Db-on4Ek9mP/", "imgs": ["img/ig-77.jpg", "img/ig-77-2.jpg", "img/ig-77-3.jpg", "img/ig-77-4.jpg", "img/ig-77-5.jpg", "img/ig-77-6.jpg"], "video": false}, {"id": "ig-32", "cat": "awards", "y": 2026, "date": "November 01, 2026", "ym": "2026-11", "t": "PAM-PAASWE Academic Excellence Award (Part 2), Puveryanca Priya", "place": "", "with": "PAM, PAASWE", "d": "", "url": "https://www.instagram.com/sabe_ucsi/p/DfMoNPfE8Tz/", "imgs": ["img/ig-32.jpg", "img/ig-32-2.jpg", "img/ig-32-3.jpg", "img/ig-32-4.jpg", "img/ig-32-5.jpg", "img/ig-32-6.jpg", "img/ig-32-7.jpg", "img/ig-32-8.jpg", "img/ig-32-9.jpg"], "video": false}, {"id": "ig-36", "cat": "awards", "y": 2026, "date": "October 29, 2026", "ym": "2026-11", "t": "PAM-PAASWE Academic Excellence Award (Part 1), Andrew Yong", "place": "", "with": "PAM, PAASWE", "d": "", "url": "https://www.instagram.com/sabe_ucsi/p/DfE54mKkz3T/", "imgs": ["img/ig-36.jpg", "img/ig-36-2.jpg", "img/ig-36-3.jpg", "img/ig-36-4.jpg", "img/ig-36-5.jpg", "img/ig-36-6.jpg", "img/ig-36-7.jpg", "img/ig-36-8.jpg", "img/ig-36-9.jpg"], "video": false}, {"id": "ig-3", "mp4": "img/ig-3.mp4", "cat": "books", "y": 2026, "date": "2026-12", "ym": "2026-12", "t": "New publication: One Ember One Vision, a century of charcoal", "place": "Kuala Sepetang", "with": "", "d": "Book on the charcoal heritage of Kuala Sepetang.", "url": "https://www.instagram.com/sabe_ucsi/reel/DgPk4XPp4nt/", "imgs": ["img/ig-3.jpg"], "video": true, "pts": [{"ll": [4.8381, 100.6286]}]}, {"id": "ig-43", "cat": "press", "y": 2026, "date": "October 18, 2026", "ym": "2026-10", "t": "Penang Monthly: Rethinking industrial heritage, charcoal as black gold in Kuala Sepetang", "place": "Kuala Sepetang", "with": "Penang Monthly, Colllab", "d": "Article by William Tham.", "url": "https://www.instagram.com/sabe_ucsi/p/Deoh-Aak88p/", "imgs": ["img/ig-43.jpg"], "video": false, "pts": [{"ll": [4.83717, 100.63488]}]}, {"id": "ig-48", "cat": "exhibitions", "y": 2026, "date": "October 02, 2026", "ym": "2026-10", "t": "Rising Reflections: Chiang Kai-shek Memorial Hall ideas exhibition", "place": "Taipei", "with": "", "d": "Text by Scarlet Koon; model 'New grounds'.", "url": "https://www.instagram.com/sabe_ucsi/p/DeBGNyzE7p4/", "imgs": ["img/ig-48.jpg", "img/ig-48-2.jpg", "img/ig-48-4.jpg", "img/ig-48-5.jpg", "img/ig-48-6.jpg"], "video": false}, {"id": "ig-129", "cat": "exhibitions", "y": 2026, "date": "2026-06", "ym": "2026-06", "t": "TANAHAIR exhibition, Asia Museum of Modern Art", "place": "Taichung", "with": "Asia Museum of Modern Art", "d": "Navigating Asianness from Malaysia.", "url": "https://www.instagram.com/doris_____q/p/DZ6dx11vDBW/", "imgs": ["img/ig-129.jpg"], "video": false}, {"id": "ig-99", "cat": "exhibitions", "y": 2026, "date": "2026-07", "ym": "2026-07", "t": "Gibert&Tan named among 20 Best Architecture and Design Firms in Malaysia", "place": "", "with": "", "d": "Studio of Dr Michael Gibert and Tan Seok Foong.", "url": "https://www.instagram.com/sabe_ucsi/p/DbAYnQtTKPC/", "imgs": ["img/ig-99.jpg"], "video": false}, {"id": "ig-93", "cat": "exhibitions", "y": 2026, "date": "July 28, 2026", "ym": "2026-07", "t": "Prof Teoh Chee Keong on the KLAF 2026 competition jury", "place": "MITEC, Kuala Lumpur", "with": "KLAF 2026", "d": "29 July to 1 August.", "url": "https://www.instagram.com/sabe_ucsi/p/DbU-cPck0oi/", "imgs": ["img/ig-93.jpg", "img/ig-93-2.jpg", "img/ig-93-3.jpg", "img/ig-93-4.jpg", "img/ig-93-5.jpg", "img/ig-93-6.jpg", "img/ig-93-7.jpg"], "video": false}, {"id": "ig-96", "cat": "press", "y": 2026, "date": "July 24, 2026", "ym": "2026-07", "t": "Sin Chew Daily feature: 石隆門, tradition and modernity", "place": "", "with": "Sin Chew Daily", "d": "", "url": "https://www.instagram.com/sabe_ucsi/p/DbMneLlzlIT/", "imgs": ["img/ig-96.jpg"], "video": false}, {"id": "ig-176", "cat": "press", "y": 2026, "date": "May 06, 2026", "ym": "2026-05", "t": "Sin Chew Daily: 与河共生, living with the river", "place": "Klang River", "with": "Sin Chew Daily", "d": "", "url": "https://www.instagram.com/sabe_ucsi/p/DYCSx6PE1uC/", "imgs": ["img/ig-176.jpg"], "video": false, "pts": [{"ll": [3.0885, 101.679]}]}, {"id": "ig-193", "cat": "press", "y": 2026, "date": "April 15, 2026", "ym": "2026-04", "t": "The Star: A story of resilience and respect", "place": "", "with": "The Star", "d": "Diploma in Architecture feature.", "url": "https://www.instagram.com/sabe_ucsi/p/DXN_WW7k8XK/", "imgs": ["img/ig-193.jpg"], "video": false}, {"id": "ig-152", "cat": "exhibitions", "y": 2026, "date": "2026-06", "ym": "2026-06", "t": "Malaysian Architecture Week: MAW Award drawings and models presentation", "place": "UR-MU, Kuala Lumpur", "with": "MAW, PAM", "d": "Borak session, 6 June.", "url": "https://www.instagram.com/sabe_ucsi/p/DY9g_sek1VG/", "imgs": ["img/ig-152.jpg"], "video": false}, {"id": "ig-199", "cat": "exhibitions", "y": 2026, "date": "January 22, 2026", "ym": "2026-01", "t": "R+N GradEx Exhibition 2026", "place": "", "with": "", "d": "", "url": "https://www.instagram.com/sabe_ucsi/p/DTz8CStk0Wj/", "imgs": ["img/ig-199.jpg"], "video": false}, {"id": "ig-114", "mp4": "img/ig-114.mp4", "cat": "exhibitions", "y": 2026, "date": "2026-07", "ym": "2026-07", "t": "over//ground: Master of Architecture thesis review and exhibition", "place": "The LINC KL", "with": "", "d": "10 to 12 July.", "url": "https://www.instagram.com/sabe_ucsi/reel/Dah1OE_pBlq/", "imgs": ["img/ig-114.jpg"], "video": true}, {"id": "ig-140", "cat": "exhibitions", "y": 2026, "date": "2026-07", "ym": "2026-07", "t": "Beyond D' Grid: Interior Architecture final year exhibition", "place": "The LINC KL", "with": "", "d": "17 to 19 July.", "url": "https://www.instagram.com/reverie.dwg/p/DZhEnf7zK_3/", "imgs": ["img/ig-140.jpg"], "video": false}, {"id": "ig-119", "cat": "exhibitions", "y": 2026, "date": "2026-07", "ym": "2026-07", "t": "Architecture Graduation Show 2026: Unit A Malacca, Unit B Unzooing Taiping Zoo", "place": "Kuala Lumpur", "with": "", "d": "23 to 25 July; MONO: Traces of Coexistence.", "url": "https://www.instagram.com/sabe_ucsi/p/DaXK6IzzzWp/", "imgs": ["img/ig-119.jpg"], "video": false}, {"id": "ig-166", "mp4": "img/ig-166.mp4", "cat": "hall-of-fame", "y": 2026, "date": "2026-05", "ym": "2026-05", "t": "Master of Architecture thesis by Robin Waweru Wambugu", "place": "", "with": "", "d": "Featured as a thoughtful and rigorous thesis.", "url": "https://www.instagram.com/sabe_ucsi/reel/DYgbnVYzcOJ/", "imgs": ["img/ig-166.jpg"], "video": true}, {"id": "ig-107", "cat": "community-projects", "y": 2026, "date": "2026-07", "ym": "2026-07", "t": "CYCU × UCSI USR International Workshop: Living with Water, ending in a live build", "place": "Taiping", "with": "CYCU (Taiwan), Colllab", "d": "5 to 11 July: Maxwell Hill, Burmese Pool, Taiping Lake Gardens; mudbrick and bamboo.", "url": "https://www.instagram.com/sabe_ucsi/p/DasPbezE7u-/", "imgs": ["img/ig-107.jpg", "img/usr26-1.jpg", "img/usr26-2.jpg", "img/usr26-3.jpg", "img/usr26-4.jpg", "img/usr26-5.jpg"], "video": false, "pts": [{"ll": [4.8548, 100.74915], "n": "Taiping Lake Gardens, Taiping"}]}, {"id": "ig-165", "cat": "community-projects", "y": 2026, "date": "2026-07", "ym": "2026-07", "t": "Kuala Sepetang: a living model for sustainable development", "place": "Kuala Sepetang", "with": "Look Port Weld, Netseco", "d": "Three-day international conference and workshop, 31 July to 2 August.", "url": "https://www.instagram.com/lookportweld/p/DYgzjhpRaZW/", "imgs": ["img/ig-165.jpg"], "video": false, "pts": [{"ll": [4.8381, 100.6286], "n": "Kuala Sepetang, Perak"}]}, {"id": "ig-68", "cat": "community-projects", "y": 2026, "date": "August 28, 2026", "ym": "2026-09", "t": "Natural Dye + Silkscreen Workshop and Rasa Pasar exhibition", "place": "GMBB, Kuala Lumpur", "with": "Gap Space, Colllab, GMBB", "d": "12 and 13 September.", "url": "https://www.instagram.com/gap__space/p/Dck1PPgx9bp/", "imgs": ["img/ig-68.jpg"], "video": false, "pts": [{"ll": [3.14475, 101.70453], "n": "GMBB, Jalan Robertson, Kuala Lumpur"}]}, {"id": "ig-137", "cat": "community-projects", "y": 2026, "date": "June 16, 2026", "ym": "2026-06", "t": "Klang River Festival with Semester 2", "place": "Klang River, Kuala Lumpur", "with": "Klang River Festival", "d": "Design Studio 2 at the riverside.", "url": "https://www.instagram.com/sabe_ucsi/p/DZpQXKKk473/", "imgs": ["img/ig-137.jpg"], "video": false, "pts": [{"ll": [3.0885, 101.679], "n": "Klang River, Kuala Lumpur", "tbc": 1}]}, {"id": "ig-200", "cat": "community-projects", "y": 2026, "date": "2026-01", "ym": "2026-01", "t": "Reflections of New Village: projection and heritage exhibition", "place": "", "with": "Grassspace", "d": "11 new villages.", "url": "https://www.instagram.com/grassspace_design/reel/DTzE1pEEjuN/", "imgs": ["img/ig-200.jpg"], "video": true}, {"id": "ig-14", "cat": "material-fab", "y": 2026, "date": "2026-11", "ym": "2026-11", "t": "Unfolding Daylight: Material and Fabrication elective", "place": "UCSI University", "with": "", "d": "Sun-printed fabric lamps over altered umbrella frames, led by Doris Quek.", "url": "https://www.instagram.com/doris_____q/reel/Df6xiFIPnXg/", "imgs": ["img/ig-14.jpg"], "video": true, "pts": [{"ll": [3.0775, 101.733], "n": "UCSI University, Cheras"}]}, {"id": "ig-21", "cat": "cinematic", "y": 2026, "date": "November 10, 2026", "ym": "2026-11", "t": "A Tour in the City: urban sketching walk", "place": "Kuala Lumpur", "with": "", "d": "14 November, from MRT Pasar Seni.", "url": "https://www.instagram.com/ucsiais/p/DfkBx6VSciz/", "imgs": ["img/ig-21.jpg"], "video": false}, {"id": "ig-163", "cat": "material-fab", "y": 2026, "date": "May 21, 2026", "ym": "2026-08", "t": "Kuala Lumpur to Suzhou: Interfaces of Experience, summer workshop", "place": "Suzhou, China", "with": "XJTLU", "d": "17 to 21 August, with digital fabrication at XJTLU.", "url": "https://www.instagram.com/sabe_ucsi/p/DYmey-lk5KF/", "imgs": ["img/ig-163.jpg"], "video": false, "pts": [{"ll": [31.2747, 120.7375], "n": "XJTLU, Suzhou, China", "tbc": 1}]}, {"id": "ig-185", "cat": "collaboration", "y": 2026, "date": "April 25, 2026", "ym": "2026-04", "t": "Sonic Dialogues: from Suzhou to Kuala Lumpur, lecture series", "place": "UCSI University", "with": "XJTLU Department of Architecture", "d": "Part 1, 27 April; Part 2, 18 May.", "url": "https://www.instagram.com/sabe_ucsi/p/DXlHBjyk-MK/", "imgs": ["img/ig-185.jpg", "img/ig-185-4.jpg"], "video": false}, {"id": "ig-70", "cat": "collaboration", "y": 2026, "date": "August 27, 2026", "ym": "2026-08", "t": "Suzhou Arts and Culture Festival: student work exhibition", "place": "Suzhou, China", "with": "XJTLU", "d": "30 and 31 August.", "url": "https://www.instagram.com/sabe_ucsi/p/Dci7xPME3zl/", "imgs": ["img/ig-70.jpg", "img/ig-70-2.jpg", "img/ig-70-3.jpg", "img/ig-70-4.jpg", "img/ig-70-5.jpg", "img/ig-70-6.jpg"], "video": false}, {"id": "ig-63", "cat": "collaboration", "y": 2026, "date": "September 11, 2026", "ym": "2026-09", "t": "Hybrid architecture from Nigeria's Igbo palaces to Shanghai's copytowns", "place": "Online", "with": "FUTO, Nigeria", "d": "21 September.", "url": "https://www.instagram.com/sabe_ucsi/p/DdJTqHckygp/", "imgs": ["img/ig-63.jpg", "img/ig-63-2.jpg", "img/ig-63-3.jpg", "img/ig-63-4.jpg", "img/ig-63-5.jpg", "img/ig-63-6.jpg"], "video": false}, {"id": "ig-162", "cat": "collaboration", "y": 2026, "date": "May 21, 2026", "ym": "2026-05", "t": "Open lecture and book launch, University of Warsaw visit", "place": "UCSI University", "with": "University of Warsaw", "d": "25 May.", "url": "https://www.instagram.com/sabe_ucsi/p/DYoKWAmTN6g/", "imgs": ["img/ig-162.jpg"], "video": false}, {"id": "ig-181", "cat": "collaboration", "y": 2026, "date": "April 30, 2026", "ym": "2026-05", "t": "Kuliah Tamu: guest lecture, adjunct professor programme", "place": "Online", "with": "Universitas Brawijaya", "d": "2 May.", "url": "https://www.instagram.com/sabe_ucsi/p/DXyajeVExN1/", "imgs": ["img/ig-181.jpg", "img/ig-181-2.jpg"], "video": false}, {"id": "ig-111", "cat": "collaboration", "y": 2026, "date": "2026-08", "ym": "2026-08", "t": "UUCC 1st International Multidisciplinary Conference", "place": "", "with": "", "d": "10 to 16 August.", "url": "https://www.instagram.com/sabe_ucsi/p/DanX-_ZTXNC/", "imgs": ["img/ig-111.jpg"], "video": false}, {"id": "ig-122", "cat": "collaboration", "y": 2026, "date": "2026-06", "ym": "2026-06", "t": "SABE guest talk: from copytowns to megacities", "place": "UCSI University", "with": "University of Nottingham Ningbo China", "d": "30 June.", "url": "https://www.instagram.com/sabe_ucsi/p/DaG-cUvIjys/", "imgs": ["img/ig-122.jpg"], "video": false}, {"id": "ig-189", "cat": "collaboration", "y": 2026, "date": "April 21, 2026", "ym": "2026-04", "t": "Sugarcrete: a global material for a global crisis", "place": "Online", "with": "University of East London", "d": "23 April.", "url": "https://www.instagram.com/sabe_ucsi/p/DXYvdJnEzCx/", "imgs": ["img/ig-189.jpg", "img/ig-189-2.jpg", "img/ig-189-3.jpg", "img/ig-189-4.jpg", "img/ig-189-5.jpg"], "video": false}, {"id": "pub-rezeki", "cat": "books", "y": 2026, "ym": "2026-07", "t": "Rezeki 隨遇而生: exhibition reader", "place": "Asia MoMA, Taichung", "with": "Colllab", "d": "Reader for the Rezeki exhibition, curated by Doris Quek: six short texts in English and Chinese, each answered by a group of artists. Printed with the support of Nets Printwork.", "url": "", "imgs": ["img/books/rezeki/01.jpg"], "video": false, "book": {"dir": "img/books/rezeki", "n": 27}}, {"id": "igo-DQIv2eIE8V8", "cat": "awards", "y": 2025, "date": "October 2025", "ym": "2025-10", "t": "PAASWE 2025: Archipelago Booth silver and Stick Structure 2nd prize", "place": "", "with": "PAM Annual Architecture Student Works Exhibition 2025", "d": "Diploma and degree teams at PAASWE 2025, themed “Archipelago: Shared Roots of Malaysian Architecture”: Best Booth silver and 2nd prize in the Architecture Stick Structure Competition.", "url": "", "imgs": ["img/old/DQIv2eIE8V8-1.jpg", "img/old/DQIv2eIE8V8-2.jpg", "img/old/DQIv2eIE8V8-3.jpg", "img/old/DQIv2eIE8V8-4.jpg", "img/old/DQIv2eIE8V8-5.jpg", "img/old/DQIv2eIE8V8-6.jpg", "img/old/DQIv2eIE8V8-7.jpg"], "video": false}, {"id": "igo-DQGRTM5k1Sq", "cat": "awards", "y": 2025, "date": "October 2025", "ym": "2025-10", "t": "KL Park Festival 2025: Young Expression Competition awards", "place": "", "with": "KL Park Festival", "d": "SABE teams brought home several awards over three days of the Young Expression Competition.", "url": "", "imgs": ["img/old/DQGRTM5k1Sq-1.jpg", "img/old/DQGRTM5k1Sq-2.jpg", "img/old/DQGRTM5k1Sq-3.jpg", "img/old/DQGRTM5k1Sq-4.jpg", "img/old/DQGRTM5k1Sq-5.jpg", "img/old/DQGRTM5k1Sq-6.jpg", "img/old/DQGRTM5k1Sq-7.jpg", "img/old/DQGRTM5k1Sq-8.jpg", "img/old/DQGRTM5k1Sq-9.jpg", "img/old/DQGRTM5k1Sq-10.jpg", "img/old/DQGRTM5k1Sq-11.jpg", "img/old/DQGRTM5k1Sq-12.jpg"], "video": false}, {"id": "igo-DOYb5edk987", "cat": "awards", "y": 2025, "date": "September 2025", "ym": "2025-09", "t": "MARTABAT 2025: 1st in Design and 2nd in Installation", "place": "", "with": "UKM · 36th Architectural Student Workshop", "d": "31 architecture students at the 36th Architectural Student Workshop, hosted by Universiti Kebangsaan Malaysia, 23–26 August 2025.", "url": "", "imgs": ["img/old/DOYb5edk987-1.jpg", "img/old/DOYb5edk987-2.jpg", "img/old/DOYb5edk987-3.jpg", "img/old/DOYb5edk987-4.jpg", "img/old/DOYb5edk987-5.jpg", "img/old/DOYb5edk987-6.jpg", "img/old/DOYb5edk987-7.jpg", "img/old/DOYb5edk987-8.jpg", "img/old/DOYb5edk987-9.jpg", "img/old/DOYb5edk987-10.jpg", "img/old/DOYb5edk987-11.jpg", "img/old/DOYb5edk987-12.jpg", "img/old/DOYb5edk987-13.jpg", "img/old/DOYb5edk987-14.jpg", "img/old/DOYb5edk987-15.jpg", "img/old/DOYb5edk987-16.jpg", "img/old/DOYb5edk987-17.jpg", "img/old/DOYb5edk987-18.jpg", "img/old/DOYb5edk987-19.jpg", "img/old/DOYb5edk987-20.jpg"], "video": false}, {"id": "igo-DKUbi0LzfGV", "cat": "awards", "y": 2025, "date": "May 2025", "ym": "2025-05", "t": "Next Bath design competition: first prize, Gnoh Yu En", "place": "", "with": "Big Bath", "d": "Five Interior Architecture students among the top 10 finalists; first prize to Gnoh Yu En (Semester 4).", "url": "", "imgs": ["img/old/DKUbi0LzfGV-1.jpg", "img/old/DKUbi0LzfGV-2.jpg", "img/old/DKUbi0LzfGV-3.jpg", "img/old/DKUbi0LzfGV-4.jpg", "img/old/DKUbi0LzfGV-5.jpg", "img/old/DKUbi0LzfGV-6.jpg", "img/old/DKUbi0LzfGV-7.jpg", "img/old/DKUbi0LzfGV-8.jpg"], "video": false}, {"id": "igo-DJdxlw5z_O7", "cat": "hall-of-fame", "y": 2025, "date": "May 2025", "ym": "2025-05", "t": "Joanne Chan Wen Hui, SABE’s first valedictorian", "place": "", "with": "UCSI University", "d": "The first valedictorian from the School of Architecture and Built Environment.", "url": "", "imgs": ["img/old/DJdxlw5z_O7-1.jpg", "img/old/DJdxlw5z_O7-2.jpg"], "video": false}, {"id": "igo-DJWkGUjSbwR", "cat": "exhibitions", "y": 2025, "date": "May 2025", "ym": "2025-05", "t": "Malaysian Architecture Week exhibition: James Lim and Sharon Ong", "place": "", "with": "Malaysian Architecture Week", "d": "Two of the featured contributors in the year’s MAW exhibition.", "url": "", "imgs": ["img/old/DJWkGUjSbwR-1.jpg", "img/old/DJWkGUjSbwR-2.jpg", "img/old/DJWkGUjSbwR-3.jpg", "img/old/DJWkGUjSbwR-4.jpg"], "video": false}, {"id": "igo-C4kIsVURO_u", "cat": "awards", "y": 2024, "date": "March 2024", "ym": "2024-03", "t": "Congratulations, Tan Han Leong and Jordan Soo Mao Soon", "place": "", "with": "", "d": "", "url": "", "imgs": ["img/old/C4kIsVURO_u-1.jpg"], "video": false}, {"id": "igo-C4cHWUwxrKf", "cat": "awards", "y": 2024, "date": "March 2024", "ym": "2024-03", "t": "Congratulations, Prof Dr Nangkula Utaberta", "place": "", "with": "", "d": "", "url": "", "imgs": ["img/old/C4cHWUwxrKf-1.jpg"], "video": false}, {"id": "igo-CzSp9cWLJ-l", "cat": "awards", "y": 2023, "date": "November 2023", "ym": "2023-11", "t": "17th PAASWE 2023: Best Booth silver and competition winners", "place": "", "with": "PAM Annual Architecture Student Works Exhibition 2023", "d": "At 1 Utama, 4–8 October 2023: Best Booth silver, Best Booth Display consolation, and winners of the sketching and straw abstract art competitions.", "url": "", "imgs": ["img/old/CzSp9cWLJ-l-1.jpg", "img/old/CzSp9cWLJ-l-2.jpg", "img/old/CzSp9cWLJ-l-3.jpg", "img/old/CzSp9cWLJ-l-4.jpg", "img/old/CzSp9cWLJ-l-5.jpg", "img/old/CzSp9cWLJ-l-6.jpg", "img/old/CzSp9cWLJ-l-7.jpg", "img/old/CzSp9cWLJ-l-8.jpg", "img/old/CzSp9cWLJ-l-9.jpg"], "video": false}, {"id": "igo-CzIg62UrbyD", "cat": "awards", "y": 2023, "date": "October 2023", "ym": "2023-10", "t": "CTBUH Student Design Competition 2023: Scarlet Koon Si Qi", "place": "", "with": "CTBUH", "d": "Master of Architecture winner with “The Growing Hub”, inspired by the Metabolism movement and the kampung.", "url": "", "imgs": ["img/old/CzIg62UrbyD-1.jpg", "img/old/CzIg62UrbyD-2.jpg", "img/old/CzIg62UrbyD-3.jpg"], "video": false}, {"id": "igo-CvWUr_nrNqf", "cat": "awards", "y": 2023, "date": "July 2023", "ym": "2023-07", "t": "Best Presenter: Woon Zi Zheng", "place": "", "with": "5th Architecture Students Design Competition", "d": "", "url": "", "imgs": ["img/old/CvWUr_nrNqf-1.jpg", "img/old/CvWUr_nrNqf-2.jpg", "img/old/CvWUr_nrNqf-3.jpg"], "video": false}, {"id": "igo-CmN4eWnSt7q", "cat": "awards", "y": 2022, "date": "December 2022", "ym": "2022-12", "t": "AYDA Awards 2022: gold, honourable mention and best university", "place": "", "with": "Asia Young Designer Awards", "d": "Gold to Young Hui Qi, honourable mention to Tien Jun Xiang, and Best College/University (Architecture) to UCSI.", "url": "", "imgs": ["img/old/CmN4eWnSt7q-1.jpg", "img/old/CmN4eWnSt7q-2.jpg", "img/old/CmN4eWnSt7q-3.jpg", "img/old/CmN4eWnSt7q-4.jpg"], "video": false}, {"id": "igo-Cj0OGzoP4Sp", "cat": "awards", "y": 2022, "date": "October 2022", "ym": "2022-10", "t": "ROCA One Day Design Challenge: first prize and top 10", "place": "", "with": "ROCA", "d": "", "url": "", "imgs": ["img/old/Cj0OGzoP4Sp-1.jpg", "img/old/Cj0OGzoP4Sp-2.jpg"], "video": false}, {"id": "igo-CjuKTBPPQAa", "cat": "awards", "y": 2022, "date": "October 2022", "ym": "2022-10", "t": "National Urban Design Awards gold: Tien Jun Xiang", "place": "", "with": "National Urban Design Awards", "d": "Master of Architecture (Part 2).", "url": "", "imgs": ["img/old/CjuKTBPPQAa-1.jpg", "img/old/CjuKTBPPQAa-2.jpg", "img/old/CjuKTBPPQAa-3.jpg", "img/old/CjuKTBPPQAa-4.jpg", "img/old/CjuKTBPPQAa-5.jpg", "img/old/CjuKTBPPQAa-6.jpg", "img/old/CjuKTBPPQAa-7.jpg", "img/old/CjuKTBPPQAa-8.jpg", "img/old/CjuKTBPPQAa-9.jpg"], "video": false}, {"id": "igo-CjmNl-vvPy5", "cat": "awards", "y": 2022, "date": "October 2022", "ym": "2022-10", "t": "PAM Student Award 2022: finalists and winner", "place": "", "with": "PAM", "d": "", "url": "", "imgs": ["img/old/CjmNl-vvPy5-1.jpg", "img/old/CjmNl-vvPy5-2.jpg", "img/old/CjmNl-vvPy5-3.jpg", "img/old/CjmNl-vvPy5-4.jpg", "img/old/CjmNl-vvPy5-5.jpg", "img/old/CjmNl-vvPy5-6.jpg", "img/old/CjmNl-vvPy5-7.jpg", "img/old/CjmNl-vvPy5-8.jpg"], "video": false}, {"id": "igo-CW7mbXLv5B6", "cat": "exhibitions", "y": 2021, "date": "November 2021", "ym": "2021-11", "t": "Crafting Architecture at the Malaysia Art Ecosystem Festival", "place": "", "with": "MAEF · World Trade Centre KL", "d": "", "url": "", "imgs": ["img/old/CW7mbXLv5B6-1.jpg", "img/old/CW7mbXLv5B6-2.jpg", "img/old/CW7mbXLv5B6-3.jpg", "img/old/CW7mbXLv5B6-4.jpg", "img/old/CW7mbXLv5B6-5.jpg", "img/old/CW7mbXLv5B6-6.jpg"], "video": false}, {"id": "igo-B5iMAWcnw9k", "cat": "awards", "y": 2019, "date": "November 2019", "ym": "2019-11", "t": "Inyala: Best Inspiration and Best Use of Technology", "place": "", "with": "Inyala", "d": "", "url": "", "imgs": ["img/old/B5iMAWcnw9k-1.jpg", "img/old/B5iMAWcnw9k-2.jpg", "img/old/B5iMAWcnw9k-3.jpg", "img/old/B5iMAWcnw9k-4.jpg"], "video": false}, {"id": "igo-B4faB-3nte2", "cat": "awards", "y": 2019, "date": "November 2019", "ym": "2019-11", "t": "Arcasia 2019 Student Design Competition: silver for Malaysia", "place": "", "with": "Arcasia", "d": "", "url": "", "imgs": ["img/old/B4faB-3nte2-1.jpg", "img/old/B4faB-3nte2-2.jpg", "img/old/B4faB-3nte2-3.jpg", "img/old/B4faB-3nte2-4.jpg", "img/old/B4faB-3nte2-5.jpg"], "video": false}, {"id": "igo-BrAZI_OgVZU", "cat": "awards", "y": 2018, "date": "December 2018", "ym": "2018-12", "t": "AYDA Awards 2018 finalist: Chia Mui Gun", "place": "", "with": "Asia Young Designer Awards", "d": "Interior design category.", "url": "", "imgs": ["img/old/BrAZI_OgVZU-1.jpg"], "video": false}, {"id": "igo-BehKP0RhK9w", "cat": "exhibitions", "y": 2018, "date": "January 2018", "ym": "2018-01", "t": "Architecture exhibition at Kongsi KL", "place": "", "with": "Kongsi KL", "d": "Student work from 2017.", "url": "", "imgs": ["img/old/BehKP0RhK9w-1.jpg", "img/old/BehKP0RhK9w-2.jpg"], "video": false}, {"id": "yb-0719-studio", "cat": "books", "y": 2019, "date": "July 2019", "ym": "2019-07", "t": "SABE . 07.19 . Year 1+2 . Studio", "place": "", "with": "Yearbook", "d": "Studio projects from Years 1 and 2, July 2019 semester, B.Sc. (Hons) in Architecture: Recreating Wear-able Architecture, Habitable Pavilion, Unity, and Architectural Impermanence.", "url": "", "imgs": ["img/books/yb/yb_0719_01.jpg", "img/books/yb/yb_0719_01_insights.jpg"], "video": false}, {"id": "yb-0719-unit", "cat": "books", "y": 2019, "date": "July 2019", "ym": "2019-07", "t": "SABE . 07.19 . Year 03 . Unit", "place": "", "with": "Yearbook", "d": "Year 3 unit projects, July 2019 semester: Unit A Between City and Landscape, Unit B Tragedy of the Commons, Unit C Beyond a Box.", "url": "", "imgs": ["img/books/yb/yb_0719_02.jpg", "img/books/yb/yb_0719_02_insights.jpg"], "video": false}, {"id": "yb-0120-studio", "cat": "books", "y": 2020, "date": "January 2020", "ym": "2020-01", "t": "SABE . 01.20 . Year 1+2 . Studio", "place": "", "with": "Yearbook", "d": "Studio projects from Years 1 and 2, January 2020 semester, B.Sc. (Hons) in Architecture: Recreating Furniture-able Architecture, Habitable Architecture, Living Memory, and Crafting.", "url": "", "imgs": ["img/books/yb/yb_0120_01.jpg", "img/books/yb/yb_0120_01_insights.jpg"], "video": false}, {"id": "yb-0120-unit", "cat": "books", "y": 2020, "date": "January 2020", "ym": "2020-01", "t": "SABE . 01.20 . Year 03 . Unit", "place": "", "with": "Yearbook", "d": "Year 3 unit projects, January 2020 semester: Unit A Identity vs Locality, Unit B Sequence & Consequence, Unit C Architectonics of Post-Anthropocene.", "url": "", "imgs": ["img/books/yb/yb_0120_02.jpg", "img/books/yb/yb_0120_02_insights.jpg"], "video": false}];
+// map points for the Projects tab, from COMM entries that carry pts (and optionally "to": a partner city abroad)
+COMM.forEach(e=>(e.pts||[]).forEach((pt,k)=>PROJECTS.push({id:e.id,cat:e.cat,t:e.t,place:pt.n||e.place,y:e.y,ll:pt.ll,tbc:pt.tbc,url:"#"+(e.id.startsWith("cl-")?e.id:e.cat),to:k===0?e.to:null})));
 const IGS={"sem-2": [{"img": "img/ig-147.jpg", "url": "https://www.instagram.com/sabe_ucsi/reel/DZM92BJyCKA/", "date": "", "video": true, "imgs": ["img/ig-147.jpg"]}, {"img": "img/ig-146.jpg", "url": "https://www.instagram.com/sabe_ucsi/p/DZP80kpk08y/", "date": "June 06, 2026", "video": false, "imgs": ["img/ig-146.jpg"]}], "unit-a": [{"img": "img/ig-168.jpg", "url": "https://www.instagram.com/sabe_ucsi/p/DYW_873k7Fs/", "date": "May 16, 2026", "video": false, "imgs": ["img/ig-168.jpg"]}, {"img": "img/ig-127.jpg", "url": "https://www.instagram.com/sabe_ucsi/p/DaAP71UE_9w/", "date": "June 24, 2026", "video": false, "imgs": ["img/ig-127.jpg"]}, {"img": "img/ig-121.jpg", "url": "https://www.instagram.com/sabe_ucsi/p/DaNvWI0kz7m/", "date": "June 30, 2026", "video": false, "imgs": ["img/ig-121.jpg"]}], "unit-b": [{"img": "img/ig-156.jpg", "url": "https://www.instagram.com/sabe_ucsi/p/DY1ymUZE3is/", "date": "May 28, 2026", "video": false, "imgs": ["img/ig-156.jpg"]}, {"img": "img/ig-178.jpg", "url": "https://www.instagram.com/sabe_ucsi/reel/DXob9Oih_nF/", "date": "", "video": true, "imgs": ["img/ig-178.jpg"]}]};
 
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -564,11 +642,13 @@ const loadML=()=>mlP||(mlP=new Promise((res,rej)=>{if(window.maplibregl)return r
  const l=document.createElement("link");l.rel="stylesheet";l.href=ML+".css";document.head.appendChild(l);
  const sc=document.createElement("script");sc.src=ML+".js";sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)}));
 async function glMap(mv,ids,uses){
+ // Coming back to the home page: put the same map back at once (before any waiting, so the drawn map and its
+ // labels never flash). From the SABE logo it returns to the opening view; otherwise to the site you left from.
+ if(window.__gl){mv.querySelector("svg")?.remove();mv.prepend(window.__glBox);window.__gl.resize();window.__glRO.disconnect();window.__glRO.observe(mv);
+  const home=window.__glWantHome;window.__glWantHome=false;(home?window.__glHome:window.__glBack)?.();window.__glMode?.();return}
  const KEY=(await loadKey()||"").trim();if(!KEY||!ids.length)return;
  try{await loadML()}catch(e){return}
  if(!document.body.contains(mv))return;
- // Coming back to the home page: put the same map back, exactly where it was. No redraw, no old drawing underneath.
- if(window.__gl){mv.querySelector("svg")?.remove();mv.prepend(window.__glBox);window.__gl.resize();window.__glRO.disconnect();window.__glRO.observe(mv);window.__glMode?.();return}
  // First visit: fade the drawn map out while the zoomable map loads, so the two never show on top of each other.
  const svg=mv.querySelector("svg");if(svg){svg.style.transition="opacity .3s";svg.style.opacity="0"}
  const MV=()=>document.getElementById("mv")||mv;
@@ -595,32 +675,45 @@ async function glMap(mv,ids,uses){
  map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-right");
  map.addControl(new maplibregl.AttributionControl({compact:true}),"bottom-right");
  // Tabs: Studios (design studio sites, ·) and Projects (community and commissioned projects, ×; listed in PROJECTS)
- const tabs=document.createElement("div");tabs.className="gtabs";tabs.setAttribute("role","tablist");
- tabs.innerHTML=`<button type="button" role="tab" data-l="studio" aria-selected="true"><em>·</em>Studios</button><button type="button" role="tab" data-l="project" aria-selected="false"><em>×</em>Projects</button><p class="gnote" hidden>Community project locations will be added here.</p>`;
+ const tabs=document.createElement("div");tabs.className="gtabs";tabs.setAttribute("aria-label","Show on the map");
+ tabs.innerHTML=`<button type="button" data-l="studio" aria-pressed="true"><em>·</em>Studios</button><button type="button" data-l="project" aria-pressed="true"><em>×</em>Projects</button><button type="button" data-l="collab" aria-pressed="true"><em>⇢</em>Collaboration</button>`;
  box.appendChild(tabs);
+ const setLayers=()=>{const on=k=>tabs.querySelector(`[data-l=${k}]`).getAttribute("aria-pressed")==="true";const st=on("studio"),pr=on("project"),co=on("collab");
+  box.classList.toggle("ls",!pr);box.classList.toggle("lp",!st);box.classList.toggle("lc",!co);window.__glLines?.(co?null:0);window.__glCollab?.(co);$("#tip")?.classList.remove("on")};
  tabs.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
-  tabs.querySelectorAll("button").forEach(x=>x.setAttribute("aria-selected",x===t));
-  const pr=t.dataset.l==="project";box.classList.toggle("lp",pr);tabs.querySelector(".gnote").hidden=!(pr&&!PROJECTS.length);
-  $("#tip")?.classList.remove("on")});
+  t.setAttribute("aria-pressed",String(t.getAttribute("aria-pressed")!=="true"));
+  if(![...tabs.querySelectorAll("button")].some(b=>b.getAttribute("aria-pressed")==="true"))t.setAttribute("aria-pressed","true"); // never all off
+  setLayers()});
  ["mousedown","click","dblclick","wheel"].forEach(ev=>tabs.addEventListener(ev,e=>e.stopPropagation()));
  // never zoom out further than this view
  const fitAll=()=>{map.resize();map.setMinZoom(null);map.fitBounds(b,{padding:pad(),maxZoom:9,duration:0});map.setMinZoom(map.getZoom()-.3)};
  let loaded=false;
  map.once("load",()=>{loaded=true;fitAll();box.classList.add("on");svg?.remove()});
  // if the map cannot load (offline, key refused), bring the drawn map back
- // give up on the zoomable map after 8 s of the page being in view (a tab opened in the background doesn't draw yet)
- const giveUp=()=>{if(document.hidden)return void document.addEventListener("visibilitychange",()=>setTimeout(giveUp,8000),{once:true});
-  if(!loaded&&svg){svg.style.opacity="1";box.remove();window.__gl=null;window.__glBox=null;map.remove()}};
- setTimeout(giveUp,8000);
+ // Slow start (busy or background tab): after 8 s show the drawn map again, but keep the zoomable map loading;
+ // it takes over the moment it is ready. Only if the map reports an error before loading is it removed.
+ let failed=false;map.on("error",()=>{if(!loaded)failed=true});
+ setTimeout(()=>{if(loaded||!svg)return;svg.style.opacity="1";
+  if(failed&&document.body.contains(box)){box.remove();window.__gl=null;window.__glBox=null;map.remove()}},8000);
  const go=id=>{const u=uses[id];const codes=new Set(u.map(x=>x.i.code));location.hash=u.length===1||codes.size===1&&new Set(u.map(x=>x.s.sid)).size===1?u[0].s.sid:[...codes].sort()[0]};
  const els={};
  const show=id=>{const tip=$("#tip"),mv=MV(),el=els[id],r=el.getBoundingClientRect(),m=mv.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const one=uses[id].length&&uses[id].every(u=>u.s.one)&&new Set(uses[id].map(u=>u.s.sid)).size===1?uses[id][0].s:null;
+  const sibs=one?Object.keys(els).filter(x=>uses[x]?.some(u=>u.s.sid===one.sid)):[id];
   const grp=[id];
+  if(one){const u=uses[id][0];tip.innerHTML=`<div><b>${esc(one.site||PINLOC[id])}</b><i>${esc(one.title||"")}</i><span>${esc(slab(u))}</span></div>`;
+   Object.entries(els).forEach(([x,e])=>e.classList.toggle("on",sibs.includes(x)));tip.classList.add("on");mv.classList.add("hov");placeTip(el,sibs.map(x=>els[x]));return}
   tip.innerHTML=grp.map(x=>{const rows=[...new Map(uses[x].map(u=>[u.s.sid,u])).values()].sort((a,c)=>a.s.sid.localeCompare(c.s.sid));
    return `<div><b>${esc(PINLOC[x]||SITES[x].n)}</b>`+rows.map(u=>`<i>${esc(u.s.title||"")}</i><span>${esc(slab(u))}</span>`).join("")+`</div>`}).join("");
-  tip.style.left=(cx-m.left)+"px";tip.style.top=(cy-m.top)+"px";
-  tip.style.transform=cx-m.left>m.width-240?"translate(calc(-100% - 14px),-50%)":"translate(14px,-50%)";
-  Object.values(els).forEach(e=>e.classList.toggle("on",e===el));tip.classList.add("on");mv.classList.add("hov")};
+  Object.values(els).forEach(e=>e.classList.toggle("on",e===el));tip.classList.add("on");mv.classList.add("hov");placeTip(el)};
+ // put the hover label where it covers the fewest dots and ×: right, left, above, below or a corner, inside the map
+ const placeTip=(el,skip=[])=>{const tip=$("#tip"),m=MV().getBoundingClientRect(),r=el.getBoundingClientRect(),cx=r.left+r.width/2-m.left,cy=r.top+r.height/2-m.top;
+  tip.style.transform="none";tip.style.left="0px";tip.style.top="0px";const w=tip.offsetWidth,h=tip.offsetHeight,g=12;
+  const marks=[...MV().querySelectorAll(".gd,.gx")].filter(x=>x!==el&&!skip.includes(x)&&getComputedStyle(x).visibility!=="hidden").map(x=>{const q=x.getBoundingClientRect();return [q.left-m.left+6,q.top-m.top+6,q.right-m.left-6,q.bottom-m.top-6]}).filter(q=>q[2]>q[0]);
+  const C=[];[g,g+24,g+56].forEach(d=>C.push([cx+d,cy-h/2],[cx-d-w,cy-h/2],[cx-w/2,cy-d-h],[cx-w/2,cy+d],[cx+d,cy-h-d/2],[cx+d,cy+d/2],[cx-d-w,cy-h-d/2],[cx-d-w,cy+d/2]));
+  let best=C[0],bs=1e9;C.forEach(([x,y],k)=>{let sc=k*.01;marks.forEach(q=>{if(q[0]<x+w&&q[2]>x&&q[1]<y+h&&q[3]>y)sc+=1});
+   if(x<8||y<70||x+w>m.width-8||y+h>m.height-8)sc+=5;if(sc<bs){bs=sc;best=[x,y]}});
+  tip.style.left=best[0]+"px";tip.style.top=best[1]+"px"};
  const hide=()=>{$("#tip")?.classList.remove("on");MV().classList.remove("hov");Object.values(els).forEach(e=>e.classList.remove("on"))};
  // One click on a dot: zoom in close (about 1:100 on screen) and show a short caption: the studio, its programme and
  // its one-line idea. A boundary line is drawn around the site; clicking inside it opens the studio page.
@@ -637,17 +730,17 @@ async function glMap(mv,ids,uses){
   map.on("click","bnd-fill",e=>{if(focus)enter(focus,e.lngLat)})};
  // into the studio: the map dives in towards the click, fades to the page colour, then the page opens
  let entering=false;
- const enter=(id,at)=>{if(entering)return;entering=true;cap?.remove();cap=null;hide();
+ const enter=(id,at,to)=>{if(entering)return;entering=true;cap?.remove();cap=null;hide();
   const mv=MV();mv.classList.add("diving");
   map.flyTo({center:at||ll(id),zoom:Math.min(map.getZoom()+2.6,20),duration:900,essential:true,easing:t=>t*t});
-  setTimeout(()=>{entering=false;go(id);requestAnimationFrame(()=>document.getElementById("mv")?.classList.remove("diving"))},850)};
+  setTimeout(()=>{entering=false;if(to)location.hash=to;else go(id);requestAnimationFrame(()=>document.getElementById("mv")?.classList.remove("diving"))},850)};
  if(map.loaded())addBnd();else map.once("load",addBnd);
  // in a close-up, a click anywhere outside the boundary goes back to the view from before
  map.on("click",e=>{if(!focus||entering||!map.getLayer("bnd-fill"))return;
   if(!map.queryRenderedFeatures(e.point,{layers:["bnd-fill"]}).length)unfocus()});
  let back=null,focus=null,cap=null,moved=false;
  const capHTML=id=>{const rows=[...new Map(uses[id].map(u=>[u.s.sid,u])).values()].sort((a,c)=>a.s.sid.localeCompare(c.s.sid));
-  return rows.map(u=>`<div class="st"><i>${esc(u.s.title||u.s.name)}</i><p>${esc(u.i.p.lvl+" in "+u.i.p.name)} · ${esc(u.s.label||(u.s.y<3?u.s.name:"Design Studio 5–6 · "+u.s.no.split("· ").pop()))} · ${MON[u.i.m]} ${u.i.y}</p><span>${u.s.tbc?"Lecturers to be confirmed":"Led by "+esc(u.s.lead)}</span></div>`).join("")
+  return rows.map(u=>`<div class="st" role="link" tabindex="0" data-sid="${esc(u.s.sid)}"><i>${esc(u.s.title||u.s.name)}</i><p>${esc(u.i.p.lvl+" in "+u.i.p.name)} · ${esc(u.s.label||(u.s.y<3?u.s.name:"Design Studio 5–6 · "+u.s.no.split("· ").pop()))} · ${MON[u.i.m]} ${u.i.y}</p><span>${u.s.tbc?"Lecturers to be confirmed":"Led by "+esc(u.s.lead)}</span></div>`).join("")
    +`<button type="button" class="gback">← Back</button>`};
  const clearFocus=()=>{focus=null;cap?.remove();cap=null;map.getSource("bnd")?.setData(EMPTY)};
  const unfocus=()=>{if(!back)return clearFocus();const v=back.view;back=null;clearFocus();map.flyTo({...v,duration:1400,essential:true})};
@@ -656,11 +749,19 @@ async function glMap(mv,ids,uses){
   map.getSource("bnd")?.setData(ring(id));
   const small=MV().clientWidth<700;
   map.flyTo({center:ll(id),zoom:small?16.4:17,offset:small?[0,-150]:[-200,0],duration:1800,essential:true});
-  map.once("moveend",()=>{if(focus!==id)return;const el=document.createElement("div");el.className="gcap";el.innerHTML=capHTML(id);
+  map.once("moveend",()=>{if(focus===id)addCap(id)})};
+ const addCap=id=>{cap?.remove();const small=MV().clientWidth<700;const el=document.createElement("div");el.className="gcap";el.innerHTML=capHTML(id);
    el.querySelector(".gback").addEventListener("click",e=>{e.stopPropagation();unfocus()});
+   el.querySelectorAll(".st[data-sid]").forEach(r=>{const op=e=>{e.stopPropagation();enter(id,null,r.dataset.sid)};r.addEventListener("click",op);r.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();op(e)}})});
    ["mousedown","click","dblclick","wheel"].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation()));
    const rpx=R/(40075016.7*Math.cos(ll(id)[1]*Math.PI/180)/(512*2**map.getZoom()))+28;
-   cap=new maplibregl.Marker({element:el,anchor:small?"top":"left",offset:small?[0,rpx]:[rpx,0]}).setLngLat(ll(id)).addTo(map)})};
+   cap=new maplibregl.Marker({element:el,anchor:small?"top":"left",offset:small?[0,rpx]:[rpx,0]}).setLngLat(ll(id)).addTo(map)};
+ // back from a studio page: rise out of the dive to the site close-up and show its caption again
+ window.__glBack=()=>{hide();if(!focus)return;const small=MV().clientWidth<700,id=focus;
+  map.flyTo({center:ll(id),zoom:small?16.4:17,offset:small?[0,-150]:[-200,0],duration:1100,essential:true});map.once("moveend",()=>{if(focus===id)addCap(id)})};
+ // SABE logo: the opening view of the whole map
+ window.__glHome=()=>{hide();unhover?.();back=null;clearFocus();if(sel){fs(sel,{sel:false});sel=null;selZ=0}
+  moved=false;map.setMinZoom(null);map.fitBounds(b,{padding:pad(),maxZoom:9,duration:1400,essential:true});map.once("moveend",()=>{if(!moved)fitAll()})};
  // ---- States: hover outlines a state and lists its sites; click zooms to the state so its dots spread apart ----
  const stSites={},siteState={};let hov=null,sel=null;
  const fs=(code,st)=>code&&map.setFeatureState({source:"c",sourceLayer:"administrative",id:code},st);
@@ -683,7 +784,8 @@ async function glMap(mv,ids,uses){
   tip.style.left=pt.x+"px";tip.style.top=pt.y+"px";
   tip.style.transform=pt.x>mv.clientWidth-260?"translate(calc(-100% - 18px),-50%)":"translate(18px,-50%)";
   tip.classList.add("on")};
- map.on("mousemove","st-fill",e=>{if(!overview())return unhover();const c=e.features[0]?.properties.code;
+ const STATES_ON=false; // state outlines on hover and click-to-state: off for now
+ map.on("mousemove","st-fill",e=>{if(!STATES_ON||!overview())return unhover();const c=e.features[0]?.properties.code;
   if(!stSites[c]){unhover();return}
   if(c!==hov){unhover();hov=c;fs(c,{hover:true});map.getCanvas().style.cursor="pointer"}
   stTip(c,e.point)});
@@ -695,49 +797,111 @@ async function glMap(mv,ids,uses){
  const goState=code=>{unhover();if(sel)fs(sel,{sel:false});sel=code;fs(code,{sel:true});moved=true;
   const one=stSites[code].ids.length===1;
   map.fitBounds(stateBox(code),{padding:pad(),maxZoom:one?10:13,duration:1600,essential:true});map.once("moveend",()=>selZ=map.getZoom())};
- map.on("click","st-fill",e=>{if(!overview())return;const c=e.features[0]?.properties.code;if(stSites[c])goState(c)});
+ map.on("click","st-fill",e=>{if(!STATES_ON||!overview())return;const c=e.features[0]?.properties.code;if(stSites[c])goState(c)});
  map.on("zoomend",()=>{if(sel&&selZ&&map.getZoom()<selZ-1.2){fs(sel,{sel:false});sel=null;selZ=0}});
  addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(focus)unfocus();else if(sel){fs(sel,{sel:false});sel=null;map.fitBounds(b,{padding:pad(),duration:1400})}});
  map.on("zoomend",()=>{if(focus&&map.getZoom()<13){back=null;clearFocus()}});
+ const sms=[];
  ids.forEach(id=>{const el=document.createElement("button");el.type="button";el.className="gd";els[id]=el;let t=0;
-  el.addEventListener("mouseenter",()=>{if(focus)return;const c=siteState[id];
-   if(overview()&&c){if(c!==hov){unhover();hov=c;fs(c,{hover:true})}const r=el.getBoundingClientRect(),m=MV().getBoundingClientRect();stTip(c,{x:r.left+r.width/2-m.left,y:r.top+r.height/2-m.top})}else show(id)});
+  el.addEventListener("mouseenter",()=>{if(!focus)show(id)});
   el.addEventListener("mouseleave",()=>{unhover();hide()});
   el.addEventListener("focus",()=>show(id));el.addEventListener("blur",hide);
-  el.addEventListener("click",e=>{e.stopPropagation();clearTimeout(t);t=setTimeout(()=>focus===id?enter(id):overview()&&siteState[id]?goState(siteState[id]):focusSite(id),250)});
+  el.addEventListener("click",e=>{e.stopPropagation();clearTimeout(t);t=setTimeout(()=>focus===id?enter(id):focusSite(id),250)});
   el.addEventListener("dblclick",e=>{e.stopPropagation();e.preventDefault();clearTimeout(t);focus?unfocus():focusSite(id)});
-  new maplibregl.Marker({element:el}).setLngLat(ll(id)).addTo(map);
+  sms.push({mk:new maplibregl.Marker({element:el}).setLngLat(ll(id)).addTo(map),at:ll(id)});
   el.setAttribute("aria-label",SITES[id].n+". Click to zoom in to the site.")});
  // ---- Overview: one dot per project, spread apart where projects share a town; zoomed in: one dot per real site ----
  const proj={};ids.forEach(id=>uses[id].forEach(u=>{(proj[u.s.sid]=proj[u.s.sid]||{u,pins:[]}).pins.push(id)}));
  const pms=Object.entries(proj).map(([sid,P])=>{const el=document.createElement("button");el.type="button";el.className="gd pd";
   const at=[P.pins.reduce((a,id)=>a+ll(id)[0],0)/P.pins.length,P.pins.reduce((a,id)=>a+ll(id)[1],0)/P.pins.length],id0=P.pins[0];
   let t=0;
-  el.addEventListener("mouseenter",()=>{const c=siteState[id0];if(!c)return;if(c!==hov){unhover();hov=c;fs(c,{hover:true})}
-   const r=el.getBoundingClientRect(),m=MV().getBoundingClientRect();stTip(c,{x:r.left+r.width/2-m.left,y:r.top+r.height/2-m.top});
-   $("#tip").querySelectorAll("span").forEach(x=>x.classList.toggle("me",x.dataset.sid===sid))});
-  el.addEventListener("mouseleave",unhover);
-  el.addEventListener("click",e=>{e.stopPropagation();clearTimeout(t);t=setTimeout(()=>siteState[id0]?goState(siteState[id0]):focusSite(id0),250)});
+  el.addEventListener("mouseenter",()=>{if(focus)return;const u=P.u,tip=$("#tip");
+   tip.innerHTML=`<div><b>${esc(u.s.title||u.s.name)}</b><i>${esc(slab(u))}</i><span>${P.pins.map(x=>esc(PINLOC[x]||SITES[x].n)).join(" · ")}</span></div>`;
+   tip.classList.add("on");placeTip(el)});
+  el.addEventListener("mouseleave",hide);
+  el.addEventListener("click",e=>{e.stopPropagation();clearTimeout(t);t=setTimeout(()=>focusSite(id0),250)});
   el.addEventListener("dblclick",e=>{e.stopPropagation();e.preventDefault();clearTimeout(t);focusSite(id0)});
   const mk=new maplibregl.Marker({element:el}).setLngLat(at).addTo(map);
   el.setAttribute("aria-label",`${P.u.s.title||P.u.s.name}, ${label(P.u.i)}. Click to zoom in to the state.`);
   return {mk,at}});
- const spread=()=>{const pts=pms.map(p=>map.project(p.at)),grp=pts.map((_,k)=>k);
-  const root=k=>grp[k]===k?k:(grp[k]=root(grp[k]));
-  pts.forEach((a,k)=>pts.forEach((c,j)=>{if(j>k&&Math.hypot(a.x-c.x,a.y-c.y)<14)grp[root(j)]=root(k)}));
-  const cl={};pts.forEach((_,k)=>(cl[root(k)]=cl[root(k)]||[]).push(k));
-  Object.values(cl).forEach(m=>{const n=m.length,cx=m.reduce((a,k)=>a+pts[k].x,0)/n,cy=m.reduce((a,k)=>a+pts[k].y,0)/n,
-   r=n<2?0:11/(2*Math.sin(Math.PI/n));
-   m.forEach((k,q)=>{const a=-Math.PI/2+q*2*Math.PI/n;pms[k].mk.setOffset([cx-pts[k].x+r*Math.cos(a),cy-pts[k].y+r*Math.sin(a)])})})};
- const mode=()=>{const ov=overview();MV().classList.toggle("ov",ov);if(ov)spread()};
+ // keep marks (dots and ×) at least SP px apart on screen: marks on the same spot start on a small ring, then
+ // overlapping ones are pushed apart a few times. Each mark's offset is applied to its marker (and its city label).
+ const SP=14;
+ const spreadSet=list=>{const o=list.map(p=>map.project(p.at)),q=o.map(p=>({x:p.x,y:p.y}));
+  const same={};q.forEach((p,k)=>{const key=Math.round(p.x)+","+Math.round(p.y);(same[key]=same[key]||[]).push(k)});
+  Object.values(same).forEach(m=>{if(m.length<2)return;m.forEach((k,n)=>{const a=-Math.PI/2+n*2*Math.PI/m.length;q[k].x+=SP*.6*Math.cos(a);q[k].y+=SP*.6*Math.sin(a)})});
+  for(let it=0;it<40;it++){let moved=false;
+   for(let a=0;a<q.length;a++)for(let b=a+1;b<q.length;b++){const dx=q[b].x-q[a].x,dy=q[b].y-q[a].y,d=Math.hypot(dx,dy)||.01;
+    if(d<SP){const f=(SP-d)/2/d;q[a].x-=dx*f;q[a].y-=dy*f;q[b].x+=dx*f;q[b].y+=dy*f;moved=true}}
+   if(!moved)break}
+  list.forEach((p,k)=>{const off=[q[k].x-o[k].x,q[k].y-o[k].y];p.mk.setOffset(off);p.arr?.setOffset(off)})};
+ let spreadAll=()=>spreadSet(pms);
+ const mode=()=>{const ov=overview();MV().classList.toggle("ov",ov);spreadAll()};
  map.on("zoom",mode);map.on("moveend",mode);mode();window.__glMode=mode;
- PROJECTS.forEach(P=>{const el=document.createElement("button");el.type="button";el.className="gx";
-  el.addEventListener("mouseenter",()=>{const tip=$("#tip"),r=el.getBoundingClientRect(),m=MV().getBoundingClientRect();
-   tip.innerHTML=`<div><b>${esc(P.t)}</b>${P.place?`<i>${esc(P.place)}</i>`:""}${P.y?`<span>${P.y}</span>`:""}</div>`;
-   tip.style.left=r.left+r.width/2-m.left+"px";tip.style.top=r.top+r.height/2-m.top+"px";tip.style.transform="translate(18px,-50%)";tip.classList.add("on")});
-  el.addEventListener("mouseleave",hide);
-  el.addEventListener("click",e=>{e.stopPropagation();if(P.url)location.hash=P.url;else map.flyTo({center:[P.ll[1],P.ll[0]],zoom:15,essential:true})});
-  new maplibregl.Marker({element:el}).setLngLat([P.ll[1],P.ll[0]]).addTo(map);el.setAttribute("aria-label",P.t)});
+ // Projects tab: an × for each community project; a dashed line points towards a partner city abroad
+ const merc=ll=>maplibregl.MercatorCoordinate.fromLngLat([ll[1],ll[0]]);
+ let xFocus=null;map.on("dragstart",()=>{xFocus=null});
+  const xms=PROJECTS.map(P=>{const el=document.createElement("button");el.type="button";el.className="gx"+(P.cat==="books"||P.cat==="press"?" go":"");
+  el.addEventListener("mouseenter",()=>{const tip=$("#tip"),r=el.getBoundingClientRect(),m=MV().getBoundingClientRect(),x=r.left+r.width/2-m.left;
+   tip.innerHTML=`<div><b>${esc(P.t)}</b><i>${esc(P.place)}</i><span>${P.y}${P.to?" · with "+esc(P.to.n):""}${P.tbc?" · position to be confirmed":""}</span></div>`;
+   tip.classList.add("on");placeTip(el);arr?.getElement().classList.add("on")});
+  el.addEventListener("mouseleave",()=>{$("#tip")?.classList.remove("on");arr?.getElement().classList.remove("on")});
+  el.addEventListener("click",e=>{e.stopPropagation();
+   // first click flies in close to the place (like the studio dots); a second click opens the project
+   if(xFocus!==P){xFocus=P;$("#tip")?.classList.remove("on");hide();clearFocus();
+    const view=back?back.view:{center:map.getCenter(),zoom:map.getZoom()};back={id:null,view};
+    const small=MV().clientWidth<700;
+    map.flyTo({center:at,zoom:Math.max(map.getZoom(),15.5),offset:small?[0,-120]:[-160,0],duration:1600,essential:true});
+    map.once("moveend",()=>{if(xFocus!==P)return;el.dispatchEvent(new Event("mouseenter"));const t=$("#tip div");if(t)t.insertAdjacentHTML("beforeend",`<em class="tgo">Click again to open →</em>`)});return}
+   xFocus=null;$("#tip")?.classList.remove("on");enter(null,at,P.url)});
+  const at=[P.ll[1],P.ll[0]],mk=new maplibregl.Marker({element:el}).setLngLat(at).addTo(map);el.setAttribute("aria-label",`${P.t}, ${P.place}`);
+  let arr=null;
+  if(P.to){const a=merc(P.ll),b=merc(P.to.ll),dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d,L=MV().clientWidth<700?56:110,g=10;let deg=Math.atan2(uy,ux)*180/Math.PI;if(deg>90)deg-=180;if(deg<-90)deg+=180;
+   const w=document.createElement("div");w.className="garr";
+   const sp=document.createElement("span");sp.textContent=P.to.s||P.to.n;w.appendChild(sp);
+   w.place=()=>{const p1=map.project(at),p2=map.project([P.to.ll[1],P.to.ll[0]]),D=Math.min(L*.62,Math.hypot(p2.x-p1.x,p2.y-p1.y)*.5);
+    sp.style.left=ux*D+"px";sp.style.top=uy*D+"px";sp.style.transform=`translate(-50%,-50%) rotate(${deg}deg) translateY(-8px)`};
+   arr=new maplibregl.Marker({element:w}).setLngLat(at).addTo(map)}
+  return {mk,arr,at,P}});
+ const LINES={type:"FeatureCollection",features:xms.filter(x=>x.P.to).map((x,k)=>({type:"Feature",id:k,properties:{},geometry:{type:"LineString",coordinates:[x.at,[x.P.to.ll[1],x.P.to.ll[0]]]}}))};
+ xms.filter(x=>x.P.to).forEach((x,k)=>{x.k=k;const el=x.mk.getElement();
+  el.addEventListener("mouseenter",()=>map.getSource("plines")&&map.setFeatureState({source:"plines",id:k},{hover:true}));
+  el.addEventListener("mouseleave",()=>map.getSource("plines")&&map.setFeatureState({source:"plines",id:k},{hover:false}))});
+ const addLines=()=>{if(map.getSource("plines"))return;map.addSource("plines",{type:"geojson",data:LINES});
+  map.addLayer({id:"plines",type:"line",source:"plines",layout:{"line-cap":"round"},paint:{"line-color":"#e9e8e3","line-width":.7,"line-dasharray":[2,4],
+   "line-opacity":["case",["boolean",["feature-state","hover"],false],.95,.4]}})};
+ if(map.loaded())addLines();else map.once("load",addLines);
+ window.__glLines=o=>map.getLayer("plines")&&map.setPaintProperty("plines","line-opacity",o==null?["case",["boolean",["feature-state","hover"],false],.95,.4]:o);
+ const PARTNERS=[{c:"Suzhou",u:"XJTLU",ll:[31.274,120.738],m:/XJTLU/,th:"A two-way exchange: a summer workshop and student exhibition in Suzhou, and a lecture series in Kuala Lumpur"},{c:"Ningbo",u:"University of Nottingham Ningbo China",ll:[29.80,121.561],m:/Nottingham Ningbo/},
+  {c:"Taoyuan",u:"CYCU",ll:[24.957,121.241],m:/CYCU/,th:"USR international workshop on living with water in Taiping, ending in a live build"},{c:"Malang",u:"Universitas Brawijaya",ll:[-7.952,112.614],m:/Brawijaya/},
+  {c:"Warsaw",u:"University of Warsaw",ll:[52.24,21.018],m:/Warsaw/},{c:"London",u:"University of East London",ll:[51.507,0.065],m:/East London/},{c:"Owerri",u:"FUTO",ll:[5.385,6.996],m:/FUTO/}]
+  .map(P=>({...P,ev:COMM.filter(e=>P.m.test(e.with||"")).sort((a,b)=>b.ym.localeCompare(a.ym))}))
+  .filter(P=>P.ev.some(e=>/workshop|joint studio|live build/i.test(e.t))); // a line only where students worked together (a workshop or joint studio), not for talks
+ const O=[SITES["ucsi-bridge"].ll[1],SITES["ucsi-bridge"].ll[0]];
+ const CL={type:"FeatureCollection",features:PARTNERS.map((P,k)=>({type:"Feature",id:k,properties:{},geometry:{type:"LineString",coordinates:[O,[P.ll[1],P.ll[0]]]}}))};
+ const clw=document.createElement("div");clw.className="gcl";box.appendChild(clw);
+ const cls=PARTNERS.map((P,k)=>{const b=document.createElement("button");b.type="button";b.className="gclab";b.textContent=P.c;b.setAttribute("aria-label",`${P.c}: ${P.u}`);
+  const hov=on=>{map.getSource("clines")&&map.setFeatureState({source:"clines",id:k},{hover:on});b.classList.toggle("on",on);
+   const tip=$("#tip");if(!on){tip.classList.remove("on");return}
+   const ys=[...new Set(P.ev.map(e=>e.y))].sort(),yr=ys.length>1?ys[0]+"–"+ys[ys.length-1]:ys[0];
+   tip.innerHTML=`<div><b>${esc(P.c)} · ${esc(P.u)}</b><i>${esc(P.th||P.ev[0].t)}</i><span>${yr} · ${P.ev.length} ${P.ev.length===1?"activity":"activities"}</span></div>`;tip.classList.add("on");placeTip(b)};
+  b.addEventListener("mouseenter",()=>hov(true));b.addEventListener("mouseleave",()=>hov(false));b.addEventListener("focus",()=>hov(true));b.addEventListener("blur",()=>hov(false));
+  b.addEventListener("click",e=>{e.stopPropagation();location.hash=P.ev[0].cat});clw.appendChild(b);return b});
+ const placeCL=()=>{const W=box.clientWidth,H=box.clientHeight,small=W<700,L=small?14:40,T=small?120:110,R=W-(small?14:40),Bt=H-(small?150:80),p1=map.project(O),used=[];
+  PARTNERS.forEach((P,k)=>{const p2=map.project([P.ll[1],P.ll[0]]),dx=p2.x-p1.x,dy=p2.y-p1.y;let t=1;
+   if(dx>0)t=Math.min(t,(R-p1.x)/dx);if(dx<0)t=Math.min(t,(L-p1.x)/dx);if(dy>0)t=Math.min(t,(Bt-p1.y)/dy);if(dy<0)t=Math.min(t,(T-p1.y)/dy);t=Math.max(t,.15);
+   let x=p1.x+dx*t,y=p1.y+dy*t;const b=cls[k],w=b.offsetWidth||60,h=18;
+   x=Math.max(L,Math.min(R-w,x-(dx<0?0:w)));y=Math.max(T,Math.min(Bt-h,y-h/2));
+   for(let n=0;n<8&&used.some(q=>Math.abs(q[0]-x)<w&&Math.abs(q[1]-y)<h+4);n++)y+=dy<0?h+4:-(h+4);used.push([x,y]);
+   b.style.left=x+"px";b.style.top=y+"px"})};
+ const addCL=()=>{if(map.getSource("clines"))return;map.addSource("clines",{type:"geojson",data:CL});
+  map.addLayer({id:"clines",type:"line",source:"clines",layout:{"line-cap":"round"},paint:{"line-color":"#e9e8e3","line-width":["case",["boolean",["feature-state","hover"],false],1.1,.7],"line-dasharray":[1,3],
+   "line-opacity":["case",["boolean",["feature-state","hover"],false],.95,.35]}});placeCL()};
+ if(map.loaded())addCL();else map.once("load",addCL);
+ window.__glCollab=on=>{map.getLayer("clines")&&map.setLayoutProperty("clines","visibility",on?"visible":"none")};
+ map.on("move",placeCL);map.on("resize",placeCL);
+ spreadAll=()=>{spreadSet([...(overview()?pms:sms),...xms]);xms.forEach(x=>x.arr?.getElement().place())};
+ map.on("zoom",spreadAll);map.on("moveend",spreadAll);spreadAll();
  map.on("movestart",hide);
  map.on("dragstart",()=>moved=true);map.on("zoomstart",e=>{if(e.originalEvent)moved=true});
  window.__glRO=new ResizeObserver(()=>{if(!moved&&!back)fitAll()});window.__glRO.observe(mv);
@@ -754,7 +918,7 @@ function vPicker(code){
   $("#months").innerHTML=MON.slice(1).map((m,k)=>{const c=String(y%100)+String(k+1).padStart(2,"0");return codes.includes(c)?`<button class="mo" data-c="${c}" aria-pressed="${c===sel}" aria-label="${m} ${y}"><b>${m.slice(0,3)}</b><span>${c}</span></button>`:`<div class="mo"><i>${m.slice(0,3)}</i></div>`}).join("");
   const ii=all.filter(i=>i.code===sel);
   const n=ii.reduce((a,i)=>a+i.p.n,0),f=ii.reduce((a,i)=>a+i.studios.length,0);
-  $("#sem").innerHTML=`<div class="semh"><h2>${MON[+sel.slice(2)]} ${y}</h2><span class="lab">${sel} · ${ii.length} programmes · ${n} studios${f?` · ${f} filed`:""}</span></div>`+ii.map(i=>`<div class="prog"><h3><a href="#${i.id}">${esc(i.p.lvl)} · ${esc(i.p.name)}</a><small>${esc(i.p.full)}</small></h3><ul class="sts">${i.studios.length?i.studios.map(s=>`<li><a href="#${s.sid}"><b>${esc(s.no.replace("Semesters 5–6 · ","Sem 5–6 · "))}</b><span>${esc(s.title)} <i>— ${esc(s.sub)}</i></span></a></li>`).join(""):Array.from({length:i.p.n},(_,k)=>`<li class="todo"><a href="#${i.id}"><b>Design Studio ${k+1}</b><span>to add</span></a></li>`).join("")}</ul></div>`).join("");
+  $("#sem").innerHTML=`<div class="semh"><h2>${MON[+sel.slice(2)]} ${y}</h2><span class="lab">${sel} · ${ii.length} programmes · ${n} studios${f?` · ${f} filed`:""}</span></div>`+ii.map(i=>`<div class="prog"><h3><a href="#${i.id}">${esc(i.p.lvl)} · ${esc(i.p.name)}</a><small>${esc(i.p.full)}</small></h3><ul class="sts">${i.studios.length?i.studios.map(s=>`<li><a href="#${s.sid}"><b>${esc(s.no.replace("Semesters 5–6 · ","Sem 5–6 · ").replace(/^Semester /,"Sem "))}</b><span>${esc(s.title)} <i>— ${esc(s.sub)}</i></span></a></li>`).join(""):Array.from({length:i.p.n},(_,k)=>`<li class="todo"><a href="#${i.id}"><b>Design Studio ${k+1}</b><span>to add</span></a></li>`).join("")}</ul></div>`).join("");
  };
  render();
  $("#years").addEventListener("click",e=>{const b=e.target.closest("[data-y]");if(!b)return;y=+b.dataset.y;sel=null;render()});
@@ -772,13 +936,13 @@ function vIntake(i,focus){
  let body="";
  if(st.length){
   const max=Math.max(...st.map(s=>s.area));
-  body=`<nav aria-label="Studios"><div class="ladder">${st.map(s=>{const k=Math.sqrt(s.area/max);return `<a class="rung" href="#${s.sid}"><span class="town">${s.town}</span><span class="blk" style="width:${Math.max(8,Math.round(k*70))}%;height:${Math.max(5,Math.round(k*64))}px"></span><b>${esc(s.title||s.name)}</b><small>${esc(s.no.replace("Semesters 5–6 · ",""))} · ${esc(s.scale)}</small></a>`}).join("")}</div><div class="lcap lab"><span>Block size = floor area of each studio's final project</span><span>${[...new Set(st.map(s=>s.town))].filter(t=>TOWNS[t]).map(t=>t+" "+TOWNS[t]).join(" · ")}</span></div></nav>
-  ${i.code==="2603"&&i.p.id==="ar"?`<p class="lab" style="margin:18px 0 0">Semester roundup: <a href="https://www.instagram.com/sabe_ucsi/p/DXf9gLsE-Tz/" target="_blank" rel="noopener">This semester's site trips (Architecture) on Instagram ↗</a></p>`:""}<div class="sibs"><span class="lab">Show</span>${[["all","All studios"],["1","Year 1"],["2","Year 2"],["3","Year 3 units"]].map(([k,t])=>`<button class="f" data-y="${k}" aria-pressed="${k==="all"}">${t}</button>`).join("")}</div>
+  body=`<nav aria-label="Studios"><div class="ladder">${st.map(s=>`<a class="rung" href="#${s.sid}"><span class="rn"><em>${s.id.startsWith("unit-")?s.id.slice(5).toUpperCase():s.id.replace("sem-","")}</em>${s.town&&s.town!=="—"?`<span class="town">${s.town}</span>`:""}</span><b>${esc(s.title||s.name)}</b>${s.area?(k=>{const r=(s.scale||"").match(/([\d,]+)\s*–\s*([\d,]+)/),f=s.id.startsWith("unit-")&&r?Math.sqrt(+r[1].replace(/,/g,"")/+r[2].replace(/,/g,"")):0;return `<span class="blk" style="width:${Math.max(8,Math.round(k*70))}%;height:${Math.max(5,Math.round(k*64))}px"${f?` title="Semester 5 inside Semester 6"`:""}>${f?`<i style="width:${Math.round(f*100)}%;height:${Math.round(f*100)}%"></i>`:""}</span>`})(Math.sqrt(s.area/max)):""}</a>`).join("")}</div></nav>
+  <div class="sibs"><span class="lab">Show</span>${[["all","All studios"],["1","Year 1"],["2","Year 2"],["3","Year 3 units"]].map(([k,t])=>`<button class="f" data-y="${k}" aria-pressed="${k==="all"}">${t}</button>`).join("")}</div>
   <div id="studioList">${st.map(s=>`
   <section class="s g" id="${s.sid}" data-y="${s.y}">
    <div class="sl"><p class="no">${esc(s.no)}${s.y===3?" · "+esc(s.name):""}</p><h2>${esc(s.title||s.name)}</h2>${s.sub?`<p class="tsub">${esc(s.sub)}</p>`:""}<p class="code lab">${esc(s.code)}${s.y<3?" · "+esc(s.name):""}</p>
-    <dl><dt>Led by</dt><dd>${esc(s.lead)}</dd><dt>Site</dt><dd>${esc(s.site||"")}</dd>${s.trips.length?`<dt>Field trips</dt><dd><ul class="trips">${s.trips.map(t=>`<li>${t.url?`<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.t)} ↗</a>`:esc(t.t)}${t.tbc?` <span class="tbc">to confirm</span>`:""}</li>`).join("")}</ul></dd>`:""}${s.partners?`<dt>Partners</dt><dd>${esc(s.partners)}</dd>`:""}</dl></div>
-   <div class="c"><p class="theme">${esc(s.theme)}</p><h3 class="exh lab">Studio exploration</h3>${s.ex.map(x=>`<p class="ex">${esc(x)}</p>`).join("")}${IGS[s.id]&&i.code==="2603"?`<div class="sg">${IGS[s.id].map(g=>slider(g.imgs,g.url,g.video,"1/1")).join("")}</div><p class="sgc lab">From @sabe_ucsi on Instagram</p>`:""}
+    <dl><dt>Led by</dt><dd>${esc(s.lead)}</dd><dt>Site</dt><dd>${esc(s.site||"")}</dd>${s.trips.length?`<dt>Field trips</dt><dd><ul class="trips">${s.trips.map(t=>`<li>${esc(t.t)}${t.tbc?` <span class="tbc">to confirm</span>`:""}</li>`).join("")}</ul></dd>`:""}${s.partners?`<dt>Partners</dt><dd>${esc(s.partners)}</dd>`:""}</dl></div>
+   <div class="c"><p class="theme">${esc(s.theme)}</p><h3 class="exh lab">Studio exploration</h3>${s.ex.map(x=>`<p class="ex">${esc(x)}</p>`).join("")}${IGS[s.id]&&i.code==="2603"?`<div class="sg">${IGS[s.id].map(g=>slider(g.imgs,g.url,g.video)).join("")}</div>`:""}
 </div>
   </section>`).join("")}</div>`;
  }else{
@@ -789,21 +953,68 @@ function vIntake(i,focus){
  const bar=view.querySelector(".sibs");
  if(bar)bar.addEventListener("click",e=>{const b=e.target.closest("button[data-y]");if(!b)return;bar.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));view.querySelectorAll("section.s").forEach(sec=>sec.hidden=!(b.dataset.y==="all"||sec.dataset.y===b.dataset.y))});
 }
-const slider=(imgs,url,video,ratio)=>{const many=imgs.length>1;return `<div class="sl2" style="--r:${ratio||"4/5"}"><div class="track" tabindex="0">${imgs.map((src,k)=>`<a class="sld" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Open on Instagram"><img src="${esc(src)}" alt="" loading="lazy">${video&&k===0?`<span class="play">▶ Video on Instagram</span>`:""}</a>`).join("")}</div>${many?`<button class="sb prev" aria-label="Previous">‹</button><button class="sb next" aria-label="Next">›</button><div class="dots">${imgs.map((_,k)=>`<i class="${k?"":"on"}"></i>`).join("")}</div><span class="cnt">1 / ${imgs.length}</span>`:""}</div>`};
+const slider=(imgs,url,video,ratio,mp4)=>{if(!imgs||!imgs.length)return "";const many=imgs.length>1;return `<div class="sl2" style="--r:${ratio||"4/5"}"><div class="track" tabindex="0">${imgs.map((src,k)=>`<div class="sld">${!k&&mp4?`<video src="${esc(mp4)}" poster="${esc(src)}" muted loop playsinline autoplay preload="metadata" aria-label="Video"></video>`:`<img src="${esc(src)}" alt="" loading="lazy">`}</div>`).join("")}</div>${many?`<button class="sb prev" aria-label="Previous">‹</button><button class="sb next" aria-label="Next">›</button><div class="dots">${imgs.map((_,k)=>`<i class="${k?"":"on"}"></i>`).join("")}</div><span class="cnt">1 / ${imgs.length}</span>`:""}</div>`};
 const wireSliders=root=>root.querySelectorAll(".sl2").forEach(w=>{const t=w.querySelector(".track"),n=t.children.length;if(n<2)return;const go=d=>{const k=Math.round(t.scrollLeft/t.clientWidth);t.scrollTo({left:Math.max(0,Math.min(n-1,k+d))*t.clientWidth,behavior:"smooth"})};
  w.querySelector(".prev").addEventListener("click",()=>go(-1));w.querySelector(".next").addEventListener("click",()=>go(1));
  t.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}if(e.key==="ArrowRight"){e.preventDefault();go(1)}});
- t.addEventListener("scroll",()=>{const k=Math.round(t.scrollLeft/t.clientWidth);w.querySelectorAll(".dots i").forEach((d,x)=>d.classList.toggle("on",x===k));w.querySelector(".cnt").textContent=(k+1)+" / "+n},{passive:true})});
+ t.addEventListener("scroll",()=>{const k=Math.round(t.scrollLeft/t.clientWidth);w.querySelectorAll(".dots i").forEach((d,x)=>d.classList.toggle("on",x===k));w.querySelector(".cnt").textContent=(k+1)+" / "+n},{passive:true});
+ // slides on its own every 4 s while on screen; stops for good once someone uses it, and pauses on hover
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ let seen=false,hold=!!w.querySelector("video"),done=false;const tick=()=>{if(!w.isConnected){clearInterval(iv);return}if(!seen||hold||done||document.hidden)return;
+  const k=Math.round(t.scrollLeft/t.clientWidth);t.scrollTo({left:(k+1>=n?0:k+1)*t.clientWidth,behavior:"smooth"})};
+ const iv=setInterval(tick,4000+Math.random()*800);
+ new IntersectionObserver(es=>{seen=es[0].isIntersecting},{threshold:.5}).observe(w);
+ w.addEventListener("mouseenter",()=>hold=true);w.addEventListener("mouseleave",()=>hold=false);
+ ["pointerdown","keydown","touchstart","wheel"].forEach(ev=>w.addEventListener(ev,()=>done=true,{passive:true}))});
 const fmtYM=ym=>{const [y,m]=ym.split("-");return MON[+m]+" "+y};
-function vGroup(g,cat){
- const G=GROUPS[g],cats=Object.entries(CATS).filter(([,c])=>c.g===g);
- const list=COMM.filter(e=>CATS[e.cat]&&CATS[e.cat].g===g&&(!cat||e.cat===cat)).sort((a,b)=>b.ym.localeCompare(a.ym));
- view.innerHTML=head([["Home","#home"],[G.t,"#"+g]].concat(cat?[[CATS[cat].t,"#"+cat]]:[]),cat?esc(CATS[cat].t):esc(G.full),cat?esc(CATS[cat].d):esc(G.d))+
- `<div class="wrap"><div class="cats">${cats.map(([k,c])=>`<a class="cat${k===cat?" on":""}" href="#${k}"><b>${esc(c.t)}</b><p>${esc(c.d)}</p><span class="cn">${COMM.filter(e=>e.cat===k).length||"none yet"}${COMM.filter(e=>e.cat===k).length?" in 2026":""}</span></a>`).join("")}</div>
- <div class="sibs" style="margin:0 0 20px"><span class="lab">Year</span>${YEARS.map(y=>`<span class="f on">${y}</span>`).join("")}</div>
- ${list.length?`<div class="cards">${list.map(e=>`<article class="card" id="c-${esc(e.id)}">${slider(e.imgs,e.url,e.video)}<p class="cm">${esc(fmtYM(e.ym))}${cat?"":" · "+esc(CATS[e.cat].t)}</p><h3>${esc(e.t)}</h3>${e.place||e.with?`<p class="cp">${esc([e.place,e.with].filter(Boolean).join(" · "))}</p>`:""}${e.d?`<p class="cd">${esc(e.d)}</p>`:""}<a class="cl" href="${esc(e.url)}" target="_blank" rel="noopener">Instagram post ↗</a></article>`).join("")}</div>`
- :`<p class="empty">Nothing filed yet${cat?" in "+esc(CATS[cat].t.toLowerCase()):""}.</p>`}</div>`;
+// BOOKS flip in place on their card: click the right half (or →) for the next page, the left half (or ←) to go back
+function flipBook(el,B){const n=B.n,src=k=>`${B.dir}/${String(k).padStart(2,"0")}.jpg`,P=el.querySelector(".fbp"),N=el.querySelector(".fbn"),pv=el.querySelector(".prev"),nx=el.querySelector(".next");
+ let k=1,busy=false;const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const set=()=>{N.textContent=`${k} / ${n}`;pv.disabled=k===1;nx.disabled=k===n;if(k<n)new Image().src=src(k+1)};
+ const turn=d=>{const t=k+d;if(busy||t<1||t>n)return;
+  if(still){k=t;P.querySelector("img").src=src(k);P.querySelector("img").alt="Page "+k;set();return}
+  busy=true;const lf=document.createElement("div");lf.className="fbl "+(d>0?"out":"in");
+  if(d>0){lf.innerHTML=`<img src="${src(k)}" alt="">`;P.querySelector("img").src=src(t)}
+  else{lf.innerHTML=`<img src="${src(t)}" alt="">`}
+  P.appendChild(lf);requestAnimationFrame(()=>requestAnimationFrame(()=>lf.classList.add("go")));
+  setTimeout(()=>{if(d<0)P.querySelector("img").src=src(t);lf.remove();k=t;P.querySelector("img").alt="Page "+k;set();busy=false},560)};
+ pv.addEventListener("click",e=>{e.stopPropagation();turn(-1)});nx.addEventListener("click",e=>{e.stopPropagation();turn(1)});
+ P.addEventListener("click",e=>{const r=P.getBoundingClientRect();turn(e.clientX>r.left+r.width/2?1:-1)});
+ el.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();turn(1)}else if(e.key==="ArrowLeft"){e.preventDefault();turn(-1)}});
+ let x0=null;P.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});P.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>30)turn(dx<0?1:-1)});
+ set()}
+const cardHTML=(e,cat)=>`<article class="card" id="c-${esc(e.id)}">${e.book?`<div class="bk fb" data-book="${esc(e.id)}" tabindex="0" role="group" aria-roledescription="book" aria-label="${esc(e.t)}, ${e.book.n} pages. Use the arrows to turn the page."><div class="fbp"><img src="${esc(e.imgs[0])}" alt="Page 1" loading="lazy"></div><button type="button" class="fbb prev" aria-label="Previous page" disabled>←</button><button type="button" class="fbb next" aria-label="Next page">→</button><span class="lab fbn">1 / ${e.book.n}</span></div>`:e.cover?`<div class="bk cov"><div class="fbp"><img src="${esc(e.imgs[0])}" alt="Cover of ${esc(e.t)}" loading="lazy"></div></div>`:e.imgs.length?slider(e.imgs,e.url,e.video,0,e.mp4):`<div class="bk nocov"><b>${esc(e.t)}</b><span class="lab">Cover to come</span></div>`}<p class="cm">${esc(fmtYM(e.ym))}${cat?"":" · "+esc(CATS[e.cat].t)}</p><h3>${esc(e.t)}</h3>${e.place||e.with?`<p class="cp">${esc([e.place,e.with].filter(Boolean).join(" · "))}</p>`:""}${e.d?`<p class="cd">${esc(e.d)}</p>`:""}</article>`;
+// PUBLICATION: one title, and a short menu on the right; Books and Handbooks open a list of their titles
+function vPub(cat,g="publication"){
+ const LAB={books:"Books",handbooks:"Handbooks",press:"Featured in"},by=(a,b)=>b.ym.localeCompare(a.ym);
+ const ORD=Object.keys(CATS).filter(k=>CATS[k].g===g),all=COMM.filter(e=>CATS[e.cat]&&CATS[e.cat].g===g),list=all.filter(e=>!cat||e.cat===cat).sort(by);
+ const menu=Object.keys(CATS).filter(k=>CATS[k].g===g).map(k=>{const on=k===cat,items=all.filter(e=>e.cat===k).sort(by);
+  const sec=g==="community"&&CATS[k].sec,first=sec&&Object.keys(CATS).find(x=>CATS[x].g===g&&CATS[x].sec===sec)===k;
+  return `${first?`<li class="psec lab">${esc(sec)}</li>`:""}<li class="${on?"on":""}"><a href="#${on?g:k}" aria-current="${on?"true":"false"}"><span>${esc(LAB[k]||CATS[k].t)}</span><small>${items.length}</small><i aria-hidden="true"${g==="publication"?"":` class="dot"`}></i></a>${on&&g==="publication"&&k!=="press"?`<ol>${items.map(e=>`<li><button type="button" data-to="c-${esc(e.id)}">${esc(e.t)}</button></li>`).join("")}</ol>`:""}</li>`}).join("");
+ view.innerHTML=`<div class="wrap"><div class="g vh pubh"><nav class="crumb lab"><a href="#home">Home</a><span><a href="#${g}">${esc(GROUPS[g].t)}</a></span></nav><h1>${esc(GROUPS[g].t)}</h1><ul class="pmenu">${menu}</ul></div></div>
+ <div class="wrap">${list.length?[...new Set(list.map(e=>+e.y))].sort((a,b)=>b-a).map(y=>`<section class="yr"><h2 class="yl lab">${y}</h2><div class="cards sm">${list.filter(e=>+e.y===y).sort((a,b)=>ORD.indexOf(a.cat)-ORD.indexOf(b.cat)||b.ym.localeCompare(a.ym)).map(e=>cardHTML(e,cat)).join("")}</div></section>`).join(""):`<p class="empty">Nothing filed yet.</p>`}</div>`;
  wireSliders(view);
+ view.querySelectorAll(".fb[data-book]").forEach(b=>flipBook(b,COMM.find(e=>e.id===b.dataset.book).book));
+ view.querySelectorAll("[data-to]").forEach(b=>b.addEventListener("click",()=>{const t=document.getElementById(b.dataset.to);if(!t)return;t.classList.remove("hit");void t.offsetWidth;t.classList.add("hit");t.scrollIntoView({block:"center",behavior:"smooth"})}))}
+let GY=0; // year chosen on Community / Recognition / Publication (0 = all years), kept while switching tabs
+function vGroup(g,cat){
+ if(g==="publication"||g==="recognition"||g==="community")return vPub(cat,g);
+ const G=GROUPS[g],cats=Object.entries(CATS).filter(([,c])=>c.g===g),mine=COMM.filter(e=>CATS[e.cat]&&CATS[e.cat].g===g);
+ const yrs=[...new Set(mine.map(e=>+e.y))].sort((a,b)=>b-a);if(GY&&!yrs.includes(GY))GY=0;
+ const inY=e=>!GY||+e.y===GY;
+ const list=mine.filter(e=>inY(e)&&(!cat||e.cat===cat)).sort((a,b)=>b.ym.localeCompare(a.ym));
+ const secs=[...new Set(cats.map(([,c])=>c.sec||""))];
+ const cell=([k,c])=>{const n=mine.filter(e=>e.cat===k&&inY(e)).length;return `<a class="mo ct" href="#${k===cat?g:k}" aria-pressed="${k===cat}"><b>${esc(c.t)}</b><span>${n||"–"}</span></a>`};
+ view.innerHTML=head([["Home","#home"],[G.t,"#"+g]].concat(cat?[[CATS[cat].t,"#"+cat]]:[]),cat?esc(CATS[cat].t):esc(G.full),cat?esc(CATS[cat].d):esc(G.d))+
+ `<div class="wrap"><div class="pick gpick">
+  <div class="prow"><span class="lab">Year</span><div class="years" id="gyears"><button class="yb" data-y="0" aria-pressed="${!GY}">All</button>${yrs.map(y=>`<button class="yb" data-y="${y}" aria-pressed="${y===GY}">${y}</button>`).join("")}</div></div>
+  ${secs.map(sec=>`<div class="prow"><span class="lab">${esc(sec||"Type")}</span><div class="cts">${cats.filter(([,c])=>(c.sec||"")===sec).map(cell).join("")}</div></div>`).join("")}
+ </div>
+ ${list.length?`<div class="cards">${list.map(e=>cardHTML(e,cat)).join("")}</div>`
+ :`<p class="empty">Nothing filed yet${cat?" in "+esc(CATS[cat].t.toLowerCase()):""}${GY?" in "+GY:""}.</p>`}</div>`;
+ wireSliders(view);
+ view.querySelectorAll(".fb[data-book]").forEach(b=>flipBook(b,COMM.find(e=>e.id===b.dataset.book).book));
+ $("#gyears").addEventListener("click",e=>{const b=e.target.closest("[data-y]");if(!b)return;GY=+b.dataset.y;vGroup(g,cat)});
 }
 function vSites(){
  const uses={};Object.values(INT).forEach(i=>i.studios.forEach(s=>s.p.forEach((p,k)=>p.site.forEach(id=>(uses[id]=uses[id]||[]).push(`<a href="#${s.sid}">${i.code} · ${esc(s.title||s.name)}</a>`)))));
@@ -837,13 +1048,17 @@ function route(){
  else if(CATS[h]){vGroup(CATS[h].g,h);where=CATS[h].g}
  else if(h==="sites"||h.startsWith("site-")){vSites();where="sites";if(h!=="sites")focus=h}
  else if(h==="people"){vPeople();where="people"}
+ else if(h.startsWith("cl-")&&COMM.some(e=>e.id===h)){const e=COMM.find(e=>e.id===h);vGroup(CATS[e.cat].g,e.cat);where=CATS[e.cat].g;focus="c-"+h}
  else{vMap()}
  document.body.classList.toggle("home",where==="home");if(where!=="home"&&window.__glBox)window.__glBox.remove();if(where!=="home"&&window.__mro){window.__mro.disconnect();window.__mro=null}document.querySelectorAll(".tnav a").forEach(a=>a.classList.toggle("cur",a.dataset.w===where));
- document.title=where==="home"?"SABE Studios and Community":({studios:"Studios",community:"Community",recognition:"Recognition",sites:"Sites",people:"People"}[where])+" · SABE";
+ document.title=where==="home"?"SABE Studios and Community":({studios:"Studios",community:"Community",recognition:"Recognition",publication:"Publication",sites:"Sites",people:"People"}[where])+" · SABE";
  if(focus){const t=document.getElementById(focus);if(t){t.classList.add("hit");requestAnimationFrame(()=>t.scrollIntoView({block:"start"}));setTimeout(()=>t.classList.add("done"),1600)}}
  else scrollTo(0,0);
 }
 addEventListener("hashchange",route);
+// the SABE logo (and the footer's Map link) always lead back to the opening view of the map
+document.addEventListener("click",e=>{const a=e.target.closest('a[href="#home"]');if(!a)return;
+ if(document.body.classList.contains("home")){e.preventDefault();window.__glHome?.()}else window.__glWantHome=true});
 route();
 
 /* ---------- opening, only when landing on the home panel ---------- */
