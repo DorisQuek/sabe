@@ -196,6 +196,7 @@ body.home #foot{display:none}
 .gd::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;border:1px solid #e9e8e3;opacity:0;transition:opacity .25s}
 .gd.on::after,.gd:focus-visible::after{opacity:1}
 .mapv.ov .gd:not(.pd),.mapv:not(.ov) .gd.pd{visibility:hidden;pointer-events:none}
+.mapv.ov .kl{visibility:hidden;pointer-events:none} /* opening map: Kuala Lumpur marks wait until zoomed in */
 .gd.pd:hover::after{opacity:1}
 .tip span.me{color:#f2f2ee}
 .mapv.hov .gd:not(.on):not(:focus-visible)::before{background:#6b6a65}

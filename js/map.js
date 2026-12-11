@@ -339,7 +339,13 @@ async function glMap(mv,ids,uses){
  if(map.loaded())addHit();else map.once("load",()=>setTimeout(addHit,0));
  map.on("move",placeCL);map.on("resize",placeCL);
  const zin=()=>box.classList.toggle("zin",map.getZoom()>=9);map.on("zoom",zin);zin();
- spreadAll=()=>{spreadSet([...(overview()?pms:sms),...xms]);xms.forEach(x=>x.arr?.getElement().place())};
+ // On the opening map, marks in Kuala Lumpur (UCSI and the city) are left out so the other states read; they show once zoomed in.
+ const KLre=/Kuala Lumpur/i;
+ const tagKL=()=>{if(!map.getLayer("st-fill"))return;[...pms,...xms].forEach(m=>{const p=map.project(m.at);let f=map.queryRenderedFeatures(p,{layers:["st-fill"]})[0];
+   for(let r=4;!f&&r<=16;r+=4)f=map.queryRenderedFeatures([[p.x-r,p.y-r],[p.x+r,p.y+r]],{layers:["st-fill"]})[0];
+   m.kl=!!f&&KLre.test(f.properties.name||f.properties["name:en"]||"");m.mk.getElement().classList.toggle("kl",m.kl)});spreadAll()};
+ map.once("idle",tagKL);
+ spreadAll=()=>{const ov=overview();spreadSet([...(ov?pms:sms),...xms].filter(m=>!(ov&&m.kl)));xms.forEach(x=>x.arr?.getElement().place())};
  map.on("zoom",spreadAll);map.on("moveend",spreadAll);spreadAll();
  map.on("movestart",hide);
  map.on("dragstart",()=>moved=true);map.on("zoomstart",e=>{if(e.originalEvent)moved=true});
