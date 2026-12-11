@@ -49,6 +49,7 @@ The site is calm and restrained (内敛), using the AA School front page as its 
 - Roads from zoom 9 are thin warm grey. Buildings from zoom 14 are `#e9e8e3` at 5% fill.
 - **Studio site:** a small light mark `.gd`: a solid dot for Architecture (Degree, Master, Diploma), a ring `.gd.gi` for Interior Architecture. A **project** is an × `.gx`, a dimmer grey (`#7a7973`) that turns light on hover, so the studio marks lead. Books and press have no mark on the map.
   - Labels are Geist Mono. The tooltip `#tip` shows the title, the place and the year.
+- **Project close-up:** clicking an × gives the same close-up as a studio: the dashed 120 m circle and a caption (title, place · year, category, partner) with "← Back". The circle, the caption or a second click on the × opens the project page.
 - **Site close-up:**
   - A dashed 120 m circle `bnd`, `#e9e8e3` at 55%, which opens the studio on click.
   - Building outlines `outl`, a 1.2 px line, shown from zoom 14.

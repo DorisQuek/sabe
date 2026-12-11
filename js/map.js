@@ -127,7 +127,7 @@ async function glMap(mv,ids,uses){
  // its one-line idea. A boundary line is drawn around the site; clicking inside it opens the studio page.
  // Double-click, "Back to all sites", Esc or zooming out returns to the view from before.
  const R=120; // boundary radius in metres
- const ring=id=>{const [lng,lat]=ll(id),c=[];for(let k=0;k<=64;k++){const a=k/64*2*Math.PI;c.push([lng+R/(111320*Math.cos(lat*Math.PI/180))*Math.cos(a),lat+R/111320*Math.sin(a)])}
+ const ring=id=>{const [lng,lat]=Array.isArray(id)?id:ll(id),c=[];for(let k=0;k<=64;k++){const a=k/64*2*Math.PI;c.push([lng+R/(111320*Math.cos(lat*Math.PI/180))*Math.cos(a),lat+R/111320*Math.sin(a)])}
   return {type:"FeatureCollection",features:[{type:"Feature",properties:{id},geometry:{type:"Polygon",coordinates:[c]}}]}};
  const EMPTY={type:"FeatureCollection",features:[]};
  const addBnd=()=>{if(map.getSource("bnd"))return;map.addSource("bnd",{type:"geojson",data:EMPTY});
@@ -135,7 +135,7 @@ async function glMap(mv,ids,uses){
   map.addLayer({id:"bnd-line",type:"line",source:"bnd",paint:{"line-color":"#e9e8e3","line-opacity":.55,"line-width":1,"line-dasharray":[3,3]}});
   map.on("mouseenter","bnd-fill",()=>{map.getCanvas().style.cursor="pointer";map.setPaintProperty("bnd-line","line-opacity",1);map.setPaintProperty("bnd-fill","fill-opacity",.07)});
   map.on("mouseleave","bnd-fill",()=>{map.getCanvas().style.cursor="";map.setPaintProperty("bnd-line","line-opacity",.55);map.setPaintProperty("bnd-fill","fill-opacity",.03)});
-  map.on("click","bnd-fill",e=>{if(focus)enter(focus,e.lngLat)})};
+  map.on("click","bnd-fill",e=>{if(focus)enter(focus,e.lngLat,focusTo)})};
  // into the studio: the map dives in towards the click, fades to the page colour, then the page opens
  let entering=false;
  const enter=(id,at,to)=>{if(entering)return;entering=true;cap?.remove();cap=null;hide();
@@ -152,11 +152,11 @@ async function glMap(mv,ids,uses){
  // in a close-up, a click anywhere outside the boundary goes back to the view from before
  map.on("click",e=>{if(!focus||entering||!map.getLayer("bnd-fill"))return;
   if(!map.queryRenderedFeatures(e.point,{layers:["bnd-fill"]}).length)unfocus()});
- let back=null,focus=null,cap=null,moved=false;
+ let back=null,focus=null,focusTo=null,cap=null,moved=false;
  const capHTML=id=>{const rows=[...new Map(uses[id].map(u=>[u.s.sid,u])).values()].sort((a,c)=>a.s.sid.localeCompare(c.s.sid));
   return rows.map(u=>`<div class="st" role="link" tabindex="0" data-sid="${esc(u.s.sid)}"><i>${esc(u.s.title||u.s.name)}</i><p>${esc(u.i.p.lvl+" in "+u.i.p.name)} · ${esc(u.s.label||(u.s.y<3?u.s.name:"Design Studio 5–6 · "+u.s.no.split("· ").pop()))} · ${MON[u.i.m]} ${u.i.y}</p><span>${u.s.tbc?"":"Led by "+(u.s.leadTbc?`<span class="tbc">${esc(u.s.lead)}</span>`:esc(u.s.lead))}</span></div>`).join("")
    +`<button type="button" class="gback">← Back</button>`};
- const clearFocus=()=>{focus=null;cap?.remove();cap=null;map.getSource("bnd")?.setData(EMPTY)};
+ const clearFocus=()=>{focus=null;focusTo=null;cap?.remove();cap=null;map.getSource("bnd")?.setData(EMPTY)};
  const unfocus=()=>{if(!back)return clearFocus();const v=back.view;back=null;clearFocus();if(v.fit)return window.__glHome();map.flyTo({...v,duration:1400,essential:true})};
  const focusSite=id=>{hide();clearFocus();
   const view=back?back.view:{center:map.getCenter(),zoom:map.getZoom(),fit:!moved};back={id,view};focus=id;
@@ -170,6 +170,19 @@ async function glMap(mv,ids,uses){
    ["mousedown","click","dblclick","wheel"].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation()));
    const rpx=R/(40075016.7*Math.cos(ll(id)[1]*Math.PI/180)/(512*2**map.getZoom()))+28;
    cap=new maplibregl.Marker({element:el,anchor:small?"top":"left",offset:small?[0,rpx]:[rpx,0]}).setLngLat(ll(id)).addTo(map)};
+ // a project: the same close-up as a studio, its boundary and caption opening the project page
+ const focusProj=(key,P,at)=>{hide();clearFocus();
+  const view=back?back.view:{center:map.getCenter(),zoom:map.getZoom(),fit:!moved};back={id:null,view};focus=key;focusTo=P.url;
+  map.getSource("bnd")?.setData(ring(at));
+  const small=MV().clientWidth<700;
+  map.flyTo({center:at,zoom:small?16.4:17,offset:small?[0,-150]:[-200,0],duration:1800,essential:true});
+  map.once("moveend",()=>{if(focus!==key)return;cap?.remove();const el=document.createElement("div");el.className="gcap";
+   el.innerHTML=`<div class="st" role="link" tabindex="0"><i>${esc(P.t)}</i><p>${esc(P.place)} · ${P.y}</p><span>${esc(CATS[P.cat]?.t||"")}${P.to?" · with "+esc(P.to.s||P.to.n):""}</span></div><button type="button" class="gback">← Back</button>`;
+   el.querySelector(".gback").addEventListener("click",e=>{e.stopPropagation();unfocus()});
+   const st=el.querySelector(".st"),op=e=>{e.stopPropagation();enter(null,at,P.url)};st.addEventListener("click",op);st.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();op(e)}});
+   ["mousedown","click","dblclick","wheel"].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation()));
+   const rpx=R/(40075016.7*Math.cos(at[1]*Math.PI/180)/(512*2**map.getZoom()))+28;
+   cap=new maplibregl.Marker({element:el,anchor:small?"top":"left",offset:small?[0,rpx]:[rpx,0]}).setLngLat(at).addTo(map)})};
  // back from a studio page: rise out of the dive to the site close-up and show its caption again
  window.__glBack=()=>{hide();if(!focus)return;const small=MV().clientWidth<700,id=focus;
   map.flyTo({center:ll(id),zoom:small?16.4:17,offset:small?[0,-150]:[-200,0],duration:1100,essential:true});map.once("moveend",()=>{if(focus===id)addCap(id)})};
@@ -257,19 +270,13 @@ async function glMap(mv,ids,uses){
  const merc=ll=>maplibregl.MercatorCoordinate.fromLngLat([ll[1],ll[0]]);
  let xFocus=null;map.on("dragstart",()=>{xFocus=null});
   const xms=PROJECTS.filter(P=>P.cat!=="books"&&P.cat!=="press").map(P=>{const el=document.createElement("button");el.type="button";el.className="gx"+(P.cat==="books"||P.cat==="press"?" go":"");
-  el.addEventListener("mouseenter",()=>{const tip=$("#tip"),r=el.getBoundingClientRect(),m=MV().getBoundingClientRect(),x=r.left+r.width/2-m.left;
+  el.addEventListener("mouseenter",()=>{if(focus)return;const tip=$("#tip"),r=el.getBoundingClientRect(),m=MV().getBoundingClientRect(),x=r.left+r.width/2-m.left;
    tip.innerHTML=`<div><b>${esc(P.t)}</b><i>${esc(P.place)}</i><span>${P.y}${P.to?" · with "+esc(P.to.n):""}</span></div>`;
    tip.classList.add("on");placeTip(el);arr?.getElement().classList.add("on")});
   el.addEventListener("mouseleave",()=>{$("#tip")?.classList.remove("on");arr?.getElement().classList.remove("on")});
-  el.addEventListener("click",e=>{e.stopPropagation();
-   // first click flies in close to the place (like the studio dots); a second click opens the project
-   if(xFocus!==P){xFocus=P;$("#tip")?.classList.remove("on");hide();clearFocus();
-    const view=back?back.view:{center:map.getCenter(),zoom:map.getZoom(),fit:!moved};back={id:null,view};
-    const small=MV().clientWidth<700;
-    map.flyTo({center:at,zoom:Math.max(map.getZoom(),15.5),offset:small?[0,-120]:[-160,0],duration:1600,essential:true});
-    map.once("moveend",()=>{if(xFocus!==P)return;el.dispatchEvent(new Event("mouseenter"));const t=$("#tip div");if(t)t.insertAdjacentHTML("beforeend",`<em class="tgo">Click again to open →</em>`)});return}
-   xFocus=null;$("#tip")?.classList.remove("on");enter(null,at,P.url)});
-  const at=[P.ll[1],P.ll[0]],mk=new maplibregl.Marker({element:el}).setLngLat(at).addTo(map);el.setAttribute("aria-label",`${P.t}, ${P.place}`);
+  // first click: the close-up with its boundary and caption; a second click on the × opens the project
+  el.addEventListener("click",e=>{e.stopPropagation();$("#tip")?.classList.remove("on");if(focus===key)enter(null,at,P.url);else focusProj(key,P,at)});
+  const key="x:"+P.id+":"+P.ll.join(","),at=[P.ll[1],P.ll[0]],mk=new maplibregl.Marker({element:el}).setLngLat(at).addTo(map);el.setAttribute("aria-label",`${P.t}, ${P.place}`);
   let arr=null;
   if(P.to){const a=merc(P.ll),b=merc(P.to.ll),dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d,L=MV().clientWidth<700?56:110,g=10;let deg=Math.atan2(uy,ux)*180/Math.PI;if(deg>90)deg-=180;if(deg<-90)deg+=180;
    const w=document.createElement("div");w.className="garr";
