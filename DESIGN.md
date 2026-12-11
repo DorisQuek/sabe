@@ -30,7 +30,7 @@ The site is calm and restrained (内敛), using the AA School front page as its 
   - Coming back to the home page from any page, and "← Back" in a close-up, return to the opening view for that screen size.
 - **Studios `vPicker`:** buttons for the year, a row of only the intake months (Jan, Mar, May, Sep), then the programmes and their studios as `.sts` lists.
   - Intakes start at September 2025 (`FIRST` in `js/base.js`); earlier semesters ran in January and July and wait for S2.
-  - Each studio is a square black cover with only its label in white (Design Studio 1 … Unit A). On desktop seven squares sit in a row (six studios and the graduation show), so every programme lines up; the hovered cover widens and opens white, with the title and then the one-line description. Phones: two per row, label and title.
+  - Each studio is a square black cover with only its label in white (Design Studio 1 … Unit A; Degree Interior Architecture uses Design 1 … 6). On desktop seven squares sit in a row (six studios and the graduation show), so every programme lines up; the hovered cover widens and opens white, with the title and then the one-line description. Phones: two per row, label and title.
   - A studio shared by two programmes (same intake, semester and title, e.g. 2603 Body and Ritual) is one tall cover across both rows on desktop (`joinShared` in `js/pages.js`).
   - A programme with any studio filed shows every slot (unfiled ones faded, "to add"), then the Graduation show: the one white cover with a black frame ("to come" until it has a page). A programme with nothing filed shows one quiet line, "Studios to come".
   - The programme's full name shows under its heading only when it adds something (for example B.Sc. (Hons) in Architecture).

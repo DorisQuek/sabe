@@ -1,11 +1,12 @@
 /* Page builders: vPicker (studios), vProj (project), vIntake (studio pages), vPub and vGroup (sections), vSites, vPeople. */
 /* Studios page helpers: a studio's cover label (Design Studio 1 … Unit A), whether a programme's full name only restates its heading, and every studio slot of an intake (filed or still to add) in order */
-const slotLab=id=>id.startsWith("unit-")?"Unit "+id.slice(5).toUpperCase():"Design Studio "+id.replace("sem-","");
+/* Degree Interior Architecture calls its studios "Design 1 …" (Doris, S7); the others "Design Studio 1 …" */
+const slotLab=(id,pid)=>id.startsWith("unit-")?"Unit "+id.slice(5).toUpperCase():(pid==="ia"?"Design ":"Design Studio ")+id.replace("sem-","");
 const restates=p=>p.full.startsWith(p.lvl)&&p.full.endsWith(" "+p.name);
 const slots=i=>{const st=i.studios,ids=st.some(s=>s.id==="unit-a")?["sem-1","sem-2","sem-3","sem-4","unit-a","unit-b"]:Array.from({length:i.p.n},(_,k)=>"sem-"+(k+1));
- return ids.map(id=>st.find(s=>s.id===id)||{todo:1,lab:slotLab(id)}).concat(st.filter(s=>!ids.includes(s.id)))};
+ return ids.map(id=>st.find(s=>s.id===id)||{todo:1,lab:slotLab(id,i.p.id)}).concat(st.filter(s=>!ids.includes(s.id)))};
 /* an intake's studios as book covers, then its graduation show in black; used on the Studios page and on the intake page */
-const covers=i=>`<ul class="sts">${slots(i).map(s=>s.todo?`<li class="todo"><a href="#${i.id}"><b>${esc(s.lab)}</b><span>to add</span></a></li>`:`<li data-k="${esc(i.code+"|"+s.id+"|"+s.title)}"><a href="#${s.sid}"><b>${esc(slotLab(s.id))}</b><span>${esc(s.title)}${s.sub?` <i>${esc(s.sub)}</i>`:""}</span></a></li>`).join("")}<li class="grad"><div><b>${esc(MON[i.m].slice(0,3))} ${i.y}</b><span>Graduation show <i>to come</i></span></div></li></ul>`;
+const covers=i=>`<ul class="sts">${slots(i).map(s=>s.todo?`<li class="todo"><a href="#${i.id}"><b>${esc(s.lab)}</b><span>to add</span></a></li>`:`<li data-k="${esc(i.code+"|"+s.id+"|"+s.title)}"><a href="#${s.sid}"><b>${esc(slotLab(s.id,i.p.id))}</b><span>${esc(s.title)}${s.sub?` <i>${esc(s.sub)}</i>`:""}</span></a></li>`).join("")}<li class="grad"><div><b>${esc(MON[i.m].slice(0,3))} ${i.y}</b><span>Graduation show <i>to come</i></span></div></li></ul>`;
 /* a studio shared by two programmes (same intake, semester and title, e.g. 2603 Body and Ritual) becomes one tall cover across both rows on desktop; the lower copy keeps its place but is hidden */
 const joinShared=root=>{root.querySelectorAll(".sts>li[data-k]").forEach(li=>{li.classList.remove("shtop","shbot","grow");li.style.removeProperty("--sh")});
  if(innerWidth<=900)return;const seen={};
@@ -64,7 +65,7 @@ function vIntake(i,focus){
   body=`<nav aria-label="Studios" class="icov">${covers(i)}</nav>
   <div id="studioList">${st.map(s=>`
   <section class="s g" id="${s.sid}" data-y="${s.y}">
-   <div class="sl"><p class="no">${esc(slotLab(s.id))}${s.id.startsWith("unit-")?" · "+esc(s.name):""}</p><h2>${esc(s.title||s.name)}</h2>${s.sub?`<p class="tsub">${esc(s.sub)}</p>`:""}<p class="code lab">${esc(s.code)} · ${esc(s.no.replace(/ · Unit [A-Z]$/,""))}</p>
+   <div class="sl"><p class="no">${esc(slotLab(s.id,P.id))}${s.id.startsWith("unit-")?" · "+esc(s.name):""}</p><h2>${esc(s.title||s.name)}</h2>${s.sub?`<p class="tsub">${esc(s.sub)}</p>`:""}<p class="code lab">${esc(s.code)} · ${esc(s.no.replace(/ · Unit [A-Z]$/,""))}</p>
     <dl><dt>Led by</dt><dd>${!s.lead?`<span class="tbc" title="To confirm">to confirm</span>`:s.leadTbc?`<span class="tbc" title="To confirm">${esc(s.lead)}</span>`:esc(s.lead)}</dd><dt>Site</dt><dd>${esc(s.site||"")}</dd>${s.trips.length?`<dt>Field trips</dt><dd><ul class="trips">${s.trips.map(t=>`<li>${esc(t.t)}</li>`).join("")}</ul></dd>`:""}${s.partners?`<dt>Partners</dt><dd>${esc(s.partners)}</dd>`:""}</dl></div>
    <div class="c"><p class="theme">${esc(s.theme)}</p><h3 class="exh lab">Studio exploration</h3>${s.ex.map(x=>`<p class="ex">${esc(x)}</p>`).join("")}${IGS[s.id]&&i.code==="2603"&&i.p.id==="ar"?`<div class="sg">${IGS[s.id].map(g=>slider(g.imgs,g.url,g.video)).join("")}</div>`:""}${s.work&&s.work.length?`<h3 class="exh lab">Student work</h3><div class="sw">${s.work.map(w=>`<figure>${slider(w.imgs,"",false,"4/3")}<figcaption class="lab">${w.whoTbc?`<span class="tbc" title="To confirm">${esc(w.who)}</span>`:esc(w.who)}</figcaption></figure>`).join("")}</div>`:""}
 </div>
