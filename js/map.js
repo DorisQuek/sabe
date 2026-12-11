@@ -83,8 +83,8 @@ async function glMap(mv,ids,uses){
  map.addControl(new maplibregl.AttributionControl({compact:true}),"bottom-right");
  // Tabs: Studios (design studio sites, ·) and Projects (community and commissioned projects, ×; listed in PROJECTS)
  const tabs=document.createElement("div");tabs.className="gtabs";tabs.setAttribute("aria-label","Show on the map");
- tabs.innerHTML=`<button type="button" data-l="studio" aria-pressed="true"><em>·</em>Studios</button><button type="button" data-l="project" aria-pressed="true"><em>×</em>Projects</button><button type="button" data-l="collab" aria-pressed="false"><em>⇢</em>Collaboration</button>`;
- box.appendChild(tabs);box.classList.add("lc"); // Collaboration starts off: its lines and city labels show only when picked
+ tabs.innerHTML=`<button type="button" data-l="studio" aria-pressed="true"><em>·</em>Studios</button><button type="button" data-l="project" aria-pressed="true"><em>×</em>Projects</button><button type="button" data-l="collab" aria-pressed="true"><em>⇢</em>Collaboration</button>`;
+ box.appendChild(tabs);
  const coOn=()=>tabs.querySelector("[data-l=collab]").getAttribute("aria-pressed")==="true";
  const setLayers=()=>{const on=k=>tabs.querySelector(`[data-l=${k}]`).getAttribute("aria-pressed")==="true";const st=on("studio"),pr=on("project"),co=on("collab");
   box.classList.toggle("ls",!pr);box.classList.toggle("lp",!st);box.classList.toggle("lc",!co);window.__glLines?.(co?null:0);window.__glCollab?.(co);$("#tip")?.classList.remove("on")};
@@ -215,8 +215,9 @@ async function glMap(mv,ids,uses){
  map.on("zoomend",()=>{if(sel&&selZ&&map.getZoom()<selZ-1.2){fs(sel,{sel:false});sel=null;selZ=0}});
  addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(focus)unfocus();else if(sel){fs(sel,{sel:false});sel=null;map.fitBounds(b,{padding:pad(),duration:1400})}});
  map.on("zoomend",()=>{if(focus&&map.getZoom()<13){back=null;clearFocus()}});
+ const IA=p=>p==="ia"||p==="dia"; // Interior Architecture studios: a ring; Architecture: a solid dot
  const sms=[];
- ids.forEach(id=>{const el=document.createElement("button");el.type="button";el.className="gd";els[id]=el;let t=0;
+ ids.forEach(id=>{const el=document.createElement("button");el.type="button";el.className="gd"+(uses[id].every(u=>IA(u.i.p.id))?" gi":"");els[id]=el;let t=0;
   el.addEventListener("mouseenter",()=>{if(!focus)show(id)});
   el.addEventListener("mouseleave",()=>{unhover();hide()});
   el.addEventListener("focus",()=>show(id));el.addEventListener("blur",hide);
@@ -226,7 +227,7 @@ async function glMap(mv,ids,uses){
   el.setAttribute("aria-label",SITES[id].n+". Click to zoom in to the site.")});
  // ---- Overview: one dot per project, spread apart where projects share a town; zoomed in: one dot per real site ----
  const proj={};ids.forEach(id=>uses[id].forEach(u=>{(proj[u.s.sid]=proj[u.s.sid]||{u,pins:[]}).pins.push(id)}));
- const pms=Object.entries(proj).map(([sid,P])=>{const el=document.createElement("button");el.type="button";el.className="gd pd";
+ const pms=Object.entries(proj).map(([sid,P])=>{const el=document.createElement("button");el.type="button";el.className="gd pd"+(IA(P.u.i.p.id)?" gi":"");
   const at=[P.pins.reduce((a,id)=>a+ll(id)[0],0)/P.pins.length,P.pins.reduce((a,id)=>a+ll(id)[1],0)/P.pins.length],id0=P.pins[0];
   let t=0;
   el.addEventListener("mouseenter",()=>{if(focus)return;const u=P.u,tip=$("#tip");
@@ -255,7 +256,7 @@ async function glMap(mv,ids,uses){
  // Projects tab: an × for each community project; a dashed line points towards a partner city abroad
  const merc=ll=>maplibregl.MercatorCoordinate.fromLngLat([ll[1],ll[0]]);
  let xFocus=null;map.on("dragstart",()=>{xFocus=null});
-  const xms=PROJECTS.map(P=>{const el=document.createElement("button");el.type="button";el.className="gx"+(P.cat==="books"||P.cat==="press"?" go":"");
+  const xms=PROJECTS.filter(P=>P.cat!=="books"&&P.cat!=="press").map(P=>{const el=document.createElement("button");el.type="button";el.className="gx"+(P.cat==="books"||P.cat==="press"?" go":"");
   el.addEventListener("mouseenter",()=>{const tip=$("#tip"),r=el.getBoundingClientRect(),m=MV().getBoundingClientRect(),x=r.left+r.width/2-m.left;
    tip.innerHTML=`<div><b>${esc(P.t)}</b><i>${esc(P.place)}</i><span>${P.y}${P.to?" · with "+esc(P.to.n):""}</span></div>`;
    tip.classList.add("on");placeTip(el);arr?.getElement().classList.add("on")});
@@ -292,22 +293,22 @@ async function glMap(mv,ids,uses){
   .map(P=>({...P,ev:COMM.filter(e=>P.m.test(e.with||"")).sort((a,b)=>b.ym.localeCompare(a.ym))}))
   .filter(P=>P.ev.some(e=>/workshop|joint studio|live build/i.test(e.t))); // a line only where students worked together (a workshop or joint studio), not for talks
  const O=[SITES["ucsi-bridge"].ll[1],SITES["ucsi-bridge"].ll[0]];
- const CL={type:"FeatureCollection",features:PARTNERS.map((P,k)=>({type:"Feature",id:k,properties:{c:P.k||P.c},geometry:{type:"LineString",coordinates:[O,[P.ll[1],P.ll[0]]]}}))};
+ const CL={type:"FeatureCollection",features:PARTNERS.map((P,k)=>({type:"Feature",id:k,properties:{c:P.c},geometry:{type:"LineString",coordinates:[O,[P.ll[1],P.ll[0]]]}}))};
  const clw=document.createElement("div");clw.className="gcl";box.appendChild(clw);
- const cls=PARTNERS.map((P,k)=>{const b=document.createElement("button");b.type="button";b.className="gclab";b.textContent=P.c;b.setAttribute("aria-label",`${P.c}: ${P.u}`);
-  const hov=on=>{map.getSource("clines")&&map.setFeatureState({source:"clines",id:k},{hover:on});b.classList.toggle("on",on);
-   const tip=$("#tip");if(!on){tip.classList.remove("on");return}
-   const ys=[...new Set(P.ev.map(e=>e.y))].sort(),yr=ys.length>1?ys[0]+"–"+ys[ys.length-1]:ys[0];
-   tip.innerHTML=`<div><b>${esc(P.c)} · ${esc(P.u)}</b><i>${esc(P.th||P.ev[0].t)}</i><span>${yr} · ${P.ev.length} ${P.ev.length===1?"activity":"activities"}</span></div>`;tip.classList.add("on");placeTip(b)};
+ const cls=PARTNERS.map((P,k)=>{const b=document.createElement("button");b.type="button";b.className="gclab";b.textContent=P.k||P.c;b.setAttribute("aria-label",`${P.c}: ${P.u}`);
+  // hover the country name or its line: the line brightens and the name turns to the partner's city
+  const hov=on=>{map.getSource("clines")&&map.setFeatureState({source:"clines",id:k},{hover:on});b.classList.toggle("on",on);b.textContent=on?P.c:(P.k||P.c);placeCL()};b.hov=hov;
   b.addEventListener("mouseenter",()=>hov(true));b.addEventListener("mouseleave",()=>hov(false));b.addEventListener("focus",()=>hov(true));b.addEventListener("blur",()=>hov(false));
   b.addEventListener("click",e=>{e.stopPropagation();location.hash=P.ev[0].cat});clw.appendChild(b);return b});
+ // country names sit just above their line, turned to its angle, where the line leaves the screen
  const placeCL=()=>{const W=box.clientWidth,H=box.clientHeight,small=W<700,L=small?14:40,T=small?120:110,R=W-(small?14:40),Bt=H-(small?150:80),p1=map.project(O),used=[];
-  PARTNERS.forEach((P,k)=>{const p2=map.project([P.ll[1],P.ll[0]]),dx=p2.x-p1.x,dy=p2.y-p1.y;let t=1;
+  PARTNERS.forEach((P,k)=>{const p2=map.project([P.ll[1],P.ll[0]]),dx=p2.x-p1.x,dy=p2.y-p1.y,d=Math.hypot(dx,dy)||1;let t=1;
    if(dx>0)t=Math.min(t,(R-p1.x)/dx);if(dx<0)t=Math.min(t,(L-p1.x)/dx);if(dy>0)t=Math.min(t,(Bt-p1.y)/dy);if(dy<0)t=Math.min(t,(T-p1.y)/dy);t=Math.max(t,.15);
-   let x=p1.x+dx*t,y=p1.y+dy*t;const b=cls[k],w=b.offsetWidth||60,h=18;
-   x=Math.max(L,Math.min(R-w,x-(dx<0?0:w)));y=Math.max(T,Math.min(Bt-h,y-h/2));
-   for(let n=0;n<8&&used.some(q=>Math.abs(q[0]-x)<w&&Math.abs(q[1]-y)<h+4);n++)y+=dy<0?h+4:-(h+4);used.push([x,y]);
-   b.style.left=x+"px";b.style.top=y+"px"})};
+   const b=cls[k],w=b.offsetWidth||60,back=Math.min(w*.6+10,d*t*.5);
+   let x=p1.x+dx*t-dx/d*back,y=p1.y+dy*t-dy/d*back;
+   for(let n=0;n<8&&used.some(q=>Math.hypot(q[0]-x,q[1]-y)<20);n++){x-=dx/d*24;y-=dy/d*24}used.push([x,y]);
+   let deg=Math.atan2(dy,dx)*180/Math.PI;if(deg>90)deg-=180;if(deg<-90)deg+=180;
+   b.style.left=x+"px";b.style.top=y+"px";b.style.transform=`translate(-50%,-50%) rotate(${deg}deg) translateY(-9px)`})};
  const addCL=()=>{if(map.getSource("clines"))return;map.addSource("clines",{type:"geojson",data:CL});
   map.addLayer({id:"clines",type:"line",source:"clines",layout:{"line-cap":"round"},paint:{"line-color":"#e9e8e3","line-width":["case",["boolean",["feature-state","hover"],false],1.1,.7],"line-dasharray":[1,3],
    "line-opacity":["case",["boolean",["feature-state","hover"],false],.95,.35]}});if(!coOn())map.setLayoutProperty("clines","visibility","none");placeCL()};
@@ -317,10 +318,11 @@ async function glMap(mv,ids,uses){
  const glh=document.createElement("div");glh.className="glh";box.appendChild(glh);let lh=null;
  const addHit=()=>{[["plines","plines-hit"],["clines","clines-hit"]].forEach(([src,id])=>{if(!map.getSource(src)||map.getLayer(id))return;
    map.addLayer({id,type:"line",source:src,layout:{"line-cap":"round"},paint:{"line-color":"#000","line-width":16,"line-opacity":0}});
-   map.on("mousemove",id,e=>{const f=e.features&&e.features[0];if(!f)return;if(lh&&(lh.s!==src||lh.id!==f.id))map.setFeatureState({source:lh.s,id:lh.id},{hover:false});
+   map.on("mousemove",id,e=>{const f=e.features&&e.features[0];if(!f)return;if(lh&&(lh.s!==src||lh.id!==f.id)){map.setFeatureState({source:lh.s,id:lh.id},{hover:false});if(lh.s==="clines")cls[lh.id]?.hov(false)}
+    if(src==="clines"){lh={s:src,id:f.id};cls[f.id]?.hov(true);map.getCanvas().style.cursor="default";glh.classList.remove("on");return}
     lh={s:src,id:f.id};map.setFeatureState({source:src,id:f.id},{hover:true});map.getCanvas().style.cursor="default";
     glh.textContent=f.properties.c;glh.style.left=e.point.x+"px";glh.style.top=e.point.y+"px";glh.classList.add("on")});
-   map.on("mouseleave",id,()=>{if(lh)map.setFeatureState({source:lh.s,id:lh.id},{hover:false});lh=null;glh.classList.remove("on");map.getCanvas().style.cursor=""})})};
+   map.on("mouseleave",id,()=>{if(lh){map.setFeatureState({source:lh.s,id:lh.id},{hover:false});if(lh.s==="clines")cls[lh.id]?.hov(false)}lh=null;glh.classList.remove("on");map.getCanvas().style.cursor=""})})};
  if(map.loaded())addHit();else map.once("load",()=>setTimeout(addHit,0));
  map.on("move",placeCL);map.on("resize",placeCL);
  const zin=()=>box.classList.toggle("zin",map.getZoom()>=9);map.on("zoom",zin);zin();

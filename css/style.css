@@ -199,6 +199,8 @@ body.home #foot{display:none}
 .gd.pd:hover::after{opacity:1}
 .tip span.me{color:#f2f2ee}
 .mapv.hov .gd:not(.on):not(:focus-visible)::before{background:#6b6a65}
+.gd.gi::before{width:7px;height:7px;box-sizing:border-box;background:transparent;border:1.3px solid #d9d8d2;transition:border-color .25s} /* Interior Architecture: a ring */
+.mapv.hov .gd.gi:not(.on):not(:focus-visible)::before{background:transparent;border-color:#6b6a65}
 .mapv .maplibregl-ctrl-bottom-right{right:calc(var(--m) - 10px);bottom:14px}
 .mapv .maplibregl-ctrl-group{background:rgba(27,27,26,.85);border:1px solid #2c2c29;box-shadow:none}
 .mapv .maplibregl-ctrl-group button+button{border-top-color:#2c2c29}
