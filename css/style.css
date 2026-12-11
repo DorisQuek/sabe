@@ -133,21 +133,29 @@ button.mo[aria-pressed=true]{background:var(--ink);color:var(--bg)}button.mo[ari
 .sts span{display:block;font-size:14px;line-height:1.45;margin-top:4px}
 .sts .todo span{color:var(--mute)}
 .sts span i{font-style:normal;color:var(--mute)}
-/* studios as book covers (Doris, S7): label on top, title at the foot; the one-line description shows on hover (desktop) or always (phone). The last cover is the intake's graduation show, in black */
-.sts a,.sts .grad>div{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:150px;padding:14px}
+/* studios as book covers (Doris, S7): black covers with only the label in white (Design Studio 1 … Unit A); on hover a cover widens and opens white, with the title and then the one-line description. Phones have no hover: covers show label and title. Unfiled slots are faded covers; the graduation show is the one white cover with a black frame */
+.sts a,.sts .grad>div{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:150px;padding:14px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);transition:background .25s,color .25s}
+.sts b{font:400 13px/1.4 "Geist Mono",ui-monospace,monospace;color:var(--bg)}
 .sts span{font-size:15px;line-height:1.3;margin-top:0}
-.sts span i{display:block;font-size:13px;line-height:1.45;margin-top:8px}
-.sts .todo a{border-style:dashed}
-.sts .grad>div{height:100%;background:var(--ink);color:var(--bg);border:1px solid var(--ink)}
-.sts .grad b{color:var(--bg);opacity:.7}.sts .grad span i{color:var(--bg);opacity:.6}
+.sts span i{display:none;font-size:13px;line-height:1.45;margin-top:8px;color:var(--mute)}
+.sts .todo a{opacity:.35}
+.sts a:hover,.sts a:focus-visible{background:var(--bg);color:var(--ink);border-color:var(--ink)}
+.sts a:hover b,.sts a:focus-visible b{color:var(--mute)}
+.sts .grad>div{height:100%;background:var(--bg);color:var(--ink);border:1.5px solid var(--ink)}
+.sts .grad b{color:var(--mute)}.sts .grad span i{display:block}
+/* square covers (Doris, S7): seven to a row on desktop (six studios and the graduation show), so every programme's covers line up and keep their size; a hovered cover widens but stays the same height */
 @media(min-width:901px){
- .sts{display:flex;gap:8px}
- .sts>li{flex:1 1 0;min-width:0;transition:flex-grow .35s cubic-bezier(.2,.7,.2,1)}
- .sts>li:not(.grad):hover,.sts>li:not(.grad):focus-within{flex-grow:2.4}
- .sts>li:not(.grad) span i{display:none}
- .sts>li:hover span i,.sts>li:focus-within span i{display:block}
+ .sts{display:flex;gap:8px;container-type:inline-size}
+ .sts>li{flex:0 1 calc((100cqw - 48px)/7);height:calc((100cqw - 48px)/7);min-width:0;transition:flex-basis .35s cubic-bezier(.2,.7,.2,1)}
+ .sts a,.sts .grad>div{height:100%;min-height:0;overflow:hidden;padding:12px;gap:8px}
+ .sts>li:not(.grad):not(.todo):hover,.sts>li:not(.grad):not(.todo):focus-within,.sts>li.grow{flex-basis:calc((100cqw - 48px)/7*2.6)}
+ .sts>li:not(.grad) span{display:none}
+ .sts>li:hover span,.sts>li:focus-within span,.sts>li:hover span i,.sts>li:focus-within span i{display:block}
 }
-@media(min-width:901px) and (prefers-reduced-motion:reduce){.sts>li{transition:none}}
+@media(max-width:900px){.sts a,.sts .grad>div{aspect-ratio:1;min-height:0;overflow:hidden}.sts>li:not(.grad) span i{display:none}}
+@media(min-width:901px) and (prefers-reduced-motion:reduce){.sts>li,.sts a{transition:none}}
+/* a studio shared by two programmes: one tall cover across both rows (desktop) */
+@media(min-width:901px){.sts>li.shtop{position:relative;z-index:2}.sts>li.shtop>a{position:absolute;inset:0 0 auto 0;height:var(--sh)}.sts>li.shbot{visibility:hidden}}
 .icov{display:block;margin-top:clamp(8px,2vw,24px)}.none.icov{padding-bottom:clamp(80px,12vw,180px)}
 .prog .none{color:var(--mute);opacity:.7;align-self:center;margin:0}
 /* semester row: only the months that have an intake (Doris, S7) */

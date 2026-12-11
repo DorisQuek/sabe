@@ -5,7 +5,14 @@ const restates=p=>p.full.startsWith(p.lvl)&&p.full.endsWith(" "+p.name);
 const slots=i=>{const st=i.studios,ids=st.some(s=>s.id==="unit-a")?["sem-1","sem-2","sem-3","sem-4","unit-a","unit-b"]:Array.from({length:i.p.n},(_,k)=>"sem-"+(k+1));
  return ids.map(id=>st.find(s=>s.id===id)||{todo:1,lab:slotLab(id)}).concat(st.filter(s=>!ids.includes(s.id)))};
 /* an intake's studios as book covers, then its graduation show in black; used on the Studios page and on the intake page */
-const covers=i=>`<ul class="sts">${slots(i).map(s=>s.todo?`<li class="todo"><a href="#${i.id}"><b>${esc(s.lab)}</b><span>to add</span></a></li>`:`<li><a href="#${s.sid}"${s.sub?` title="${esc(s.title)} — ${esc(s.sub)}"`:""}><b>${esc(slotLab(s.id))}</b><span>${esc(s.title)}${s.sub?` <i>${esc(s.sub)}</i>`:""}</span></a></li>`).join("")}<li class="grad"><div><b>${esc(MON[i.m].slice(0,3))} ${i.y}</b><span>Graduation show <i>to come</i></span></div></li></ul>`;
+const covers=i=>`<ul class="sts">${slots(i).map(s=>s.todo?`<li class="todo"><a href="#${i.id}"><b>${esc(s.lab)}</b><span>to add</span></a></li>`:`<li data-k="${esc(i.code+"|"+s.id+"|"+s.title)}"><a href="#${s.sid}"${s.sub?` title="${esc(s.title)} — ${esc(s.sub)}"`:""}><b>${esc(slotLab(s.id))}</b><span>${esc(s.title)}${s.sub?` <i>${esc(s.sub)}</i>`:""}</span></a></li>`).join("")}<li class="grad"><div><b>${esc(MON[i.m].slice(0,3))} ${i.y}</b><span>Graduation show <i>to come</i></span></div></li></ul>`;
+/* a studio shared by two programmes (same intake, semester and title, e.g. 2603 Body and Ritual) becomes one tall cover across both rows on desktop; the lower copy keeps its place but is hidden */
+const joinShared=root=>{root.querySelectorAll(".sts>li[data-k]").forEach(li=>{li.classList.remove("shtop","shbot","grow");li.style.removeProperty("--sh")});
+ if(innerWidth<=900)return;const seen={};
+ root.querySelectorAll(".sts>li[data-k]").forEach(li=>{const top=seen[li.dataset.k];if(!top){seen[li.dataset.k]=li;return}
+  top.classList.add("shtop");li.classList.add("shbot");top.style.setProperty("--sh",(li.getBoundingClientRect().bottom-top.getBoundingClientRect().top)+"px");
+  top.onmouseenter=()=>li.classList.add("grow");top.onmouseleave=()=>li.classList.remove("grow")})};
+addEventListener("resize",()=>{const m=document.getElementById("sem");if(m)joinShared(m)});
 function vPicker(code,yr){
  view.innerHTML=$("#t-home").innerHTML;
  const all=Object.values(INT);
@@ -24,6 +31,7 @@ function vPicker(code,yr){
   const ii=all.filter(i=>i.code===sel);
   const n=ii.reduce((a,i)=>a+i.p.n,0),f=ii.reduce((a,i)=>a+i.studios.length,0);
   $("#sem").innerHTML=`<div class="semh"><h2>${MON[+sel.slice(2)]} ${y}</h2><span class="lab">${ii.length} programme${ii.length>1?"s":""} · ${n} studios</span></div>`+ii.map(i=>`<div class="prog"><h3><a href="#${i.id}">${esc(i.p.lvl)} · ${esc(i.p.name)}</a>${restates(i.p)?"":`<small>${esc(i.p.full)}</small>`}</h3>${i.studios.length?covers(i):`<p class="none lab">Studios to come</p>`}</div>`).join("")+pastHTML;
+ joinShared($("#sem"));document.fonts&&document.fonts.ready.then(()=>{const m=document.getElementById("sem");if(m)joinShared(m)});
  };
  render();
  $("#years").addEventListener("click",e=>{const b=e.target.closest("[data-y]");if(!b)return;y=+b.dataset.y;sel=null;render()});
