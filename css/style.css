@@ -133,16 +133,28 @@ button.mo[aria-pressed=true]{background:var(--ink);color:var(--bg)}button.mo[ari
 .sts span{display:block;font-size:14px;line-height:1.45;margin-top:4px}
 .sts .todo span{color:var(--mute)}
 .sts span i{font-style:normal;color:var(--mute)}
+/* studios as book covers (Doris, S7): label on top, title at the foot; the one-line description shows on hover (desktop) or always (phone). The last cover is the intake's graduation show, in black */
+.sts a,.sts .grad>div{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:150px;padding:14px}
+.sts span{font-size:15px;line-height:1.3;margin-top:0}
+.sts span i{display:block;font-size:13px;line-height:1.45;margin-top:8px}
+.sts .todo a{border-style:dashed}
+.sts .grad>div{height:100%;background:var(--ink);color:var(--bg);border:1px solid var(--ink)}
+.sts .grad b{color:var(--bg);opacity:.7}.sts .grad span i{color:var(--bg);opacity:.6}
 @media(min-width:901px){
  .sts{display:flex;gap:8px}
  .sts>li{flex:1 1 0;min-width:0;transition:flex-grow .35s cubic-bezier(.2,.7,.2,1)}
- .sts>li:hover,.sts>li:focus-within{flex-grow:4}
- .sts b,.sts span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- .sts span i{display:none}
- .sts>li:hover span,.sts>li:focus-within span{white-space:normal}
- .sts>li:hover span i,.sts>li:focus-within span i{display:inline}
+ .sts>li:not(.grad):hover,.sts>li:not(.grad):focus-within{flex-grow:2.4}
+ .sts>li:not(.grad) span i{display:none}
+ .sts>li:hover span i,.sts>li:focus-within span i{display:block}
 }
 @media(min-width:901px) and (prefers-reduced-motion:reduce){.sts>li{transition:none}}
+.prog .none{color:var(--mute);opacity:.7;align-self:center;margin:0}
+/* semester row: only the months that have an intake (Doris, S7) */
+.months{display:flex}
+.months>div.mo:not(.on){display:none}
+.months>.mo{flex:0 1 160px;border-top:0;border-left:1px solid var(--rule)}
+.months>.mo:first-of-type{border-left:0}
+@media(max-width:760px){.months>.mo{flex:0 0 25%}}
 .commh{margin-top:clamp(56px,7vw,104px)}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:1px solid var(--rule)}
 .cgrid a{padding:18px 18px 22px 0;text-decoration:none;border-bottom:1px solid var(--rule)}

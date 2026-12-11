@@ -65,6 +65,7 @@ img/         pictures and short clips: Content (C) chats
 - C.AR (25-26) files nothing from the SSD for now: leave the February 2025 Design Studio 3 (Reel Life Archival, Kuala Sepetang charcoal factory) and the other Architecture gaps until Doris says otherwise. (C.AR (25-26), 2026-12-11)
 - C.MA (25-26) files nothing for now: Doris chose to leave Master of Architecture 2025–26 until she says where the briefs are. (C.MA (25-26), 2026-12-11)
 - S2 is paused: Doris is not doing older semesters now. Do not restore the 9 parked studios in `_drafts/past-studios-removed.json`, and use nothing from her SSD for them. (S2, 2026-12-11)
+- Design studios page (S7, 2026-12-11): show only intakes from September 2025 and only the intake months; studios as book covers labelled Design Studio 1 … Unit A with the title, widening on hover to show the description; every slot shown once a programme has any studio filed; a black Graduation show cover after each programme's studios (not a link until Doris sends its details); a programme with nothing filed shows "Studios to come"; the full programme name only where it adds something; the summary line without the intake code and filed count. (S7, 2026-12-11)
 
 ## How it is built (now, after S1)
 - `index.html` is only the frame: head, logo, menu, footer, the two page templates, then the script tags in load order. Order matters: `css/style.css`, `js/stack-labels.js` in the head; then `data/sites.js`, `data/programmes.js`, `data/studios/*.js`, `data/projects.js`, `data/instagram.js`, `data/map-outline.js`, then `js/base.js`, `js/map.js`, `js/pages.js`, `js/app.js`.
@@ -133,6 +134,8 @@ Each chat does one job. Open them in this order. The words in quotes are what to
    Type: "S5: make the site ready to move to a SABE organisation."
 6. **S6 · Hand over (last).** Moves the site to the SABE organisation account.
    Type: "S6: move the repo to the SABE organisation."
+7. **S7 · Tidy the Design studios page.** Tidies `#studios` (`vPicker` in `js/pages.js`, styles in `css/style.css`) and, if Doris wants, the intake pages it leads to. Changes only what Doris approves from a list of what looks untidy.
+   Type: "S7: tidy the Design studios page."
 
 **Step 2: add the work (any time after S1; one chat per row, 3–5 studios or projects per sitting; if it runs long, continue in part b)**
 Each chat is named by type, programme and period. "Older" means 2016–2024, and those chats need S2 first.

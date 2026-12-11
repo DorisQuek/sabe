@@ -26,7 +26,11 @@ The site is calm and restrained (内敛), using the AA School front page as its 
   - Hovering a menu item opens a dropdown (`.tdd`/`.tsub`) with no box. On touch screens, the first tap opens it.
   - The footer `#foot` holds the links and the school address.
 - **Home `vMap`:** a full-screen map with the tabs Studios / Projects / Collaboration as pill buttons bottom left, and zoom controls bottom right.
-- **Studios `vPicker`:** buttons for the year, a 12-month row for the semester, then the programmes and their studios as `.sts` lists.
+- **Studios `vPicker`:** buttons for the year, a row of only the intake months (Jan, Mar, May, Sep), then the programmes and their studios as `.sts` lists.
+  - Intakes start at September 2025 (`FIRST` in `js/base.js`); earlier semesters ran in January and July and wait for S2.
+  - Each studio is a book cover: label on top (Design Studio 1 … Unit A), title at the foot. On desktop the covers sit in one row and the hovered one widens to show its one-line description; on phones two per row, description shown.
+  - A programme with any studio filed shows every slot (unfiled ones dashed, "to add"), then a black Graduation show cover ("to come" until it has a page). A programme with nothing filed shows one quiet line, "Studios to come".
+  - The programme's full name shows under its heading only when it adds something (for example B.Sc. (Hons) in Architecture).
 - **Intake `vIntake`:** a ladder of studios. Each studio is a `section.s.g`, with its label column (number, title, code, lead, site, trips, partners) and content column (theme, exploration, photo slider `.sl2`).
 - **Project `vProj`:**
   - A head with breadcrumbs, the h1 and the lede.

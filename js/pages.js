@@ -1,4 +1,9 @@
 /* Page builders: vPicker (studios), vProj (project), vIntake (studio pages), vPub and vGroup (sections), vSites, vPeople. */
+/* Studios page helpers: a studio's cover label (Design Studio 1 … Unit A), whether a programme's full name only restates its heading, and every studio slot of an intake (filed or still to add) in order */
+const slotLab=id=>id.startsWith("unit-")?"Unit "+id.slice(5).toUpperCase():"Design Studio "+id.replace("sem-","");
+const restates=p=>p.full.startsWith(p.lvl)&&p.full.endsWith(" "+p.name);
+const slots=i=>{const st=i.studios,ids=st.some(s=>s.id==="unit-a")?["sem-1","sem-2","sem-3","sem-4","unit-a","unit-b"]:Array.from({length:i.p.n},(_,k)=>"sem-"+(k+1));
+ return ids.map(id=>st.find(s=>s.id===id)||{todo:1,lab:slotLab(id)}).concat(st.filter(s=>!ids.includes(s.id)))};
 function vPicker(code,yr){
  view.innerHTML=$("#t-home").innerHTML;
  const all=Object.values(INT);
@@ -16,7 +21,7 @@ function vPicker(code,yr){
   $("#months").innerHTML=MON.slice(1).map((m,k)=>{const c=String(y%100)+String(k+1).padStart(2,"0");return codes.includes(c)?`<button class="mo" data-c="${c}" aria-pressed="${c===sel}" aria-label="${m} ${y}"><b>${m.slice(0,3)}</b><span>${c}</span></button>`:`<div class="mo"><i>${m.slice(0,3)}</i></div>`}).join("");
   const ii=all.filter(i=>i.code===sel);
   const n=ii.reduce((a,i)=>a+i.p.n,0),f=ii.reduce((a,i)=>a+i.studios.length,0);
-  $("#sem").innerHTML=`<div class="semh"><h2>${MON[+sel.slice(2)]} ${y}</h2><span class="lab">${sel} · ${ii.length} programmes · ${n} studios${f?` · ${f} filed`:""}</span></div>`+ii.map(i=>`<div class="prog"><h3><a href="#${i.id}">${esc(i.p.lvl)} · ${esc(i.p.name)}</a><small>${esc(i.p.full)}</small></h3><ul class="sts">${i.studios.length?i.studios.map(s=>`<li><a href="#${s.sid}"><b>${esc(s.no.replace("Semesters 5–6 · ","Sem 5–6 · ").replace(/^Semester /,"Sem "))}</b><span>${esc(s.title)} <i>— ${esc(s.sub)}</i></span></a></li>`).join(""):Array.from({length:i.p.n},(_,k)=>`<li class="todo"><a href="#${i.id}"><b>Design Studio ${k+1}</b><span>to add</span></a></li>`).join("")}</ul></div>`).join("")+pastHTML;
+  $("#sem").innerHTML=`<div class="semh"><h2>${MON[+sel.slice(2)]} ${y}</h2><span class="lab">${ii.length} programme${ii.length>1?"s":""} · ${n} studios</span></div>`+ii.map(i=>`<div class="prog"><h3><a href="#${i.id}">${esc(i.p.lvl)} · ${esc(i.p.name)}</a>${restates(i.p)?"":`<small>${esc(i.p.full)}</small>`}</h3>${i.studios.length?`<ul class="sts">${slots(i).map(s=>s.todo?`<li class="todo"><a href="#${i.id}"><b>${esc(s.lab)}</b><span>to add</span></a></li>`:`<li><a href="#${s.sid}"${s.sub?` title="${esc(s.title)} — ${esc(s.sub)}"`:""}><b>${esc(slotLab(s.id))}</b><span>${esc(s.title)}${s.sub?` <i>${esc(s.sub)}</i>`:""}</span></a></li>`).join("")}<li class="grad"><div><b>${esc(MON[i.m].slice(0,3))} ${i.y}</b><span>Graduation show <i>to come</i></span></div></li></ul>`:`<p class="none lab">Studios to come</p>`}</div>`).join("")+pastHTML;
  };
  render();
  $("#years").addEventListener("click",e=>{const b=e.target.closest("[data-y]");if(!b)return;y=+b.dataset.y;sel=null;render()});

@@ -8,7 +8,9 @@ COMM.forEach(e=>(e.pts||[]).forEach((pt,k)=>PROJECTS.push({id:e.id,cat:e.cat,t:e
 const slab=u=>`${u.i.code} · ${PSHORT[u.i.p.id]} / ${u.s.label||(u.s.y<3?u.s.name:"Design Studio 5–6 · "+u.s.no.split("· ").pop())}`;
 
 const INT={};
-YEARS.forEach(y=>PROG.forEach(p=>p.months.forEach(m=>{const code=String(y%100)+String(m).padStart(2,"0");const id=code+"-"+p.id;
+// FIRST: the earliest intake on the March/September and January/May/September calendar; semesters before it ran in January and July (S2)
+const FIRST="2509";
+YEARS.forEach(y=>PROG.forEach(p=>p.months.forEach(m=>{const code=String(y%100)+String(m).padStart(2,"0");const id=code+"-"+p.id;if(code<FIRST)return;
  INT[id]={id,code,y,m,p,studios:(CONTENT[id]||[]).map(s=>Object.assign({},s,{sid:id+"-"+s.id}))}})));
 const intakesOf=(y,pid)=>Object.values(INT).filter(i=>i.y===y&&i.p.id===pid).sort((a,b)=>a.m-b.m);
 const label=i=>`${MON[i.m]} ${i.y}`;
