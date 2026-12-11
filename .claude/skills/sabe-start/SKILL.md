@@ -1,11 +1,16 @@
 ---
 name: sabe-start
-description: Start or continue a SABE website chat by name, for example /sabe-start C2b. Reads CLAUDE.md, finds that chat's task or Status line, checks the branch and says in two lines where it starts. Use at the start of any S, C, D or P chat.
+description: Start or continue a SABE website chat by name, for example /sabe-start C2b, or /sabe-start H for a questions-only help chat. Reads CLAUDE.md, finds that chat's task or Status line, checks the branch and says in two lines where it starts. Use at the start of any S, C, D or P chat.
 ---
 
 # SABE start
 
 The argument is the chat's name: `S1`, `C2`, `C2b`, `D1`, `P` and so on. If none is given, ask for it. Keep the first reply to two or three lines.
+
+**If the name is `H` (help):** read `CLAUDE.md` and `DESIGN.md`, then answer Doris's questions by looking at the files.
+- Change nothing: no edits, commits, pushes or downloads.
+- If an answer needs a change, name the chat to open (S, C, D or P) and the exact line to type.
+- Skip steps 2–4 below.
 
 1. **Read the notes.** Read `CLAUDE.md` in full: rules, folders, file names, decisions and Status. Read `DESIGN.md` too if this is a D chat or S chat.
 2. **Find the task.**

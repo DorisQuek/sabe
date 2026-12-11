@@ -143,4 +143,9 @@ Each chat does one job. Open them in this order. The words in quotes are what to
 - Then it bumps the build stamp, pushes to `main`, checks the live site and updates Status.
 - Type: "P: check the draft and publish everything that's finished."
 
+**H · Help (questions only; open a fresh one for each topic)**
+- It answers questions about the site, its folders and files, and how to do things, using this file, `DESIGN.md` and the code.
+- It never changes, commits or publishes anything. If the answer needs a change, it names the chat to open (S, C, D or P) and the line to type.
+- Type, for example: "H: where do I put photos for an Interior Architecture studio?"
+
 **Order at a glance:** S1 → (P whenever a batch is ready) → content chats (C1–C5, C7, C8, in any order) → S2 → C6 → S3 → S4 → D1–D3 → S5 → S6.
