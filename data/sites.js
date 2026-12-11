@@ -18,9 +18,11 @@ const SITES={
  "ksp-charcoal":{n:"Site B · Kuala Sepetang charcoal kilns",t:"TPG",town:"Kuala Sepetang",ll:[4.8391,100.6370]},
  "kampung-laut":{n:"Kampung Laut, across the Kelantan River from Kota Bharu",t:"KB",town:"Kota Bharu",ll:[6.1544,102.2310]},
  "hcmc-cau-bong":{n:"Site 01 · Gia Dinh Ward, Cau Bong canal",t:"HCM",town:"Ho Chi Minh City",ll:[10.7979,106.7003]},
- "hcmc-an-nhon":{n:"Site 02 · An Nhon Ward, Go Vap",t:"HCM",town:"Ho Chi Minh City",ll:[10.8371,106.6829]}
+ "hcmc-an-nhon":{n:"Site 02 · An Nhon Ward, Go Vap",t:"HCM",town:"Ho Chi Minh City",ll:[10.8371,106.6829]},
+ "ksp-warehouse":{n:"Koperasi Nelayan, former railway warehouse",t:"TPG",town:"Kuala Sepetang",ll:[4.83717,100.63488],tbc:1},
+ "minang-shophouse":{n:"Shophouse, Pinggiran Minang 1, Taman Minang",t:"KL",town:"Cheras",ll:[3.0570,101.7500],tbc:1}
 };
 
 const PIN0={"sem-1":"ucsi-bridge","sem-2":"klang-river-okr","sem-3":"kristang","sem-4":"pasar-batu","unit-a":"poh-san-teng","unit-b":"taiping-zoo"};
-const PINLOC={"ucsi-bridge":"Kuala Lumpur / UCSI University campus","klang-river-okr":"Kuala Lumpur / Klang River, Old Klang Road","kristang":"Melaka / Kristang Settlement","poh-san-teng":"Melaka / Jonker Street to Bukit Cina","pasar-batu":"Kuala Lumpur / Pasar Batu 4½, Old Klang Road","taiping-zoo":"Taiping / Taiping Zoo","penang-hill":"Penang / Penang Hill","ksp-village":"Kuala Sepetang / fishing village","ksp-charcoal":"Kuala Sepetang / charcoal kilns","kampung-laut":"Kota Bharu / Kampung Laut","hcmc-cau-bong":"Ho Chi Minh City / Cau Bong canal, Gia Dinh Ward","hcmc-an-nhon":"Ho Chi Minh City / An Nhon Ward, Go Vap"};
+const PINLOC={"ucsi-bridge":"Kuala Lumpur / UCSI University campus","klang-river-okr":"Kuala Lumpur / Klang River, Old Klang Road","kristang":"Melaka / Kristang Settlement","poh-san-teng":"Melaka / Jonker Street to Bukit Cina","pasar-batu":"Kuala Lumpur / Pasar Batu 4½, Old Klang Road","taiping-zoo":"Taiping / Taiping Zoo","penang-hill":"Penang / Penang Hill","ksp-village":"Kuala Sepetang / fishing village","ksp-charcoal":"Kuala Sepetang / charcoal kilns","kampung-laut":"Kota Bharu / Kampung Laut","hcmc-cau-bong":"Ho Chi Minh City / Cau Bong canal, Gia Dinh Ward","hcmc-an-nhon":"Ho Chi Minh City / An Nhon Ward, Go Vap","ksp-warehouse":"Kuala Sepetang / Koperasi Nelayan warehouse","minang-shophouse":"Cheras / Pinggiran Minang 1 shophouse"};
 const TOWNS={KL:"Kuala Lumpur",MLK:"Melaka",TPG:"Taiping",PNG:"Penang",KB:"Kota Bharu",HCM:"Ho Chi Minh City"};
