@@ -45,6 +45,8 @@ img/         pictures and short clips: Content (C) chats
 - `dorisquek.github.io` `media/` for Colllab and studio photos. Copy and resize them into `img/p/<id>/`, and never link to that site.
 
 ## Decisions
+- **2025–26 only for now (Doris, 2026-12-11).** Don't add older semesters or older projects (2016–2024) yet. S2 and the "Older" chats wait until she says so.
+- **No information from the SSD (Doris, 2026-12-11).** Don't search or take content from the SSD. Use only what Doris sends in chat, or what is already on the site. Missing details become blue placeholders.
 - Calm and restrained (内敛). No top bar: the logo and menu float over the content, which runs to the edges. The AA School front page is the reference.
 - The homepage is a full-screen map of studio sites. Hovering a site shows which semesters or years worked there, and clicking zooms in, then enters the studio.
 - Sections: **Studios** / **Community** (community projects, experimental courses) / **Recognition** (awards, collaboration, hall of fame).
