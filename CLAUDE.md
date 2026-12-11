@@ -89,9 +89,9 @@ img/         pictures and short clips: Content (C) chats
 
 ### To-do: the chats, in order
 **Starting and ending a chat:**
-- Begin every chat with `/sabe-start <name>`, for example `/sabe-start C2`.
+- Begin every chat with `/sabe-start <name>`, for example `/sabe-start C.IA (25-26)`.
 - End it, or pause it when it gets long, with `/sabe-handover`. The skills are in `.claude/skills/`.
-- A part two adds a letter: C2 → C2b → C2c.
+- A part two adds "b", then "c": `C.IA (25-26)` → `C.IA (25-26) b`.
 
 Each chat does one job. Open them in this order. The words in quotes are what to type to start that chat.
 
@@ -119,23 +119,30 @@ Each chat does one job. Open them in this order. The words in quotes are what to
 6. **S6 · Hand over (last).** Moves the site to the SABE organisation account.
    Type: "S6: move the repo to the SABE organisation."
 
-**Step 2: add the work (any time after S1; each chat adds 3–5 studios or projects)**
-- **C1 · Interior Architecture, 2025:** January and September studios, from the briefs on the SSD.
-- **C2 · Interior Architecture, March 2026:** studios.
-- **C3 · Architecture, March 2025:** Studios 1–3.
-- **C4 · Master of Architecture, 2025–26:** Studios 1–4.
-- **C5 · Diplomas, 2025–26:** studios.
-- **C6 · Older studios, 2016–2024:** open this after S2.
-- **C7 · Community and consultancy projects, 2025–26:** from Doris's list.
-- **C8 · Recognition 2026:** awards, collaborations, hall of fame.
+**Step 2: add the work (any time after S1; one chat per row, 3–5 studios or projects per sitting; if it runs long, continue in part b)**
+Each chat is named by type, programme and period. "Older" means 2016–2024, and those chats need S2 first.
+| Chat | Adds | Sources |
+|---|---|---|
+| C.AR (25-26) | Degree Architecture studios 2025–26 | SSD `02 Teaching/02 UCSI Semester Files/25xx–26xx`, SharePoint E-Filing |
+| C.AR Older | Degree Architecture studios 2016–2024 | `_drafts`, `02 Teaching/01 Past Semesters` |
+| C.IA (25-26) | Degree Interior Architecture studios 2025–26 | `2501`, `2502/01_IA Design Studio 5`, `2509`, `2603/BEI1055` |
+| C.IA Older | Degree Interior Architecture studios 2016–2024 | `02 Teaching/01 Past Semesters`, SharePoint |
+| C.MA (25-26) | Master of Architecture studios 2025–26 | SharePoint E-Filing |
+| C.MA Older | Master of Architecture studios 2016–2024 | SharePoint E-Filing |
+| C.DIP AR (25-26) | Diploma Architecture studios 2025–26 | SharePoint E-Filing |
+| C.DIP AR Older | Diploma Architecture studios 2016–2024 | SharePoint E-Filing |
+| C.DIP IA (25-26) | Diploma Interior Architecture studios 2025–26 | SharePoint E-Filing |
+| C.DIP IA Older | Diploma Interior Architecture studios 2016–2024 | SharePoint E-Filing |
+| C.Community | Community and consultancy projects, experimental courses | `03 Colllab`, `04 Grassspace`, Doris's list |
+| C.Recognition | Awards, collaborations, hall of fame | sabe_ucsi Instagram, SharePoint, Doris |
 
-  Type, for example: "C1: add the Interior Architecture studios for 2025 from the briefs."
-- Each content chat is done when the new work shows on the site, works on a phone and is saved on the branch.
+- Files: `data/` and `img/p/<id>/`. Part two adds "b": `C.IA (25-26)` → `C.IA (25-26) b`.
+- A content chat is done when the work shows on the site, works on a phone and is saved on the branch.
 
-**Step 3: improve the look (after S4; each change applies to every page)**
-- **D1 · Quieter homepage:** fewer buttons, lines and labels on the map, closer to the AA School front page.
-- **D2 · Even pages:** the same text sizes and spacing on every inner page.
-- **D3 · Phone check:** every page tidy at phone width.
+**Step 3: improve the look (after S4; each change applies to every page through `css/`)**
+- **D1 · Homepage:** a quieter map with fewer buttons, lines and labels, closer to the AA School front page.
+- **D2 · Inner page:** the same text sizes, spacing and layout on every inner page.
+- **D3 · Phone:** every page tidy at phone width.
 
 **P · Publish (a chat, not a folder; open it whenever a batch is ready)**
 - It joins any separate draft branches into `content/2509` and runs the site check (every page, missing photos, phone layout, script errors).
@@ -148,4 +155,4 @@ Each chat does one job. Open them in this order. The words in quotes are what to
 - It never changes, commits or publishes anything. If the answer needs a change, it names the chat to open (S, C, D or P) and the line to type.
 - Type, for example: "H: where do I put photos for an Interior Architecture studio?"
 
-**Order at a glance:** S1 → (P whenever a batch is ready) → content chats (C1–C5, C7, C8, in any order) → S2 → C6 → S3 → S4 → D1–D3 → S5 → S6.
+**Order at a glance:** S1 → the (25-26) content chats, C.Community and C.Recognition, in any order (P whenever a batch is ready) → S2 → the Older content chats → S3 → S4 → D1 Homepage, D2 Inner page, D3 Phone → S5 → S6. H any time.
