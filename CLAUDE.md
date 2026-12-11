@@ -8,7 +8,7 @@ Repo: `/Users/dorisquek/Documents/GitHub/sabe`. Working branch `content/2509`. T
 - Doris makes every final decision. When a choice comes up, stop and ask her, and record her answer under Decisions.
 - Before closing, every chat adds one line to Status: what it did, what branch it is on, and what is left.
 - Ask before using any new photo or text on the site. Ask before downloading anything.
-- On every publish, bump `window.BUILD` in `index.html` and `version.json` (format `YYYY-MM-DD` plus a letter). Commit message: `Site update: <what> (<YYYY-MM-DD>)`.
+- On every publish, bump `window.BUILD` (and every `?v=` with it) in `index.html`, and `version.json` (format `YYYY-MM-DD` plus a letter). Commit message: `Site update: <what> (<YYYY-MM-DD>)`.
 - The code holds no personal links, account names or local paths. The repo is moving to a SABE organisation.
 - Never print the MapTiler key in `map-key.js`. It is restricted by site address, so the transfer needs a new key.
 - Photos ≤ ~600 KB (long side ~1500–2000 px) and lazy-loaded. Copy avoids "I curate / I make" phrasing.
@@ -56,28 +56,27 @@ img/         pictures and short clips: Content (C) chats
 - Reuse the s·a·b·e logo (the `MARK` paths).
 - Built under Doris's account for now, to be transferred to a SABE organisation later.
 
-## How it is built (now)
-- One page, `index.html` (~340 KB), with one stylesheet and one set of templates. Every page is drawn by one view function, so nothing is hand-copied:
-  - `vMap`: the home map.
-  - `vPicker`: year and semester browsing.
-  - `vIntake`: studio pages.
-  - `vProj`: project pages.
-  - `vGroup`/`vPub`: section lists.
-  - `vSites`, `vPeople`: the Sites and People pages.
-  - `vStudios` is unused.
-- All the data sits inside `index.html`:
-  - `PROG`, `YEARS`, `CONTENT` (intake to studio list).
-  - The studios: `S` (2603-ar), `S25` (2509-ar), `EXTRA`, `TRIPS`.
-  - The sites: `SITES`, `PIN0`, `PINLOC`.
-  - The projects: `COMM`, a single 137,000-character line with 96 entries.
-  - The Instagram posts: `IGS`.
-  - The old SVG map: `MAPD`.
+## How it is built (now, after S1)
+- `index.html` is only the frame: head, logo, menu, footer, the two page templates, then the script tags in load order. Order matters: `css/style.css`, `js/stack-labels.js` in the head; then `data/sites.js`, `data/programmes.js`, `data/studios/*.js`, `data/projects.js`, `data/instagram.js`, `data/map-outline.js`, then `js/base.js`, `js/map.js`, `js/pages.js`, `js/app.js`.
+- Every tag carries `?v=<build>` so browsers fetch fresh files after a publish. On publish, replace the old build string everywhere in `index.html` (all the `?v=` and `window.BUILD`) and in `version.json`.
+- `css/style.css`: every style, in its old order. MapLibre's own stylesheet is inserted just before it, so the site's rules win.
+- `js/`:
+  - `base.js`: intakes (`INT`), map points for projects (`PROJECTS`), helpers, the logo.
+  - `map.js`: `vMap` (the home map) and `glMap` (the zoomable map).
+  - `pages.js`: `vPicker` (year and semester browsing), `vIntake` (studio pages), `vProj` (project pages), `vGroup`/`vPub` (section lists), `vSites`, `vPeople`. `vStudios` is unused.
+  - `app.js`: the router, the menus and the opening animation.
+  - `stack-labels.js`: the phone labels for tables.
+- `data/` (see `data/README.md` for templates):
+  - `programmes.js`: `PROG`, `YEARS`, `MON`, `PSHORT`, `GROUPS`, `CATS`, and an empty `CONTENT`.
+  - `studios/2509-ar.js`, `studios/2603-ar.js`: one file per intake. Each adds itself to `CONTENT`. A new intake also needs its script line in `index.html`.
+  - `sites.js`: `SITES`, `PIN0`, `PINLOC`, `TOWNS`.
+  - `projects.js`: `COMM`, one entry per line (96 entries).
+  - `instagram.js`: `IGS`. `map-outline.js`: `MAPD`, the old SVG map.
 - Images live in `img/p/<id>/` (projects), `img/` (`ig-*`), `img/books`, `img/colllab` and `img/old`. `img/community` and `_drafts/` are local only and unused.
-- Duplicates:
+- Duplicates (waiting for Doris, listed by S1):
   - Reflections of New Villages appears twice (`cl-new-villages`, `ig-200`).
-  - `img/colllab` overlaps `img/p/cl-*`.
+  - `img/colllab` holds the 33 card photos of the 11 Colllab projects. `img/p/cl-*` holds their page photos, as separate copies.
   - Project text is copied from `dorisquek.github.io`.
-- **The site is not ready for bulk content.** All the data is in `index.html`, and `COMM` is one line, so every edit conflicts with every other. Chat S1 fixes this first.
 
 ## Status (2026-12-11)
 - Live build `2026-12-10e`. Filled: Architecture intakes 2509 and 2603, and 96 entries across Community, Recognition and Publication (28 with full project pages).

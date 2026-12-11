@@ -1,0 +1,330 @@
+/* Home map: vMap (outline SVG map) and glMap (zoomable MapLibre map). */
+function vMap(){
+ view.innerHTML=$("#t-map").innerHTML;
+ const mv=$("#mv"),tip=$("#tip");
+ const P=(lat,lon)=>[(lon-MAPD.L0)*MAPD.K*MAPD.S,(MAPD.A1-lat)*MAPD.S];
+ const uses={};Object.values(INT).forEach(i=>i.studios.forEach(s=>(s.pins||[]).forEach(id=>{if(id&&SITES[id])(uses[id]=uses[id]||[]).push({i,s})})));
+ const ids=Object.keys(SITES).filter(id=>uses[id]);
+ const pts=ids.map(id=>P(...SITES[id].ll));
+ const x0=Math.min(...pts.map(p=>p[0])),x1=Math.max(...pts.map(p=>p[0])),y0=Math.min(...pts.map(p=>p[1])),y1=Math.max(...pts.map(p=>p[1]));
+ const svgNS="http://www.w3.org/2000/svg";
+ mv.insertAdjacentHTML("afterbegin",`<svg aria-label="Map of the places the studios have worked" role="img"><path class="nb" d="${MAPD.th}"/><path class="nb" d="${MAPD.id}"/><path class="nb" d="${MAPD.sg}"/><path class="land" d="${MAPD.my}"/>${ids.map((id,k)=>`<g class="site-d" data-id="${id}" tabindex="0" role="link" aria-label="${esc(SITES[id].n)}"><circle class="hit" cx="${pts[k][0]}" cy="${pts[k][1]}" r="5"/><circle class="halo" cx="${pts[k][0]}" cy="${pts[k][1]}" r="4.2"/><circle class="dot" cx="${pts[k][0]}" cy="${pts[k][1]}" r="1.9"/></g>`).join("")}</svg>`);
+ const svg=mv.querySelector("svg");
+ const fit=()=>{const W=mv.clientWidth,H=mv.clientHeight;if(!W||!H)return;
+  const pad=W<700?32:58;let w=(x1-x0)+pad*2,h=(y1-y0)+pad*2,cx=(x0+x1)/2,cy=(y0+y1)/2;
+  if(w/h<W/H)w=h*W/H;else h=w*H/W;
+  svg.setAttribute("viewBox",`${cx-w/2} ${cy-h/2} ${w} ${h}`)};
+ fit();if(window.__mro)window.__mro.disconnect();window.__mro=new ResizeObserver(fit);window.__mro.observe(mv);
+ const when=id=>[...new Map(uses[id].map(u=>[u.i.code,u.i])).values()].sort((a,b)=>a.code.localeCompare(b.code));
+ const gs=[...mv.querySelectorAll(".site-d")];
+ const show=g=>{const id=g.dataset.id,r=g.querySelector(".dot").getBoundingClientRect(),m=mv.getBoundingClientRect();
+  const cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const grp=[g,...gs.filter(x=>{if(x===g)return false;const q=x.querySelector(".dot").getBoundingClientRect();return Math.hypot(q.left+q.width/2-cx,q.top+q.height/2-cy)<8})];
+  tip.innerHTML=grp.map(x=>{const id=x.dataset.id;
+   const rows=[...new Map(uses[id].map(u=>[u.s.sid,u])).values()].sort((a,b)=>a.s.sid.localeCompare(b.s.sid));
+   return `<div><b>${esc(PINLOC[id]||SITES[id].n)}</b>`+rows.map(u=>`<i>${esc(u.s.title||"")}</i><span>${esc(slab(u))}</span>`).join("")+`</div>`}).join("");
+  tip.style.left=(r.left+r.width/2-m.left)+"px";tip.style.top=(r.top+r.height/2-m.top)+"px";
+  const flip=r.left-m.left>m.width-220;tip.style.transform=flip?"translate(calc(-100% - 14px),-50%)":"translate(14px,-50%)";
+  mv.querySelectorAll(".site-d.on").forEach(x=>x!==g&&x.classList.remove("on"));g.classList.add("on");tip.classList.add("on");mv.classList.add("hov")};
+ const hide=()=>{cur=null;tip.classList.remove("on");mv.classList.remove("hov");mv.querySelectorAll(".site-d.on").forEach(x=>x.classList.remove("on"))};
+ let cur=null;
+ const near=e=>{let best=null,bd=14;gs.forEach(g=>{const r=g.querySelector(".dot").getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-e.clientX,r.top+r.height/2-e.clientY);if(d<bd){bd=d;best=g}});return best};
+ svg.addEventListener("mousemove",e=>{const g=near(e);if(g===cur)return;cur=g;g?show(g):hide()});
+ svg.addEventListener("mouseleave",hide);
+ svg.addEventListener("click",e=>{const g=near(e);if(g)go(g)});
+ const go=g=>{const u=uses[g.dataset.id];const codes=new Set(u.map(x=>x.i.code));location.hash=u.length===1||codes.size===1&&new Set(u.map(x=>x.s.sid)).size===1?u[0].s.sid:[...codes].sort()[0]};
+ mv.querySelectorAll(".site-d").forEach(g=>{g.addEventListener("focus",()=>show(g));g.addEventListener("blur",hide);
+  g.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go(g)}})});
+ glMap(mv,ids,uses);
+}
+/* ---------- zoomable map ----------
+   The SVG map above shows at once. If map-key.js gives a MapTiler key, MapLibre loads and a zoomable map of the
+   same sites fades in over it: hover a dot for its studios, click to open them, double-click to zoom in close,
+   double-click again to zoom back out. Without the key (or offline) the SVG map simply stays. */
+const ML="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl";
+let mlP=null,keyP=null;
+const loadKey=()=>keyP||(keyP=new Promise(res=>{if(window.MAPTILER_KEY!==undefined)return res(window.MAPTILER_KEY);
+ const sc=document.createElement("script");sc.src="map-key.js?v="+window.BUILD;sc.onload=()=>res(window.MAPTILER_KEY||"");sc.onerror=()=>res("");document.head.appendChild(sc)}));
+const loadML=()=>mlP||(mlP=new Promise((res,rej)=>{if(window.maplibregl)return res();
+ const l=document.createElement("link");l.rel="stylesheet";l.href=ML+".css";document.head.insertBefore(l,document.querySelector('link[href^="css/style.css"]')) /* before the site styles, so ours win */;
+ const sc=document.createElement("script");sc.src=ML+".js";sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)}));
+async function glMap(mv,ids,uses){
+ // Coming back to the home page: put the same map back at once (before any waiting, so the drawn map and its
+ // labels never flash). From the SABE logo it returns to the opening view; otherwise to the site you left from.
+ if(window.__gl){mv.querySelector("svg")?.remove();mv.prepend(window.__glBox);window.__gl.resize();window.__glRO.disconnect();window.__glRO.observe(mv);
+  const home=window.__glWantHome;window.__glWantHome=false;(home?window.__glHome:window.__glBack)?.();window.__glMode?.();return}
+ const KEY=(await loadKey()||"").trim();if(!KEY||!ids.length)return;
+ try{await loadML()}catch(e){return}
+ if(!document.body.contains(mv))return;
+ // First visit: fade the drawn map out while the zoomable map loads, so the two never show on top of each other.
+ const svg=mv.querySelector("svg");if(svg){svg.style.transition="opacity .3s";svg.style.opacity="0"}
+ const MV=()=>document.getElementById("mv")||mv;
+ const T=id=>`https://api.maptiler.com/tiles/${id}/tiles.json?key=${encodeURIComponent(KEY)}`;
+ const lvl0=["==",["get","level"],0],my=["==",["get","iso_a2"],"MY"];
+ const style={version:8,sources:{c:{type:"vector",url:T("countries"),promoteId:{administrative:"code"}},o:{type:"vector",url:T("v3")}},layers:[
+  {id:"sea",type:"background",paint:{"background-color":"#121212"}},
+  {id:"land",type:"fill",source:"c","source-layer":"administrative",filter:lvl0,paint:{"fill-color":["case",my,"#1b1b1a","#151514"]}},
+  {id:"inland",type:"fill",source:"o","source-layer":"water",minzoom:9,paint:{"fill-color":"#121212"}},
+  {id:"roads",type:"line",source:"o","source-layer":"transportation",minzoom:9,filter:["!=",["get","class"],"ferry"],
+   paint:{"line-color":"#e9e8e3","line-opacity":["interpolate",["linear"],["zoom"],9,.04,13,.09,17,.14],"line-width":["interpolate",["linear"],["zoom"],9,.3,14,.7,18,2]}},
+  {id:"buildings",type:"fill",source:"o","source-layer":"building",minzoom:14,paint:{"fill-color":"#e9e8e3","fill-opacity":.05,"fill-outline-color":"rgba(233,232,227,.14)"}},
+  {id:"coast-nb",type:"line",source:"c","source-layer":"administrative",filter:["all",lvl0,["!",my]],paint:{"line-color":"#262624","line-width":.6}},
+  {id:"coast",type:"line",source:"c","source-layer":"administrative",filter:["all",lvl0,my],paint:{"line-color":"#4a4a46","line-width":["interpolate",["linear"],["zoom"],5,.7,12,1.1,16,1.5]}}]};
+ const ll=id=>[SITES[id].ll[1],SITES[id].ll[0]];
+ // Opening view: the whole of Malaysia, Peninsula and Borneo, framed under the logo and links.
+ // (on a phone, too narrow for both, it opens on the Peninsula, where the sites are)
+ const b=MV().clientWidth<700?new maplibregl.LngLatBounds([99.7,1.3],[104.4,6.7]):new maplibregl.LngLatBounds([99.6,0.85],[119.3,7.4]);
+ const pad=()=>MV().clientWidth<700?{top:120,bottom:150,left:16,right:16}:{top:150,bottom:70,left:110,right:110};
+ const box=document.createElement("div");box.className="glmap";mv.prepend(box);window.__glBox=box;
+ const map=new maplibregl.Map({container:box,style,bounds:b,fitBoundsOptions:{padding:pad(),maxZoom:9},maxBounds:[[92,-6],[127,14]],
+  attributionControl:false,dragRotate:false,pitchWithRotate:false,doubleClickZoom:false});
+ window.__gl=map;map.touchZoomRotate.disableRotation();
+ map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-right");
+ map.addControl(new maplibregl.AttributionControl({compact:true}),"bottom-right");
+ // Tabs: Studios (design studio sites, ·) and Projects (community and commissioned projects, ×; listed in PROJECTS)
+ const tabs=document.createElement("div");tabs.className="gtabs";tabs.setAttribute("aria-label","Show on the map");
+ tabs.innerHTML=`<button type="button" data-l="studio" aria-pressed="true"><em>·</em>Studios</button><button type="button" data-l="project" aria-pressed="true"><em>×</em>Projects</button><button type="button" data-l="collab" aria-pressed="true"><em>⇢</em>Collaboration</button>`;
+ box.appendChild(tabs);
+ const setLayers=()=>{const on=k=>tabs.querySelector(`[data-l=${k}]`).getAttribute("aria-pressed")==="true";const st=on("studio"),pr=on("project"),co=on("collab");
+  box.classList.toggle("ls",!pr);box.classList.toggle("lp",!st);box.classList.toggle("lc",!co);window.__glLines?.(co?null:0);window.__glCollab?.(co);$("#tip")?.classList.remove("on")};
+ tabs.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+  t.setAttribute("aria-pressed",String(t.getAttribute("aria-pressed")!=="true"));
+  if(![...tabs.querySelectorAll("button")].some(b=>b.getAttribute("aria-pressed")==="true"))t.setAttribute("aria-pressed","true"); // never all off
+  setLayers()});
+ ["mousedown","click","dblclick","wheel"].forEach(ev=>tabs.addEventListener(ev,e=>e.stopPropagation()));
+ // never zoom out further than this view
+ const fitAll=()=>{map.resize();map.setMinZoom(null);map.fitBounds(b,{padding:pad(),maxZoom:9,duration:0});map.setMinZoom(map.getZoom()-.3)};
+ let loaded=false;
+ map.once("load",()=>{loaded=true;fitAll();box.classList.add("on");svg?.remove()});
+ // if the map cannot load (offline, key refused), bring the drawn map back
+ // Slow start (busy or background tab): after 8 s show the drawn map again, but keep the zoomable map loading;
+ // it takes over the moment it is ready. Only if the map reports an error before loading is it removed.
+ let failed=false;map.on("error",()=>{if(!loaded)failed=true});
+ setTimeout(()=>{if(loaded||!svg)return;svg.style.opacity="1";
+  if(failed&&document.body.contains(box)){box.remove();window.__gl=null;window.__glBox=null;map.remove()}},8000);
+ const go=id=>{const u=uses[id];const codes=new Set(u.map(x=>x.i.code));location.hash=u.length===1||codes.size===1&&new Set(u.map(x=>x.s.sid)).size===1?u[0].s.sid:[...codes].sort()[0]};
+ const els={};
+ const show=id=>{const tip=$("#tip"),mv=MV(),el=els[id],r=el.getBoundingClientRect(),m=mv.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const one=uses[id].length&&uses[id].every(u=>u.s.one)&&new Set(uses[id].map(u=>u.s.sid)).size===1?uses[id][0].s:null;
+  const sibs=one?Object.keys(els).filter(x=>uses[x]?.some(u=>u.s.sid===one.sid)):[id];
+  const grp=[id];
+  if(one){const u=uses[id][0];tip.innerHTML=`<div><b>${esc(one.site||PINLOC[id])}</b><i>${esc(one.title||"")}</i><span>${esc(slab(u))}</span></div>`;
+   Object.entries(els).forEach(([x,e])=>e.classList.toggle("on",sibs.includes(x)));tip.classList.add("on");mv.classList.add("hov");placeTip(el,sibs.map(x=>els[x]));return}
+  tip.innerHTML=grp.map(x=>{const rows=[...new Map(uses[x].map(u=>[u.s.sid,u])).values()].sort((a,c)=>a.s.sid.localeCompare(c.s.sid));
+   return `<div><b>${esc(PINLOC[x]||SITES[x].n)}</b>`+rows.map(u=>`<i>${esc(u.s.title||"")}</i><span>${esc(slab(u))}</span>`).join("")+`</div>`}).join("");
+  Object.values(els).forEach(e=>e.classList.toggle("on",e===el));tip.classList.add("on");mv.classList.add("hov");placeTip(el)};
+ // put the hover label where it covers the fewest dots and ×: right, left, above, below or a corner, inside the map
+ const placeTip=(el,skip=[])=>{const tip=$("#tip"),m=MV().getBoundingClientRect(),r=el.getBoundingClientRect(),cx=r.left+r.width/2-m.left,cy=r.top+r.height/2-m.top;
+  tip.style.transform="none";tip.style.left="0px";tip.style.top="0px";const w=tip.offsetWidth,h=tip.offsetHeight,g=12;
+  const marks=[...MV().querySelectorAll(".gd,.gx")].filter(x=>x!==el&&!skip.includes(x)&&getComputedStyle(x).visibility!=="hidden").map(x=>{const q=x.getBoundingClientRect();return [q.left-m.left+6,q.top-m.top+6,q.right-m.left-6,q.bottom-m.top-6]}).filter(q=>q[2]>q[0]);
+  const C=[];[g,g+24,g+56].forEach(d=>C.push([cx+d,cy-h/2],[cx-d-w,cy-h/2],[cx-w/2,cy-d-h],[cx-w/2,cy+d],[cx+d,cy-h-d/2],[cx+d,cy+d/2],[cx-d-w,cy-h-d/2],[cx-d-w,cy+d/2]));
+  let best=C[0],bs=1e9;C.forEach(([x,y],k)=>{let sc=k*.01;marks.forEach(q=>{if(q[0]<x+w&&q[2]>x&&q[1]<y+h&&q[3]>y)sc+=1});
+   if(x<8||y<70||x+w>m.width-8||y+h>m.height-8)sc+=5;if(sc<bs){bs=sc;best=[x,y]}});
+  tip.style.left=best[0]+"px";tip.style.top=best[1]+"px"};
+ const hide=()=>{$("#tip")?.classList.remove("on");MV().classList.remove("hov");Object.values(els).forEach(e=>e.classList.remove("on"))};
+ // One click on a dot: zoom in close (about 1:100 on screen) and show a short caption: the studio, its programme and
+ // its one-line idea. A boundary line is drawn around the site; clicking inside it opens the studio page.
+ // Double-click, "Back to all sites", Esc or zooming out returns to the view from before.
+ const R=120; // boundary radius in metres
+ const ring=id=>{const [lng,lat]=ll(id),c=[];for(let k=0;k<=64;k++){const a=k/64*2*Math.PI;c.push([lng+R/(111320*Math.cos(lat*Math.PI/180))*Math.cos(a),lat+R/111320*Math.sin(a)])}
+  return {type:"FeatureCollection",features:[{type:"Feature",properties:{id},geometry:{type:"Polygon",coordinates:[c]}}]}};
+ const EMPTY={type:"FeatureCollection",features:[]};
+ const addBnd=()=>{if(map.getSource("bnd"))return;map.addSource("bnd",{type:"geojson",data:EMPTY});
+  map.addLayer({id:"bnd-fill",type:"fill",source:"bnd",paint:{"fill-color":"#e9e8e3","fill-opacity":.03}});
+  map.addLayer({id:"bnd-line",type:"line",source:"bnd",paint:{"line-color":"#e9e8e3","line-opacity":.55,"line-width":1,"line-dasharray":[3,3]}});
+  map.on("mouseenter","bnd-fill",()=>{map.getCanvas().style.cursor="pointer";map.setPaintProperty("bnd-line","line-opacity",1);map.setPaintProperty("bnd-fill","fill-opacity",.07)});
+  map.on("mouseleave","bnd-fill",()=>{map.getCanvas().style.cursor="";map.setPaintProperty("bnd-line","line-opacity",.55);map.setPaintProperty("bnd-fill","fill-opacity",.03)});
+  map.on("click","bnd-fill",e=>{if(focus)enter(focus,e.lngLat)})};
+ // into the studio: the map dives in towards the click, fades to the page colour, then the page opens
+ let entering=false;
+ const enter=(id,at,to)=>{if(entering)return;entering=true;cap?.remove();cap=null;hide();
+  const mv=MV();mv.classList.add("diving");
+  map.flyTo({center:at||ll(id),zoom:Math.min(map.getZoom()+2.6,20),duration:900,essential:true,easing:t=>t*t});
+  setTimeout(()=>{entering=false;if(to)location.hash=to;else go(id);requestAnimationFrame(()=>document.getElementById("mv")?.classList.remove("diving"))},850)};
+ if(map.loaded())addBnd();else map.once("load",addBnd);
+ // building outlines for sites shared by several studios and projects (from OpenStreetMap)
+ const OUTL={type:"FeatureCollection",features:[{type:"Feature",properties:{n:"Pasar Batu 4½, Old Klang Road"},geometry:{type:"Polygon",coordinates:[[[101.6749879,3.0918525],[101.6750549,3.0917427],[101.6753162,3.0919786],[101.6753775,3.0920843],[101.6754045,3.0922401],[101.6754728,3.0922241],[101.6755358,3.0925662],[101.6754614,3.0925798],[101.6755177,3.0928851],[101.6752173,3.0929403],[101.6749879,3.0918525]]]}}]};
+ const addOutl=()=>{if(map.getSource("outl"))return;map.addSource("outl",{type:"geojson",data:OUTL});
+  map.addLayer({id:"outl-fill",type:"fill",source:"outl",minzoom:14,paint:{"fill-color":"#e9e8e3","fill-opacity":.06}});
+  map.addLayer({id:"outl-line",type:"line",source:"outl",minzoom:14,paint:{"line-color":"#e9e8e3","line-opacity":.85,"line-width":1.2}})};
+ if(map.loaded())addOutl();else map.once("load",addOutl);
+ // in a close-up, a click anywhere outside the boundary goes back to the view from before
+ map.on("click",e=>{if(!focus||entering||!map.getLayer("bnd-fill"))return;
+  if(!map.queryRenderedFeatures(e.point,{layers:["bnd-fill"]}).length)unfocus()});
+ let back=null,focus=null,cap=null,moved=false;
+ const capHTML=id=>{const rows=[...new Map(uses[id].map(u=>[u.s.sid,u])).values()].sort((a,c)=>a.s.sid.localeCompare(c.s.sid));
+  return rows.map(u=>`<div class="st" role="link" tabindex="0" data-sid="${esc(u.s.sid)}"><i>${esc(u.s.title||u.s.name)}</i><p>${esc(u.i.p.lvl+" in "+u.i.p.name)} · ${esc(u.s.label||(u.s.y<3?u.s.name:"Design Studio 5–6 · "+u.s.no.split("· ").pop()))} · ${MON[u.i.m]} ${u.i.y}</p><span>${u.s.tbc?"":"Led by "+esc(u.s.lead)}</span></div>`).join("")
+   +`<button type="button" class="gback">← Back</button>`};
+ const clearFocus=()=>{focus=null;cap?.remove();cap=null;map.getSource("bnd")?.setData(EMPTY)};
+ const unfocus=()=>{if(!back)return clearFocus();const v=back.view;back=null;clearFocus();map.flyTo({...v,duration:1400,essential:true})};
+ const focusSite=id=>{hide();clearFocus();
+  const view=back?back.view:{center:map.getCenter(),zoom:map.getZoom()};back={id,view};focus=id;
+  map.getSource("bnd")?.setData(ring(id));
+  const small=MV().clientWidth<700;
+  map.flyTo({center:ll(id),zoom:small?16.4:17,offset:small?[0,-150]:[-200,0],duration:1800,essential:true});
+  map.once("moveend",()=>{if(focus===id)addCap(id)})};
+ const addCap=id=>{cap?.remove();const small=MV().clientWidth<700;const el=document.createElement("div");el.className="gcap";el.innerHTML=capHTML(id);
+   el.querySelector(".gback").addEventListener("click",e=>{e.stopPropagation();unfocus()});
+   el.querySelectorAll(".st[data-sid]").forEach(r=>{const op=e=>{e.stopPropagation();enter(id,null,r.dataset.sid)};r.addEventListener("click",op);r.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();op(e)}})});
+   ["mousedown","click","dblclick","wheel"].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation()));
+   const rpx=R/(40075016.7*Math.cos(ll(id)[1]*Math.PI/180)/(512*2**map.getZoom()))+28;
+   cap=new maplibregl.Marker({element:el,anchor:small?"top":"left",offset:small?[0,rpx]:[rpx,0]}).setLngLat(ll(id)).addTo(map)};
+ // back from a studio page: rise out of the dive to the site close-up and show its caption again
+ window.__glBack=()=>{hide();if(!focus)return;const small=MV().clientWidth<700,id=focus;
+  map.flyTo({center:ll(id),zoom:small?16.4:17,offset:small?[0,-150]:[-200,0],duration:1100,essential:true});map.once("moveend",()=>{if(focus===id)addCap(id)})};
+ // SABE logo: the opening view of the whole map
+ window.__glHome=()=>{hide();unhover?.();back=null;clearFocus();if(sel){fs(sel,{sel:false});sel=null;selZ=0}
+  moved=false;map.setMinZoom(null);map.fitBounds(b,{padding:pad(),maxZoom:9,duration:1400,essential:true});map.once("moveend",()=>{if(!moved)fitAll()})};
+ // ---- States: hover outlines a state and lists its sites; click zooms to the state so its dots spread apart ----
+ const stSites={},siteState={};let hov=null,sel=null;
+ const fs=(code,st)=>code&&map.setFeatureState({source:"c",sourceLayer:"administrative",id:code},st);
+ const addStates=()=>{if(map.getLayer("st-fill"))return;
+  const lv1=["all",["==",["get","level"],1],my];
+  map.addLayer({id:"st-fill",type:"fill",source:"c","source-layer":"administrative",filter:lv1,
+   paint:{"fill-color":"#e9e8e3","fill-opacity":["case",["boolean",["feature-state","hover"],false],.05,0]}},"coast-nb");
+  map.addLayer({id:"st-line",type:"line",source:"c","source-layer":"administrative",filter:lv1,
+   paint:{"line-color":"#e9e8e3","line-width":1,"line-opacity":["case",["boolean",["feature-state","hover"],false],.85,["boolean",["feature-state","sel"],false],.35,0]}},"coast");
+  map.once("idle",()=>ids.forEach(id=>{const p=map.project(ll(id));let f=map.queryRenderedFeatures(p,{layers:["st-fill"]})[0];
+   for(let r=4;!f&&r<=24;r+=4)f=map.queryRenderedFeatures([[p.x-r,p.y-r],[p.x+r,p.y+r]],{layers:["st-fill"]})[0]; // sites on the coast
+   if(f){const c=f.properties.code;siteState[id]=c;(stSites[c]=stSites[c]||{name:f.properties.name||f.properties["name:en"],ids:[]}).ids.push(id)}}))};
+ if(map.loaded())addStates();else map.once("load",addStates);
+ let selZ=0;
+ const overview=()=>!focus&&!sel&&map.getZoom()<8.5;
+ const unhover=()=>{if(hov){fs(hov,{hover:false});hov=null;map.getCanvas().style.cursor="";hide()}};
+ const stTip=(code,pt)=>{const S=stSites[code],tip=$("#tip"),mv=MV();
+  tip.innerHTML=`<div><b>${esc(S.name)}</b></div>`+S.ids.map(x=>{const rows=[...new Map(uses[x].map(u=>[u.s.sid,u])).values()];
+   return `<div><i>${esc((PINLOC[x]||SITES[x].n).split(" / ").pop())}</i>`+rows.map(u=>`<span data-sid="${u.s.sid}">${esc(u.s.title||u.s.name)} · ${u.i.code} · ${PSHORT[u.i.p.id]}</span>`).join("")+`</div>`}).join("");
+  tip.style.left=pt.x+"px";tip.style.top=pt.y+"px";
+  tip.style.transform=pt.x>mv.clientWidth-260?"translate(calc(-100% - 18px),-50%)":"translate(18px,-50%)";
+  tip.classList.add("on")};
+ const STATES_ON=false; // state outlines on hover and click-to-state: off for now
+ map.on("mousemove","st-fill",e=>{if(!STATES_ON||!overview())return unhover();const c=e.features[0]?.properties.code;
+  if(!stSites[c]){unhover();return}
+  if(c!==hov){unhover();hov=c;fs(c,{hover:true});map.getCanvas().style.cursor="pointer"}
+  stTip(c,e.point)});
+ map.on("mouseleave","st-fill",unhover);
+ const stateBox=code=>{const bb=new maplibregl.LngLatBounds();
+  map.querySourceFeatures("c",{sourceLayer:"administrative",filter:["==",["get","code"],code]}).forEach(f=>{
+   const g=f.geometry,polys=g.type==="Polygon"?[g.coordinates]:g.coordinates;polys.forEach(p=>p[0].forEach(pt=>bb.extend(pt)))});
+  stSites[code].ids.forEach(id=>bb.extend(ll(id)));return bb};
+ const goState=code=>{unhover();if(sel)fs(sel,{sel:false});sel=code;fs(code,{sel:true});moved=true;
+  const one=stSites[code].ids.length===1;
+  map.fitBounds(stateBox(code),{padding:pad(),maxZoom:one?10:13,duration:1600,essential:true});map.once("moveend",()=>selZ=map.getZoom())};
+ map.on("click","st-fill",e=>{if(!STATES_ON||!overview())return;const c=e.features[0]?.properties.code;if(stSites[c])goState(c)});
+ map.on("zoomend",()=>{if(sel&&selZ&&map.getZoom()<selZ-1.2){fs(sel,{sel:false});sel=null;selZ=0}});
+ addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(focus)unfocus();else if(sel){fs(sel,{sel:false});sel=null;map.fitBounds(b,{padding:pad(),duration:1400})}});
+ map.on("zoomend",()=>{if(focus&&map.getZoom()<13){back=null;clearFocus()}});
+ const sms=[];
+ ids.forEach(id=>{const el=document.createElement("button");el.type="button";el.className="gd";els[id]=el;let t=0;
+  el.addEventListener("mouseenter",()=>{if(!focus)show(id)});
+  el.addEventListener("mouseleave",()=>{unhover();hide()});
+  el.addEventListener("focus",()=>show(id));el.addEventListener("blur",hide);
+  el.addEventListener("click",e=>{e.stopPropagation();clearTimeout(t);t=setTimeout(()=>focus===id?enter(id):focusSite(id),250)});
+  el.addEventListener("dblclick",e=>{e.stopPropagation();e.preventDefault();clearTimeout(t);focus?unfocus():focusSite(id)});
+  sms.push({mk:new maplibregl.Marker({element:el}).setLngLat(ll(id)).addTo(map),at:ll(id)});
+  el.setAttribute("aria-label",SITES[id].n+". Click to zoom in to the site.")});
+ // ---- Overview: one dot per project, spread apart where projects share a town; zoomed in: one dot per real site ----
+ const proj={};ids.forEach(id=>uses[id].forEach(u=>{(proj[u.s.sid]=proj[u.s.sid]||{u,pins:[]}).pins.push(id)}));
+ const pms=Object.entries(proj).map(([sid,P])=>{const el=document.createElement("button");el.type="button";el.className="gd pd";
+  const at=[P.pins.reduce((a,id)=>a+ll(id)[0],0)/P.pins.length,P.pins.reduce((a,id)=>a+ll(id)[1],0)/P.pins.length],id0=P.pins[0];
+  let t=0;
+  el.addEventListener("mouseenter",()=>{if(focus)return;const u=P.u,tip=$("#tip");
+   tip.innerHTML=`<div><b>${esc(u.s.title||u.s.name)}</b><i>${esc(slab(u))}</i><span>${P.pins.map(x=>esc(PINLOC[x]||SITES[x].n)).join(" · ")}</span></div>`;
+   tip.classList.add("on");placeTip(el)});
+  el.addEventListener("mouseleave",hide);
+  el.addEventListener("click",e=>{e.stopPropagation();clearTimeout(t);t=setTimeout(()=>focusSite(id0),250)});
+  el.addEventListener("dblclick",e=>{e.stopPropagation();e.preventDefault();clearTimeout(t);focusSite(id0)});
+  const mk=new maplibregl.Marker({element:el}).setLngLat(at).addTo(map);
+  el.setAttribute("aria-label",`${P.u.s.title||P.u.s.name}, ${label(P.u.i)}. Click to zoom in to the state.`);
+  return {mk,at}});
+ // keep marks (dots and ×) at least SP px apart on screen: marks on the same spot start on a small ring, then
+ // overlapping ones are pushed apart a few times. Each mark's offset is applied to its marker (and its city label).
+ const SP=14;
+ const spreadSet=list=>{const o=list.map(p=>map.project(p.at)),q=o.map(p=>({x:p.x,y:p.y}));
+  const same={};q.forEach((p,k)=>{const key=Math.round(p.x)+","+Math.round(p.y);(same[key]=same[key]||[]).push(k)});
+  Object.values(same).forEach(m=>{if(m.length<2)return;m.forEach((k,n)=>{const a=-Math.PI/2+n*2*Math.PI/m.length;q[k].x+=SP*.6*Math.cos(a);q[k].y+=SP*.6*Math.sin(a)})});
+  for(let it=0;it<40;it++){let moved=false;
+   for(let a=0;a<q.length;a++)for(let b=a+1;b<q.length;b++){const dx=q[b].x-q[a].x,dy=q[b].y-q[a].y,d=Math.hypot(dx,dy)||.01;
+    if(d<SP){const f=(SP-d)/2/d;q[a].x-=dx*f;q[a].y-=dy*f;q[b].x+=dx*f;q[b].y+=dy*f;moved=true}}
+   if(!moved)break}
+  list.forEach((p,k)=>{const off=[q[k].x-o[k].x,q[k].y-o[k].y];p.mk.setOffset(off);p.arr?.setOffset(off)})};
+ let spreadAll=()=>spreadSet(pms);
+ const mode=()=>{const ov=overview();MV().classList.toggle("ov",ov);spreadAll()};
+ map.on("zoom",mode);map.on("moveend",mode);mode();window.__glMode=mode;
+ // Projects tab: an × for each community project; a dashed line points towards a partner city abroad
+ const merc=ll=>maplibregl.MercatorCoordinate.fromLngLat([ll[1],ll[0]]);
+ let xFocus=null;map.on("dragstart",()=>{xFocus=null});
+  const xms=PROJECTS.map(P=>{const el=document.createElement("button");el.type="button";el.className="gx"+(P.cat==="books"||P.cat==="press"?" go":"");
+  el.addEventListener("mouseenter",()=>{const tip=$("#tip"),r=el.getBoundingClientRect(),m=MV().getBoundingClientRect(),x=r.left+r.width/2-m.left;
+   tip.innerHTML=`<div><b>${esc(P.t)}</b><i>${esc(P.place)}</i><span>${P.y}${P.to?" · with "+esc(P.to.n):""}</span></div>`;
+   tip.classList.add("on");placeTip(el);arr?.getElement().classList.add("on")});
+  el.addEventListener("mouseleave",()=>{$("#tip")?.classList.remove("on");arr?.getElement().classList.remove("on")});
+  el.addEventListener("click",e=>{e.stopPropagation();
+   // first click flies in close to the place (like the studio dots); a second click opens the project
+   if(xFocus!==P){xFocus=P;$("#tip")?.classList.remove("on");hide();clearFocus();
+    const view=back?back.view:{center:map.getCenter(),zoom:map.getZoom()};back={id:null,view};
+    const small=MV().clientWidth<700;
+    map.flyTo({center:at,zoom:Math.max(map.getZoom(),15.5),offset:small?[0,-120]:[-160,0],duration:1600,essential:true});
+    map.once("moveend",()=>{if(xFocus!==P)return;el.dispatchEvent(new Event("mouseenter"));const t=$("#tip div");if(t)t.insertAdjacentHTML("beforeend",`<em class="tgo">Click again to open →</em>`)});return}
+   xFocus=null;$("#tip")?.classList.remove("on");enter(null,at,P.url)});
+  const at=[P.ll[1],P.ll[0]],mk=new maplibregl.Marker({element:el}).setLngLat(at).addTo(map);el.setAttribute("aria-label",`${P.t}, ${P.place}`);
+  let arr=null;
+  if(P.to){const a=merc(P.ll),b=merc(P.to.ll),dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d,L=MV().clientWidth<700?56:110,g=10;let deg=Math.atan2(uy,ux)*180/Math.PI;if(deg>90)deg-=180;if(deg<-90)deg+=180;
+   const w=document.createElement("div");w.className="garr";
+   const sp=document.createElement("span");sp.textContent=P.to.s||P.to.n;w.appendChild(sp);
+   w.place=()=>{const p1=map.project(at),p2=map.project([P.to.ll[1],P.to.ll[0]]),D=Math.min(L*.62,Math.hypot(p2.x-p1.x,p2.y-p1.y)*.5);
+    sp.style.left=ux*D+"px";sp.style.top=uy*D+"px";sp.style.transform=`translate(-50%,-50%) rotate(${deg}deg) translateY(-8px)`};
+   arr=new maplibregl.Marker({element:w}).setLngLat(at).addTo(map)}
+  return {mk,arr,at,P}});
+ const LINES={type:"FeatureCollection",features:xms.filter(x=>x.P.to).map((x,k)=>({type:"Feature",id:k,properties:{c:x.P.to.c||x.P.to.n},geometry:{type:"LineString",coordinates:[x.at,[x.P.to.ll[1],x.P.to.ll[0]]]}}))};
+ xms.filter(x=>x.P.to).forEach((x,k)=>{x.k=k;const el=x.mk.getElement();
+  el.addEventListener("mouseenter",()=>map.getSource("plines")&&map.setFeatureState({source:"plines",id:k},{hover:true}));
+  el.addEventListener("mouseleave",()=>map.getSource("plines")&&map.setFeatureState({source:"plines",id:k},{hover:false}))});
+ const addLines=()=>{if(map.getSource("plines"))return;map.addSource("plines",{type:"geojson",data:LINES});
+  map.addLayer({id:"plines",type:"line",source:"plines",layout:{"line-cap":"round"},paint:{"line-color":"#e9e8e3","line-width":.7,"line-dasharray":[2,4],
+   "line-opacity":["case",["boolean",["feature-state","hover"],false],.95,.4]}})};
+ if(map.loaded())addLines();else map.once("load",addLines);
+ window.__glLines=o=>map.getLayer("plines")&&map.setPaintProperty("plines","line-opacity",o==null?["case",["boolean",["feature-state","hover"],false],.95,.4]:o);
+ const PARTNERS=[{c:"Suzhou",k:"China",u:"XJTLU",ll:[31.274,120.738],m:/XJTLU/,th:"A two-way exchange: a summer workshop and student exhibition in Suzhou, and a lecture series in Kuala Lumpur"},{c:"Ningbo",k:"China",u:"University of Nottingham Ningbo China",ll:[29.80,121.561],m:/Nottingham Ningbo/},
+  {c:"Taoyuan",k:"Taiwan",u:"CYCU",ll:[24.957,121.241],m:/CYCU/,th:"USR international workshop on living with water in Taiping, ending in a live build"},{c:"Malang",k:"Indonesia",u:"Universitas Brawijaya",ll:[-7.952,112.614],m:/Brawijaya/},
+  {c:"Warsaw",k:"Poland",u:"University of Warsaw",ll:[52.24,21.018],m:/Warsaw/},{c:"London",k:"United Kingdom",u:"University of East London",ll:[51.507,0.065],m:/East London/},{c:"Owerri",k:"Nigeria",u:"FUTO",ll:[5.385,6.996],m:/FUTO/}]
+  .map(P=>({...P,ev:COMM.filter(e=>P.m.test(e.with||"")).sort((a,b)=>b.ym.localeCompare(a.ym))}))
+  .filter(P=>P.ev.some(e=>/workshop|joint studio|live build/i.test(e.t))); // a line only where students worked together (a workshop or joint studio), not for talks
+ const O=[SITES["ucsi-bridge"].ll[1],SITES["ucsi-bridge"].ll[0]];
+ const CL={type:"FeatureCollection",features:PARTNERS.map((P,k)=>({type:"Feature",id:k,properties:{c:P.k||P.c},geometry:{type:"LineString",coordinates:[O,[P.ll[1],P.ll[0]]]}}))};
+ const clw=document.createElement("div");clw.className="gcl";box.appendChild(clw);
+ const cls=PARTNERS.map((P,k)=>{const b=document.createElement("button");b.type="button";b.className="gclab";b.textContent=P.c;b.setAttribute("aria-label",`${P.c}: ${P.u}`);
+  const hov=on=>{map.getSource("clines")&&map.setFeatureState({source:"clines",id:k},{hover:on});b.classList.toggle("on",on);
+   const tip=$("#tip");if(!on){tip.classList.remove("on");return}
+   const ys=[...new Set(P.ev.map(e=>e.y))].sort(),yr=ys.length>1?ys[0]+"–"+ys[ys.length-1]:ys[0];
+   tip.innerHTML=`<div><b>${esc(P.c)} · ${esc(P.u)}</b><i>${esc(P.th||P.ev[0].t)}</i><span>${yr} · ${P.ev.length} ${P.ev.length===1?"activity":"activities"}</span></div>`;tip.classList.add("on");placeTip(b)};
+  b.addEventListener("mouseenter",()=>hov(true));b.addEventListener("mouseleave",()=>hov(false));b.addEventListener("focus",()=>hov(true));b.addEventListener("blur",()=>hov(false));
+  b.addEventListener("click",e=>{e.stopPropagation();location.hash=P.ev[0].cat});clw.appendChild(b);return b});
+ const placeCL=()=>{const W=box.clientWidth,H=box.clientHeight,small=W<700,L=small?14:40,T=small?120:110,R=W-(small?14:40),Bt=H-(small?150:80),p1=map.project(O),used=[];
+  PARTNERS.forEach((P,k)=>{const p2=map.project([P.ll[1],P.ll[0]]),dx=p2.x-p1.x,dy=p2.y-p1.y;let t=1;
+   if(dx>0)t=Math.min(t,(R-p1.x)/dx);if(dx<0)t=Math.min(t,(L-p1.x)/dx);if(dy>0)t=Math.min(t,(Bt-p1.y)/dy);if(dy<0)t=Math.min(t,(T-p1.y)/dy);t=Math.max(t,.15);
+   let x=p1.x+dx*t,y=p1.y+dy*t;const b=cls[k],w=b.offsetWidth||60,h=18;
+   x=Math.max(L,Math.min(R-w,x-(dx<0?0:w)));y=Math.max(T,Math.min(Bt-h,y-h/2));
+   for(let n=0;n<8&&used.some(q=>Math.abs(q[0]-x)<w&&Math.abs(q[1]-y)<h+4);n++)y+=dy<0?h+4:-(h+4);used.push([x,y]);
+   b.style.left=x+"px";b.style.top=y+"px"})};
+ const addCL=()=>{if(map.getSource("clines"))return;map.addSource("clines",{type:"geojson",data:CL});
+  map.addLayer({id:"clines",type:"line",source:"clines",layout:{"line-cap":"round"},paint:{"line-color":"#e9e8e3","line-width":["case",["boolean",["feature-state","hover"],false],1.1,.7],"line-dasharray":[1,3],
+   "line-opacity":["case",["boolean",["feature-state","hover"],false],.95,.35]}});placeCL()};
+ if(map.loaded())addCL();else map.once("load",addCL);
+ window.__glCollab=on=>{map.getLayer("clines")&&map.setLayoutProperty("clines","visibility",on?"visible":"none")};
+ // hover a collaboration line: show the partner's country at the pointer
+ const glh=document.createElement("div");glh.className="glh";box.appendChild(glh);let lh=null;
+ const addHit=()=>{[["plines","plines-hit"],["clines","clines-hit"]].forEach(([src,id])=>{if(!map.getSource(src)||map.getLayer(id))return;
+   map.addLayer({id,type:"line",source:src,layout:{"line-cap":"round"},paint:{"line-color":"#000","line-width":16,"line-opacity":0}});
+   map.on("mousemove",id,e=>{const f=e.features&&e.features[0];if(!f)return;if(lh&&(lh.s!==src||lh.id!==f.id))map.setFeatureState({source:lh.s,id:lh.id},{hover:false});
+    lh={s:src,id:f.id};map.setFeatureState({source:src,id:f.id},{hover:true});map.getCanvas().style.cursor="default";
+    glh.textContent=f.properties.c;glh.style.left=e.point.x+"px";glh.style.top=e.point.y+"px";glh.classList.add("on")});
+   map.on("mouseleave",id,()=>{if(lh)map.setFeatureState({source:lh.s,id:lh.id},{hover:false});lh=null;glh.classList.remove("on");map.getCanvas().style.cursor=""})})};
+ if(map.loaded())addHit();else map.once("load",()=>setTimeout(addHit,0));
+ map.on("move",placeCL);map.on("resize",placeCL);
+ spreadAll=()=>{spreadSet([...(overview()?pms:sms),...xms]);xms.forEach(x=>x.arr?.getElement().place())};
+ map.on("zoom",spreadAll);map.on("moveend",spreadAll);spreadAll();
+ map.on("movestart",hide);
+ map.on("dragstart",()=>moved=true);map.on("zoomstart",e=>{if(e.originalEvent)moved=true});
+ window.__glRO=new ResizeObserver(()=>{if(!moved&&!back)fitAll()});window.__glRO.observe(mv);
+}
