@@ -88,6 +88,11 @@ img/         pictures and short clips: Content (C) chats
   - The MapTiler key.
 
 ### To-do: the chats, in order
+**Starting and ending a chat:**
+- Begin every chat with `/sabe-start <name>`, for example `/sabe-start C2`.
+- End it, or pause it when it gets long, with `/sabe-handover`. The skills are in `.claude/skills/`.
+- A part two adds a letter: C2 → C2b → C2c.
+
 Each chat does one job. Open them in this order. The words in quotes are what to type to start that chat.
 
 **Step 1: get the site ready (open these first, one at a time)**
