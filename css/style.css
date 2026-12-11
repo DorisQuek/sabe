@@ -155,7 +155,7 @@ button.mo[aria-pressed=true]{background:var(--ink);color:var(--bg)}button.mo[ari
 @media(max-width:900px){.sts a,.sts .grad>div{aspect-ratio:1;min-height:0;overflow:hidden}.sts>li:not(.grad) span i{display:none}}
 @media(min-width:901px) and (prefers-reduced-motion:reduce){.sts>li,.sts a{transition:none}}
 /* a studio shared by two programmes: one tall cover across both rows (desktop) */
-@media(min-width:901px){.sts>li.shtop{position:relative;z-index:2}.sts>li.shtop>a{position:absolute;inset:0 0 auto 0;height:var(--sh)}.sts>li.shbot{visibility:hidden}}
+@media(min-width:901px){.sts>li.shtop,.sts>li.shbot{flex-shrink:0}.sts>li.shtop{position:relative;z-index:2}.sts>li.shtop>a{position:absolute;inset:0 0 auto 0;height:var(--sh)}.sts>li.shbot{visibility:hidden}}
 .icov{display:block;margin-top:clamp(8px,2vw,24px)}.none.icov{padding-bottom:clamp(80px,12vw,180px)}
 .prog .none{color:var(--mute);opacity:.7;align-self:center;margin:0}
 /* semester row: only the months that have an intake (Doris, S7) */
