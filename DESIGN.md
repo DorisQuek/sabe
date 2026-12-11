@@ -54,7 +54,7 @@ The site is calm and restrained (内敛), using the AA School front page as its 
 - **Site close-up:**
   - A dashed 120 m circle `bnd`, `#e9e8e3` at 55%, which opens the studio on click.
   - Building outlines `outl`, a 1.2 px line, shown from zoom 14.
-- **Collaboration:** dotted lines to partner cities, shown from the opening. Each partner country has one name on its line (China, Taiwan, UK, Singapore, Thailand), near the edge of the map or the line's far end, turned to the line's angle; hovering the name or the line brightens the line and the name turns to the city (Suzhou, Taoyuan, London, Singapore, Songkhla). The names hide from zoom 9 (never in a close-up).
+- **Collaboration:** dotted lines to partner cities, shown from the opening. Each partner country has one name on its line (China, Taiwan, Vietnam, UK, Singapore, Thailand), where the line leaves the map or halfway along a line that ends on screen, never crossing another name, turned to the line's angle; hovering the name or the line brightens the line and the name turns to the city (Suzhou, Taoyuan, Ho Chi Minh City, London, Singapore, Songkhla). The names hide from zoom 9 (never in a close-up). A design studio held abroad (2509 AR Unit A with Van Lang University, Ho Chi Minh City) gets its own line from the school; its name opens the studio. A new studio town abroad needs its country in `ABROAD` in `js/map.js`.
 - **Motion:** smooth fly-ins of 1.6–1.8 s, a "dive" fade into a studio, and no motion when reduced motion is on.
 
 ## Images

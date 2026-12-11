@@ -299,6 +299,11 @@ async function glMap(mv,ids,uses){
   {c:"Warsaw",k:"Poland",u:"University of Warsaw",ll:[52.24,21.018],m:/Warsaw/},{c:"London",k:"United Kingdom",u:"University of East London",ll:[51.507,0.065],m:/East London/},{c:"Owerri",k:"Nigeria",u:"FUTO",ll:[5.385,6.996],m:/FUTO/}]
   .map(P=>({...P,ev:COMM.filter(e=>P.m.test(e.with||"")).sort((a,b)=>b.ym.localeCompare(a.ym))}))
   .filter(P=>P.ev.some(e=>/workshop|joint studio|live build/i.test(e.t))); // a line only where students worked together (a workshop or joint studio), not for talks
+ // design studios abroad (a joint studio or workshop with a university there): a line from the school to the studio's site.
+ // A studio town outside Malaysia needs its country here.
+ const ABROAD={HCM:"Vietnam"},seenS=new Set();
+ Object.values(INT).forEach(i=>i.studios.forEach(st=>{const id=(st.pins||[]).find(x=>SITES[x]&&ABROAD[SITES[x].t]);if(!id||seenS.has(st.sid))return;seenS.add(st.sid);
+  PARTNERS.push({c:TOWNS[SITES[id].t]||SITES[id].n,k:ABROAD[SITES[id].t],ll:SITES[id].ll,go:st.sid})}));
  const O=[SITES["ucsi-bridge"].ll[1],SITES["ucsi-bridge"].ll[0]];
  const CL={type:"FeatureCollection",features:PARTNERS.map((P,k)=>({type:"Feature",id:k,properties:{c:P.c},geometry:{type:"LineString",coordinates:[O,[P.ll[1],P.ll[0]]]}}))};
  const clw=document.createElement("div");clw.className="gcl";box.appendChild(clw);
@@ -311,15 +316,19 @@ async function glMap(mv,ids,uses){
   b.hov=on=>{map.getSource(src)&&map.setFeatureState({source:src,id},{hover:on});b.classList.toggle("on",on);b.textContent=on?city:k;placeCL()};
   b.addEventListener("mouseenter",()=>b.hov(true));b.addEventListener("mouseleave",()=>b.hov(false));b.addEventListener("focus",()=>b.hov(true));b.addEventListener("blur",()=>b.hov(false));
   b.addEventListener("click",e=>{e.stopPropagation();location.hash=go});clw.appendChild(b);labs[src+":"+id]=b;LBL.push(L)};
- PARTNERS.forEach((P,k)=>addLab("clines",k,O,[P.ll[1],P.ll[0]],P.k||P.c,P.c,P.ev[0].cat));
+ PARTNERS.forEach((P,k)=>addLab("clines",k,O,[P.ll[1],P.ll[0]],P.k||P.c,P.c,P.go||P.ev[0].cat));
  xms.filter(x=>x.P.to).forEach(x=>addLab("plines",x.k,x.at,[x.P.to.ll[1],x.P.to.ll[0]],x.P.to.c||x.P.to.n,x.P.to.n,x.P.url.slice(1)));
- // the names sit just above their line, turned to its angle: where the line leaves the screen, or near its far end
+ // the names sit just above their line, turned to its angle: where the line leaves the screen, or halfway along a line that ends on screen
  const placeCL=()=>{const W=box.clientWidth,H=box.clientHeight,small=W<700,L=small?14:40,T=small?120:110,R=W-(small?14:40),Bt=H-(small?150:80),used=[];
   LBL.forEach(Q=>{const p1=map.project(Q.from),p2=map.project(Q.to),dx=p2.x-p1.x,dy=p2.y-p1.y,d=Math.hypot(dx,dy)||1;let t=1;
    if(dx>0)t=Math.min(t,(R-p1.x)/dx);if(dx<0)t=Math.min(t,(L-p1.x)/dx);if(dy>0)t=Math.min(t,(Bt-p1.y)/dy);if(dy<0)t=Math.min(t,(T-p1.y)/dy);t=Math.max(t,Math.min(1,60/d));
-   const b=Q.b,w=b.offsetWidth||60,back=Math.min(w*.6+10,d*t*.5);
+   const b=Q.b,w=b.offsetWidth||60,ends=t>=1;if(ends)t=.5; // a line that ends on screen: its name halfway along
+   const back=ends?0:Math.min(w*.6+10,d*t*.5);
    let x=p1.x+dx*t-dx/d*back,y=p1.y+dy*t-dy/d*back;
-   for(let n=0;n<8&&used.some(q=>Math.hypot(q[0]-x,q[1]-y)<20);n++){x-=dx/d*24;y-=dy/d*24}used.push([x,y]);
+   // a name is checked along its whole length, so two names on nearly parallel lines never cross
+   const ux=dx/d,uy=dy/d,pts=(cx,cy)=>[-.5,-.25,0,.25,.5].map(f=>[cx+ux*w*f-uy*9,cy+uy*w*f+ux*9]);
+   const hit=P=>used.some(Q=>Q.some(a=>P.some(b=>Math.hypot(a[0]-b[0],a[1]-b[1])<14)));
+   for(let n=0;n<12&&hit(pts(x,y));n++){x-=ux*24;y-=uy*24}used.push(pts(x,y));
    let deg=Math.atan2(dy,dx)*180/Math.PI;if(deg>90)deg-=180;if(deg<-90)deg+=180;
    b.style.left=x+"px";b.style.top=y+"px";b.style.transform=`translate(-50%,-50%) rotate(${deg}deg) translateY(-9px)`})};
  const addCL=()=>{if(map.getSource("clines"))return;map.addSource("clines",{type:"geojson",data:CL});
