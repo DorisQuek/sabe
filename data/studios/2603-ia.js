@@ -23,8 +23,7 @@ const S=[
      "The system grows into an artist's live–work studio within the same footprint of the shophouse. Working, resting, daily living and hobbies overlap in one refined system, while selective interventions open non-structural walls and connect the courtyard to the levels above for light and air."],
  work:[
   {who:"Jamelia Liew Shin Yee",imgs:["img/p/2603-ia-sem-2/jamelia-liew-shin-yee/01.jpg","img/p/2603-ia-sem-2/jamelia-liew-shin-yee/02.jpg","img/p/2603-ia-sem-2/jamelia-liew-shin-yee/03.jpg","img/p/2603-ia-sem-2/jamelia-liew-shin-yee/04.jpg","img/p/2603-ia-sem-2/jamelia-liew-shin-yee/05.jpg","img/p/2603-ia-sem-2/jamelia-liew-shin-yee/06.jpg"]},
-  {who:"Munzira Mamedova",imgs:["img/p/2603-ia-sem-2/munzira-mamedova/01.jpg","img/p/2603-ia-sem-2/munzira-mamedova/02.jpg","img/p/2603-ia-sem-2/munzira-mamedova/03.jpg","img/p/2603-ia-sem-2/munzira-mamedova/04.jpg","img/p/2603-ia-sem-2/munzira-mamedova/05.jpg","img/p/2603-ia-sem-2/munzira-mamedova/06.jpg"]},
-  {who:"Ng Hui Qi",imgs:["img/p/2603-ia-sem-2/ng-hui-qi/01.jpg","img/p/2603-ia-sem-2/ng-hui-qi/02.jpg","img/p/2603-ia-sem-2/ng-hui-qi/03.jpg","img/p/2603-ia-sem-2/ng-hui-qi/04.jpg","img/p/2603-ia-sem-2/ng-hui-qi/05.jpg","img/p/2603-ia-sem-2/ng-hui-qi/06.jpg"]}],
+  {who:"Munzira Mamedova",imgs:["img/p/2603-ia-sem-2/munzira-mamedova/01.jpg","img/p/2603-ia-sem-2/munzira-mamedova/02.jpg","img/p/2603-ia-sem-2/munzira-mamedova/03.jpg","img/p/2603-ia-sem-2/munzira-mamedova/04.jpg","img/p/2603-ia-sem-2/munzira-mamedova/05.jpg","img/p/2603-ia-sem-2/munzira-mamedova/06.jpg"]}],
  p:[{w:20,t:"Understanding Systems",site:["minang-shophouse"]},{w:30,t:"Shaping Systems",site:[]},{w:40,t:"Living Systems: Artist Live–Work Studio",site:["minang-shophouse"]}]},
 {id:"sem-3",y:2,no:"Semester 3",name:"Design Studio 3",code:"BEI2017",lead:"Baizura Bidin",town:"KL",scale:"3 m kiosk → container annexe",sites:["ucsi-block-c"],pins:["ucsi-block-c"],
  title:"Student Commons",sub:"from a pop-out kiosk to a place on campus",site:"Block C Annexe (Container Building), UCSI University, Kuala Lumpur",
@@ -36,7 +35,6 @@ const S=[
      "The final project converts the container annexe into an education and student community place, with its own programme, supporting activity areas and an outdoor canopy at the entrance. Students work through ergonomics, materials, light and thermal comfort, from schematic design to detail."],
  work:[
   {who:"Yap Ming Ming",imgs:["img/p/2603-ia-sem-3/yap-ming-ming/01.jpg","img/p/2603-ia-sem-3/yap-ming-ming/02.jpg","img/p/2603-ia-sem-3/yap-ming-ming/03.jpg","img/p/2603-ia-sem-3/yap-ming-ming/04.jpg","img/p/2603-ia-sem-3/yap-ming-ming/05.jpg","img/p/2603-ia-sem-3/yap-ming-ming/06.jpg"]},
-  {who:"Chong Ji Xien",imgs:["img/p/2603-ia-sem-3/chong-ji-xien/01.jpg","img/p/2603-ia-sem-3/chong-ji-xien/02.jpg","img/p/2603-ia-sem-3/chong-ji-xien/03.jpg","img/p/2603-ia-sem-3/chong-ji-xien/04.jpg","img/p/2603-ia-sem-3/chong-ji-xien/05.jpg","img/p/2603-ia-sem-3/chong-ji-xien/06.jpg"]},
   {who:"Ibrahim Arshal",imgs:["img/p/2603-ia-sem-3/ibrahim-arshal/01.jpg","img/p/2603-ia-sem-3/ibrahim-arshal/02.jpg","img/p/2603-ia-sem-3/ibrahim-arshal/03.jpg","img/p/2603-ia-sem-3/ibrahim-arshal/04.jpg","img/p/2603-ia-sem-3/ibrahim-arshal/05.jpg","img/p/2603-ia-sem-3/ibrahim-arshal/06.jpg"]}],
  p:[{w:20,t:"Pop-out Edu-Kiosk",site:[]},{w:30,t:"Place Attachment",site:["ucsi-block-c"]},{w:40,t:"Student Commons",site:["ucsi-block-c"]}]},
 {id:"sem-4",y:2,no:"Semester 4",name:"Design Studio 4",code:"BEI2067",lead:"Dr Leon W. and Dr Emma K.",leadTbc:1,town:"KL",sites:["trx-exchange"],pins:["trx-exchange"],
@@ -48,7 +46,6 @@ const S=[
      "Before programme or materials, students work with figure and ground. Through point, line and surface they compose abstract plans of solid and void, light and shadow, near and far, and turn them into three-dimensional spatial constructs.",
      "The final project reimagines the MUJI store as a hybrid museum-store, where exhibition, commerce and spectacle meet. Tessellated patterns become spatial and tectonic systems, shaping thresholds, circulation, light and atmosphere within the store."],
  work:[
-  {who:"Low Kai Heang",imgs:["img/p/2603-ia-sem-4/low-kai-heang/01.jpg","img/p/2603-ia-sem-4/low-kai-heang/02.jpg","img/p/2603-ia-sem-4/low-kai-heang/03.jpg","img/p/2603-ia-sem-4/low-kai-heang/04.jpg","img/p/2603-ia-sem-4/low-kai-heang/05.jpg","img/p/2603-ia-sem-4/low-kai-heang/06.jpg"]},
   {who:"Matthew Tannos",imgs:["img/p/2603-ia-sem-4/matthew-tannos/01.jpg","img/p/2603-ia-sem-4/matthew-tannos/02.jpg","img/p/2603-ia-sem-4/matthew-tannos/03.jpg","img/p/2603-ia-sem-4/matthew-tannos/04.jpg","img/p/2603-ia-sem-4/matthew-tannos/05.jpg","img/p/2603-ia-sem-4/matthew-tannos/06.jpg"]},
   {who:"Vanessen Thumadoo",imgs:["img/p/2603-ia-sem-4/vanessen-thumadoo/01.jpg","img/p/2603-ia-sem-4/vanessen-thumadoo/02.jpg","img/p/2603-ia-sem-4/vanessen-thumadoo/03.jpg","img/p/2603-ia-sem-4/vanessen-thumadoo/04.jpg","img/p/2603-ia-sem-4/vanessen-thumadoo/05.jpg"]}],
  p:[{w:20,t:"Signs, Surfaces, Seduction: Retail Façade Analysis",site:["trx-exchange"]},{w:30,t:"Beyond Function Panic: Figure–Ground",site:[]},{w:50,t:"The Hybrid Museum-store",site:["trx-exchange"]}]},
@@ -62,7 +59,6 @@ const S=[
      "The final project is a flagship store or a beauty and wellness hub for that brand at The Exchange TRX, developed through study models, sustainable design strategies, mood and material boards, layouts and detail design."],
  work:[
   {who:"Goo Shu Han",imgs:["img/p/2603-ia-sem-5/goo-shu-han/01.jpg","img/p/2603-ia-sem-5/goo-shu-han/02.jpg","img/p/2603-ia-sem-5/goo-shu-han/03.jpg","img/p/2603-ia-sem-5/goo-shu-han/04.jpg","img/p/2603-ia-sem-5/goo-shu-han/05.jpg","img/p/2603-ia-sem-5/goo-shu-han/06.jpg"]},
-  {who:"Chiam Zhi Yi",imgs:["img/p/2603-ia-sem-5/chiam-zhi-yi/01.jpg","img/p/2603-ia-sem-5/chiam-zhi-yi/02.jpg","img/p/2603-ia-sem-5/chiam-zhi-yi/03.jpg","img/p/2603-ia-sem-5/chiam-zhi-yi/04.jpg","img/p/2603-ia-sem-5/chiam-zhi-yi/05.jpg","img/p/2603-ia-sem-5/chiam-zhi-yi/06.jpg"]},
   {who:"Elakeya Jahendran",imgs:["img/p/2603-ia-sem-5/elakeya-jahendran/01.jpg","img/p/2603-ia-sem-5/elakeya-jahendran/02.jpg","img/p/2603-ia-sem-5/elakeya-jahendran/03.jpg","img/p/2603-ia-sem-5/elakeya-jahendran/04.jpg","img/p/2603-ia-sem-5/elakeya-jahendran/05.jpg","img/p/2603-ia-sem-5/elakeya-jahendran/06.jpg"]}],
  p:[{w:20,t:"Site Analysis and Building Study",site:["trx-exchange"]},{w:30,t:"Programming and Schematic",site:[]},{w:40,t:"Flagship Store / Beauty and Wellness Hub",site:["trx-exchange"]}]},
 {id:"sem-6",y:3,no:"Semester 6",name:"Design Studio 6",label:"Design Studio 6",code:"AB618 / BEI4018",lead:"Raja Liz",town:"KL",area:1000,scale:"800–1,000 m²",sites:["ampang"],pins:["ampang"],
