@@ -70,6 +70,7 @@ Add one line to `COMM` in `projects.js`, anywhere in the list; the pages sort by
 - `cat`: one of the keys of `CATS` in `programmes.js` (`colllab`, `community-projects`, `consultancy`, `material-fab`, `drawing`, `cinematic`, `books`, `handbooks`, `press`, `awards`, `exhibitions`, `collaboration`, `hall-of-fame`, `past-studios`).
 - `y` is the year (number), `ym` is `YYYY-MM` for sorting, and `date` is the date as shown.
 - `url` and `lk`: an outside link and its label (optional; `""` for none).
+- `tbc`: fields still to confirm, for example `"tbc": ["with", "d"]`. They show in blue until Doris confirms them (works for `t`, `place`, `with` and `d`). Put a generic value such as "John Doe" in the field, and search for `"tbc"` to find them all.
 - `imgs`: the card's photos (a slider when there are several). `video: true` marks an Instagram reel; `mp4` gives a short clip.
 - On the map: add `"pts": [{"ll": [3.1390, 101.6869]}]` (lat, lng). Add `"n": "Place"` inside a point to name it. For a partner city abroad, add `"to"` to the entry (copy the shape from an entry that has it).
 - For a full project page, add `"page"`:
