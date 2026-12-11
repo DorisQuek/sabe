@@ -1,0 +1,52 @@
+# SABE website: design
+
+The site is calm and restrained (内敛), using the AA School front page as its reference. The idea is an archive cabinet: drawers open by year, then programme, intake and studio. There is no top bar and the content runs to the edges. Every style lives in the `<style>` blocks of `index.html`, which is the shared stylesheet. Every page is drawn by the shared templates listed below, so one change applies everywhere.
+
+## Type
+- **Geist** (300/400/500/600) for text and titles, and **Geist Mono** (400/500) for labels, codes and dates. Both load from Google Fonts.
+- Body: 15px/1.7 Geist.
+- Labels: `.lab`, 500 12px/1.5 Geist Mono, grey.
+- Headings: weight 500, letter-spacing −0.015em, `text-wrap:balance`.
+  - `h1` clamp(32px, 4vw, 52px)/1.08 on section pages, and clamp(28px, 3vw, 40px) on inner heads.
+- Lede: `.lede`, grey, max 46ch, in columns 8–12 beside the h1.
+
+## Colour (no accent colour)
+- Light: background `#fff`, ink `#121212`, mute `#5d5d57`, rule `#e6e6e0`, highlight `#efeee9`.
+- Dark: background `#111110`, ink `#f2f2ee`, mute `#a3a39c`, rule `#2c2c29`, highlight `#262624`.
+- The home (map) is always dark: `body.home` uses background `#121212`, ink `#e9e8e3`, mute `#8f8e88` and rule `#2c2c29`.
+- These are CSS variables `--bg`, `--ink`, `--mute`, `--rule` and `--hl`. Use the variables, never raw colours.
+
+## Spacing and grid
+- Page margin `--m: clamp(20px, 6vw, 104px)`. `.wrap` applies it on both sides.
+- Grid `.g`: 12 columns, gap clamp(24px, 3vw, 48px). Labels sit in columns 1–3 and content in columns 4–12. Below 900 px everything stacks in one column, and the phone layout starts at 760 px.
+- Leave plenty of space. Lines between sections are `1px solid var(--rule)`.
+
+## Page layouts (shared templates in `index.html`)
+- **Header:** `.logo` (the s·a·b·e `MARK` and the school name) top left and `.tnav` top right, both floating (`position:absolute`), with no bar.
+  - Hovering a menu item opens a dropdown (`.tdd`/`.tsub`) with no box. On touch screens, the first tap opens it.
+  - The footer `#foot` holds the links and the school address.
+- **Home `vMap`:** a full-screen map with the tabs Studios / Projects / Collaboration as pill buttons bottom left, and zoom controls bottom right.
+- **Studios `vPicker`:** buttons for the year, a 12-month row for the semester, then the programmes and their studios as `.sts` lists.
+- **Intake `vIntake`:** a ladder of studios. Each studio is a `section.s.g`, with its label column (number, title, code, lead, site, trips, partners) and content column (theme, exploration, photo slider `.sl2`).
+- **Project `vProj`:**
+  - A head with breadcrumbs, the h1 and the lede.
+  - A facts list (`dl`) on the left, with the hero image, the process steps `.pjp`, sections `.exh` and quote `.pjq` on the right.
+  - Drawings `.pjd`: white tiles, `contain`.
+  - The gallery `.pjg`: 3 columns, 2 on phones, 4:3 tiles.
+  - A back link `.pjb`.
+- **Sections `vGroup`/`vPub`:** a side menu `.pmenu` with counts, then cards `.card` by year (an image slider, h3, date and place, a short text, and "Open project →").
+- **Sites `vSites`** and **People `vPeople`:** plain tables `.reg.stack`.
+
+## Map style (MapLibre GL 4.7.1 + MapTiler vector tiles)
+- Sea `#121212`. Land is `#1b1b1a` for Malaysia and `#151514` for other countries. Coast lines are `#4a4a46` for Malaysia and `#262624` for others. Rivers and lakes from zoom 9 are `#121212`.
+- Roads from zoom 9 are thin warm grey. Buildings from zoom 14 are `#e9e8e3` at 5% fill.
+- **Studio site:** a small round dot `.gd`. A **project** is an × `.gx`, and books and press are marked `.gx.go`.
+  - Labels are Geist Mono. The tooltip `#tip` shows the title, the place and the year.
+- **Site close-up:**
+  - A dashed 120 m circle `bnd`, `#e9e8e3` at 55%, which opens the studio on click.
+  - Building outlines `outl`, a 1.2 px line, shown from zoom 14.
+- **Collaboration:** dotted lines to partner cities. Hovering shows the partner's country `.glh`.
+- **Motion:** smooth fly-ins of 1.6–1.8 s, a "dive" fade into a studio, and no motion when reduced motion is on.
+
+## Images
+- JPEG, long side ~1500 px (drawings ~2000 px), ≤ 600 KB, `loading="lazy"`. Folder: `img/p/<id>/01.jpg…` for photos and `d01.jpg…` for drawings.
