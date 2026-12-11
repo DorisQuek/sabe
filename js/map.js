@@ -153,7 +153,7 @@ async function glMap(mv,ids,uses){
   if(!map.queryRenderedFeatures(e.point,{layers:["bnd-fill"]}).length)unfocus()});
  let back=null,focus=null,cap=null,moved=false;
  const capHTML=id=>{const rows=[...new Map(uses[id].map(u=>[u.s.sid,u])).values()].sort((a,c)=>a.s.sid.localeCompare(c.s.sid));
-  return rows.map(u=>`<div class="st" role="link" tabindex="0" data-sid="${esc(u.s.sid)}"><i>${esc(u.s.title||u.s.name)}</i><p>${esc(u.i.p.lvl+" in "+u.i.p.name)} · ${esc(u.s.label||(u.s.y<3?u.s.name:"Design Studio 5–6 · "+u.s.no.split("· ").pop()))} · ${MON[u.i.m]} ${u.i.y}</p><span>${u.s.tbc?"":"Led by "+esc(u.s.lead)}</span></div>`).join("")
+  return rows.map(u=>`<div class="st" role="link" tabindex="0" data-sid="${esc(u.s.sid)}"><i>${esc(u.s.title||u.s.name)}</i><p>${esc(u.i.p.lvl+" in "+u.i.p.name)} · ${esc(u.s.label||(u.s.y<3?u.s.name:"Design Studio 5–6 · "+u.s.no.split("· ").pop()))} · ${MON[u.i.m]} ${u.i.y}</p><span>${u.s.tbc?"":"Led by "+(u.s.leadTbc?`<span class="tbc">${esc(u.s.lead)}</span>`:esc(u.s.lead))}</span></div>`).join("")
    +`<button type="button" class="gback">← Back</button>`};
  const clearFocus=()=>{focus=null;cap?.remove();cap=null;map.getSource("bnd")?.setData(EMPTY)};
  const unfocus=()=>{if(!back)return clearFocus();const v=back.view;back=null;clearFocus();map.flyTo({...v,duration:1400,essential:true})};

@@ -56,7 +56,7 @@ CONTENT["2609-ia"]=STUDIOS;
 }
 ```
 
-Optional studio fields seen in existing files: `tbc:1` (marks the studio as still to be confirmed), `label:"Design Studio 5 · Unit A"` and `one:1` (a single-semester unit).
+Optional studio fields seen in existing files: `tbc:1` (marks the studio as still to be confirmed), `leadTbc:1` (the lead is a placeholder, shown in blue until Doris confirms it; search for `leadTbc` to find them all), `label:"Design Studio 5 · Unit A"` and `one:1` (a single-semester unit).
 
 ## Add a project, award or publication
 
