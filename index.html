@@ -5,7 +5,7 @@
 <script>
 /* Fresh copy after every publish: GitHub Pages lets browsers keep a page for 10 minutes. The page knows its own
    build; version.json (never cached) names the newest one. If they differ, reload once from the server. */
-window.BUILD="2026-12-10e";
+window.BUILD="2026-12-11a";
 fetch("version.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
  if(!v||v.build===BUILD)return;const k="sabe-reload-"+v.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);
  const u=new URL(location.href);u.searchParams.set("v",v.build);location.replace(u.href)}).catch(()=>{});
@@ -15,8 +15,8 @@ fetch("version.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
 <meta name="claude:search" content="An archive website for a school of architecture: every design studio by year, programme and semester intake, and a separate section for community projects, grants, student activities and exhibitions. Visitors move through dropdown menus or a calendar grid of intakes into each studio's theme and exploration, and a site register ready for a map. It looks like a quiet, calm archive register with a dark opening panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=2026-12-10e">
-<script src="js/stack-labels.js?v=2026-12-10e"></script>
+<link rel="stylesheet" href="css/style.css?v=2026-12-11a">
+<script src="js/stack-labels.js?v=2026-12-11a"></script>
 </head>
 <body>
 
@@ -50,18 +50,18 @@ fetch("version.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
 </section>
 </template>
 
-<script src="data/sites.js?v=2026-12-10e"></script>
-<script src="data/programmes.js?v=2026-12-10e"></script>
-<script src="data/studios/2509-ar.js?v=2026-12-10e"></script>
-<script src="data/studios/2603-ar.js?v=2026-12-10e"></script>
-<script src="data/studios/2509-ia.js?v=2026-12-10e"></script>
-<script src="data/studios/2603-ia.js?v=2026-12-10e"></script>
-<script src="data/projects.js?v=2026-12-10e"></script>
-<script src="data/instagram.js?v=2026-12-10e"></script>
-<script src="data/map-outline.js?v=2026-12-10e"></script>
-<script src="js/base.js?v=2026-12-10e"></script>
-<script src="js/map.js?v=2026-12-10e"></script>
-<script src="js/pages.js?v=2026-12-10e"></script>
-<script src="js/app.js?v=2026-12-10e"></script>
+<script src="data/sites.js?v=2026-12-11a"></script>
+<script src="data/programmes.js?v=2026-12-11a"></script>
+<script src="data/studios/2509-ar.js?v=2026-12-11a"></script>
+<script src="data/studios/2603-ar.js?v=2026-12-11a"></script>
+<script src="data/studios/2509-ia.js?v=2026-12-11a"></script>
+<script src="data/studios/2603-ia.js?v=2026-12-11a"></script>
+<script src="data/projects.js?v=2026-12-11a"></script>
+<script src="data/instagram.js?v=2026-12-11a"></script>
+<script src="data/map-outline.js?v=2026-12-11a"></script>
+<script src="js/base.js?v=2026-12-11a"></script>
+<script src="js/map.js?v=2026-12-11a"></script>
+<script src="js/pages.js?v=2026-12-11a"></script>
+<script src="js/app.js?v=2026-12-11a"></script>
 </body>
 </html>
