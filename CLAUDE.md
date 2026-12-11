@@ -54,6 +54,8 @@ img/         pictures and short clips: Content (C) chats
   - Degree Architecture and Degree Interior Architecture: 6 studios each. M.Arch: 4. Intakes in March and September.
   - Diploma Architecture and Diploma Interior Architecture: 4 studios each. Intakes in January, May and September.
 - Reuse the s·a·b·e logo (the `MARK` paths).
+- Semesters before September 2025 ran in January and July (01, 07), so codes such as 2501 and 2407 are real semesters. S2 must teach the site that calendar for older years. (C.IA (25-26), 2026-12-11)
+- Degree IA 2025–26 studios are led by Lim Ker Chwing and Doris Quek. Living Systems (2603-ia) measures the shophouse at Pinggiran Minang 1, Taman Minang, Cheras. (C.IA (25-26), 2026-12-11)
 - Built under Doris's account for now, to be transferred to a SABE organisation later.
 
 ## How it is built (now, after S1)
@@ -86,6 +88,7 @@ img/         pictures and short clips: Content (C) chats
   - 14 credit lines labelled "Doris Quek".
   - The MapTiler key.
 - S1 · Tidy the files: split index.html into css/style.css, js/ (base, map, pages, app, stack-labels) and data/ (programmes, sites, studios/2509-ar + 2603-ar, projects one entry per line, instagram, map-outline, README with templates); rendered pages and styles checked identical to before at desktop and 390 px; not published. Left: Doris to decide on img/community (unused, untracked), img/colllab (33 card photos still in use; retire only by repointing cards to img/p/cl-*), vStudios (unused, js/pages.js) and the duplicate Reflections of New Villages (cl-new-villages, colllab 2025, full page; ig-200, community-projects 2026-01, card only). Branch content/2509. (2026-12-11)
+- C.IA (25-26) · Degree IA studios: added data/studios/2509-ia.js (Sem 4, AB416 Temporary Habitats, Kuala Sepetang warehouse) and 2603-ia.js (Sem 2, BEI1055 Living Systems, Pinggiran Minang 1 shophouse), new sites ksp-warehouse (tbc coordinates) and minang-shophouse, script lines in index.html; fixed js/pages.js so the 2603 Instagram posts show only on Architecture studios and the intake intro mentions Unit B only where it applies; checked at desktop and 390 px, no console errors; not published. Left: Genius Loci (AB516/BEI3017 IA Design 5, Kuala Sepetang, January 2025) is a 2501 semester and waits for S2's January/July calendar (briefs in SSD 02 Teaching/02 UCSI Semester Files/2502/01_IA Design Studio 5; draft st-ia-genius-loci in _drafts/past-studios-removed.json); S2 must not restore st-ia-temporary-habitats or st-ia-living-systems, which are now filed; no briefs found for the other IA studios of 2509 and 2603 (ask Doris or check SharePoint E-Filing). Branch content/2509. (2026-12-11)
 
 ### To-do: the chats, in order
 **Starting and ending a chat:**
