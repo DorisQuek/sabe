@@ -357,8 +357,9 @@ section.s{border-top:1px solid var(--ink);padding:clamp(40px,5vw,72px) 0 clamp(7
 .sg a{display:block;aspect-ratio:1;overflow:hidden;background:var(--hl)}.sg img{width:100%;height:100%;object-fit:cover;display:block}
 /* student work under a studio: one slider per student, whole images on the light ground */
 .sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px;margin-top:14px;max-width:880px}
-.sw figure{margin:0}.sw .sl2 img{object-fit:contain}.sw figcaption{margin-top:8px}
+.sw figure{margin:0}.sw .sl2{background:none}.sw .sl2 img{object-fit:contain;object-position:50% 100%}.sw .sl2 .dots,.sw .sl2 .cnt{display:none}.sw figcaption{margin-top:0;padding-top:8px;border-top:1px solid var(--rule)}
 @media (max-width:640px){.sw{grid-template-columns:1fr}}
+@media (hover:none){.sw .sl2 .sb{display:none}}
 .sgc{margin-top:10px}
 
 .reg{width:100%;border-collapse:collapse;font-size:14px}
