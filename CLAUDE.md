@@ -85,6 +85,7 @@ img/         pictures and short clips: Content (C) chats
   - 12 links to dorisquek.github.io and 3 personal Instagram links.
   - 14 credit lines labelled "Doris Quek".
   - The MapTiler key.
+- S1 · Tidy the files: split index.html into css/style.css, js/ (base, map, pages, app, stack-labels) and data/ (programmes, sites, studios/2509-ar + 2603-ar, projects one entry per line, instagram, map-outline, README with templates); rendered pages and styles checked identical to before at desktop and 390 px; not published. Left: Doris to decide on img/community (unused, untracked), img/colllab (33 card photos still in use; retire only by repointing cards to img/p/cl-*), vStudios (unused, js/pages.js) and the duplicate Reflections of New Villages (cl-new-villages, colllab 2025, full page; ig-200, community-projects 2026-01, card only). Branch content/2509. (2026-12-11)
 
 ### To-do: the chats, in order
 **Starting and ending a chat:**
