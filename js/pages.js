@@ -4,6 +4,8 @@ const slotLab=id=>id.startsWith("unit-")?"Unit "+id.slice(5).toUpperCase():"Desi
 const restates=p=>p.full.startsWith(p.lvl)&&p.full.endsWith(" "+p.name);
 const slots=i=>{const st=i.studios,ids=st.some(s=>s.id==="unit-a")?["sem-1","sem-2","sem-3","sem-4","unit-a","unit-b"]:Array.from({length:i.p.n},(_,k)=>"sem-"+(k+1));
  return ids.map(id=>st.find(s=>s.id===id)||{todo:1,lab:slotLab(id)}).concat(st.filter(s=>!ids.includes(s.id)))};
+/* an intake's studios as book covers, then its graduation show in black; used on the Studios page and on the intake page */
+const covers=i=>`<ul class="sts">${slots(i).map(s=>s.todo?`<li class="todo"><a href="#${i.id}"><b>${esc(s.lab)}</b><span>to add</span></a></li>`:`<li><a href="#${s.sid}"${s.sub?` title="${esc(s.title)} — ${esc(s.sub)}"`:""}><b>${esc(slotLab(s.id))}</b><span>${esc(s.title)}${s.sub?` <i>${esc(s.sub)}</i>`:""}</span></a></li>`).join("")}<li class="grad"><div><b>${esc(MON[i.m].slice(0,3))} ${i.y}</b><span>Graduation show <i>to come</i></span></div></li></ul>`;
 function vPicker(code,yr){
  view.innerHTML=$("#t-home").innerHTML;
  const all=Object.values(INT);
@@ -21,7 +23,7 @@ function vPicker(code,yr){
   $("#months").innerHTML=MON.slice(1).map((m,k)=>{const c=String(y%100)+String(k+1).padStart(2,"0");return codes.includes(c)?`<button class="mo" data-c="${c}" aria-pressed="${c===sel}" aria-label="${m} ${y}"><b>${m.slice(0,3)}</b><span>${c}</span></button>`:`<div class="mo"><i>${m.slice(0,3)}</i></div>`}).join("");
   const ii=all.filter(i=>i.code===sel);
   const n=ii.reduce((a,i)=>a+i.p.n,0),f=ii.reduce((a,i)=>a+i.studios.length,0);
-  $("#sem").innerHTML=`<div class="semh"><h2>${MON[+sel.slice(2)]} ${y}</h2><span class="lab">${ii.length} programme${ii.length>1?"s":""} · ${n} studios</span></div>`+ii.map(i=>`<div class="prog"><h3><a href="#${i.id}">${esc(i.p.lvl)} · ${esc(i.p.name)}</a>${restates(i.p)?"":`<small>${esc(i.p.full)}</small>`}</h3>${i.studios.length?`<ul class="sts">${slots(i).map(s=>s.todo?`<li class="todo"><a href="#${i.id}"><b>${esc(s.lab)}</b><span>to add</span></a></li>`:`<li><a href="#${s.sid}"${s.sub?` title="${esc(s.title)} — ${esc(s.sub)}"`:""}><b>${esc(slotLab(s.id))}</b><span>${esc(s.title)}${s.sub?` <i>${esc(s.sub)}</i>`:""}</span></a></li>`).join("")}<li class="grad"><div><b>${esc(MON[i.m].slice(0,3))} ${i.y}</b><span>Graduation show <i>to come</i></span></div></li></ul>`:`<p class="none lab">Studios to come</p>`}</div>`).join("")+pastHTML;
+  $("#sem").innerHTML=`<div class="semh"><h2>${MON[+sel.slice(2)]} ${y}</h2><span class="lab">${ii.length} programme${ii.length>1?"s":""} · ${n} studios</span></div>`+ii.map(i=>`<div class="prog"><h3><a href="#${i.id}">${esc(i.p.lvl)} · ${esc(i.p.name)}</a>${restates(i.p)?"":`<small>${esc(i.p.full)}</small>`}</h3>${i.studios.length?covers(i):`<p class="none lab">Studios to come</p>`}</div>`).join("")+pastHTML;
  };
  render();
  $("#years").addEventListener("click",e=>{const b=e.target.closest("[data-y]");if(!b)return;y=+b.dataset.y;sel=null;render()});
@@ -51,20 +53,19 @@ function vIntake(i,focus){
  const sibs=YEARS.flatMap(y=>intakesOf(y,P.id));
  let body="";
  if(st.length){
-  const max=Math.max(...st.map(s=>s.area));
-  body=`<nav aria-label="Studios"><div class="ladder">${st.map(s=>`<a class="rung" href="#${s.sid}"><span class="rn"><em>${s.id.startsWith("unit-")?s.id.slice(5).toUpperCase():s.id.replace("sem-","")}</em>${s.town&&s.town!=="—"?`<span class="town">${s.town}</span>`:""}</span><b>${esc(s.title||s.name)}</b>${s.area?(k=>{const r=(s.scale||"").match(/([\d,]+)\s*–\s*([\d,]+)/),f=s.id.startsWith("unit-")&&r?Math.sqrt(+r[1].replace(/,/g,"")/+r[2].replace(/,/g,"")):0;return `<span class="blk" style="width:${Math.max(8,Math.round(k*70))}%;height:${Math.max(5,Math.round(k*64))}px"${f?` title="Semester 5 inside Semester 6"`:""}>${f?`<i style="width:${Math.round(f*100)}%;height:${Math.round(f*100)}%"></i>`:""}</span>`})(Math.sqrt(s.area/max)):""}</a>`).join("")}</div></nav>
+  body=`<nav aria-label="Studios" class="icov">${covers(i)}</nav>
   <div class="sibs"><span class="lab">Show</span>${[["all","All studios"],["1","Year 1"],["2","Year 2"],["3",st.some(s=>s.id==="unit-a")?"Year 3 units":"Year 3"]].map(([k,t])=>`<button class="f" data-y="${k}" aria-pressed="${k==="all"}">${t}</button>`).join("")}</div>
   <div id="studioList">${st.map(s=>`
   <section class="s g" id="${s.sid}" data-y="${s.y}">
-   <div class="sl"><p class="no">${esc(s.no)}${s.y===3?" · "+esc(s.name):""}</p><h2>${esc(s.title||s.name)}</h2>${s.sub?`<p class="tsub">${esc(s.sub)}</p>`:""}<p class="code lab">${esc(s.code)}${s.y<3?" · "+esc(s.name):""}</p>
-    <dl>${s.lead?`<dt>Led by</dt><dd>${s.leadTbc?`<span class="tbc" title="To confirm">${esc(s.lead)}</span>`:esc(s.lead)}</dd>`:""}<dt>Site</dt><dd>${esc(s.site||"")}</dd>${s.trips.length?`<dt>Field trips</dt><dd><ul class="trips">${s.trips.map(t=>`<li>${esc(t.t)}</li>`).join("")}</ul></dd>`:""}${s.partners?`<dt>Partners</dt><dd>${esc(s.partners)}</dd>`:""}</dl></div>
+   <div class="sl"><p class="no">${esc(slotLab(s.id))}${s.id.startsWith("unit-")?" · "+esc(s.name):""}</p><h2>${esc(s.title||s.name)}</h2>${s.sub?`<p class="tsub">${esc(s.sub)}</p>`:""}<p class="code lab">${esc(s.code)} · ${esc(s.no.replace(/ · Unit [A-Z]$/,""))}</p>
+    <dl><dt>Led by</dt><dd>${!s.lead?`<span class="tbc" title="To confirm">to confirm</span>`:s.leadTbc?`<span class="tbc" title="To confirm">${esc(s.lead)}</span>`:esc(s.lead)}</dd><dt>Site</dt><dd>${esc(s.site||"")}</dd>${s.trips.length?`<dt>Field trips</dt><dd><ul class="trips">${s.trips.map(t=>`<li>${esc(t.t)}</li>`).join("")}</ul></dd>`:""}${s.partners?`<dt>Partners</dt><dd>${esc(s.partners)}</dd>`:""}</dl></div>
    <div class="c"><p class="theme">${esc(s.theme)}</p><h3 class="exh lab">Studio exploration</h3>${s.ex.map(x=>`<p class="ex">${esc(x)}</p>`).join("")}${IGS[s.id]&&i.code==="2603"&&i.p.id==="ar"?`<div class="sg">${IGS[s.id].map(g=>slider(g.imgs,g.url,g.video)).join("")}</div>`:""}
 </div>
   </section>`).join("")}</div>`;
  }else{
-  body=`<p class="empty">Nothing filed yet for this intake. Each studio's theme, exploration, projects and sites go here once its briefs are in.</p>${Array.from({length:P.n},(_,k)=>`<div class="slot" id="${i.id}-studio-${k+1}"><b>Design Studio ${k+1}</b><p>Theme and studio exploration to add · studio leaders · sites</p></div>`).join("")}`;
+  body=`<p class="none lab icov">Studios to come</p>`;
  }
- view.innerHTML=head([["Home","#home"],["Studios","#studios"],[String(i.y),"#studios"],[`${P.lvl} · ${P.name}`,"#studios"],[`${label(i)} · ${i.code}`,"#"+i.id]],`${esc(P.full)}, ${label(i)}`,`${st.length&&st.length<P.n?`${st.length} design studio${st.length>1?"s":""} so far, from this semester's briefs.${st.some(s=>s.id==="unit-a")&&!st.some(s=>s.id==="unit-b")?" Unit B of Semesters 5 and 6 is still to be added.":""}`:`${P.n} design studios. ${st.some(s=>s.id==="unit-a")?"Semesters 5 and 6 share two vertical units.":""}`} Other intakes: ${sibs.map(x=>x.id===i.id?`<b>${x.code}</b>`:`<a href="#${x.id}">${x.code}</a>`).join(" · ")}`)+`<div class="wrap">${body}</div>`;
+ view.innerHTML=head([["Home","#home"],["Studios","#studios"],[label(i),"#"+i.code]],`${esc(P.full)}, ${label(i)}`,`${st.length&&st.length<P.n?`${st.length} design studio${st.length>1?"s":""} so far, from this semester's briefs.${st.some(s=>s.id==="unit-a")&&!st.some(s=>s.id==="unit-b")?" Unit B of Semesters 5 and 6 is still to be added.":""}`:`${P.n} design studios. ${st.some(s=>s.id==="unit-a")?"Semesters 5 and 6 share two vertical units.":""}`} Other intakes: ${sibs.map(x=>x.id===i.id?`<b>${label(x)}</b>`:`<a href="#${x.id}">${label(x)}</a>`).join(" · ")}`)+`<div class="wrap">${body}</div>`;
  wireSliders(view);
  const bar=view.querySelector(".sibs");
  if(bar)bar.addEventListener("click",e=>{const b=e.target.closest("button[data-y]");if(!b)return;bar.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));view.querySelectorAll("section.s").forEach(sec=>sec.hidden=!(b.dataset.y==="all"||sec.dataset.y===b.dataset.y))});

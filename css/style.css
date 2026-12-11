@@ -148,6 +148,7 @@ button.mo[aria-pressed=true]{background:var(--ink);color:var(--bg)}button.mo[ari
  .sts>li:hover span i,.sts>li:focus-within span i{display:block}
 }
 @media(min-width:901px) and (prefers-reduced-motion:reduce){.sts>li{transition:none}}
+.icov{display:block;margin-top:clamp(8px,2vw,24px)}.none.icov{padding-bottom:clamp(80px,12vw,180px)}
 .prog .none{color:var(--mute);opacity:.7;align-self:center;margin:0}
 /* semester row: only the months that have an intake (Doris, S7) */
 .months{display:flex}
