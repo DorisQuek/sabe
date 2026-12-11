@@ -62,7 +62,6 @@ function vIntake(i,focus){
  let body="";
  if(st.length){
   body=`<nav aria-label="Studios" class="icov">${covers(i)}</nav>
-  <div class="sibs"><span class="lab">Show</span>${[["all","All studios"],["1","Year 1"],["2","Year 2"],["3",st.some(s=>s.id==="unit-a")?"Year 3 units":"Year 3"]].map(([k,t])=>`<button class="f" data-y="${k}" aria-pressed="${k==="all"}">${t}</button>`).join("")}</div>
   <div id="studioList">${st.map(s=>`
   <section class="s g" id="${s.sid}" data-y="${s.y}">
    <div class="sl"><p class="no">${esc(slotLab(s.id))}${s.id.startsWith("unit-")?" · "+esc(s.name):""}</p><h2>${esc(s.title||s.name)}</h2>${s.sub?`<p class="tsub">${esc(s.sub)}</p>`:""}<p class="code lab">${esc(s.code)} · ${esc(s.no.replace(/ · Unit [A-Z]$/,""))}</p>
@@ -75,8 +74,6 @@ function vIntake(i,focus){
  }
  view.innerHTML=head([["Home","#home"],["Studios","#studios"],[label(i),"#"+i.code]],`${esc(P.full)}, ${label(i)}`,`${st.length&&st.length<P.n?`${st.length} design studio${st.length>1?"s":""} so far, from this semester's briefs.${st.some(s=>s.id==="unit-a")&&!st.some(s=>s.id==="unit-b")?" Unit B of Semesters 5 and 6 is still to be added.":""}`:`${P.n} design studios. ${st.some(s=>s.id==="unit-a")?"Semesters 5 and 6 share two vertical units.":""}`} Other intakes: ${sibs.map(x=>x.id===i.id?`<b>${label(x)}</b>`:`<a href="#${x.id}">${label(x)}</a>`).join(" · ")}`)+`<div class="wrap">${body}</div>`;
  wireSliders(view);
- const bar=view.querySelector(".sibs");
- if(bar)bar.addEventListener("click",e=>{const b=e.target.closest("button[data-y]");if(!b)return;bar.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));view.querySelectorAll("section.s").forEach(sec=>sec.hidden=!(b.dataset.y==="all"||sec.dataset.y===b.dataset.y))});
 }
 const slider=(imgs,url,video,ratio,mp4)=>{if(!imgs||!imgs.length)return "";const many=imgs.length>1;return `<div class="sl2" style="--r:${ratio||"4/5"}"><div class="track" tabindex="0">${imgs.map((src,k)=>`<div class="sld">${!k&&mp4?`<video src="${esc(mp4)}" poster="${esc(src)}" muted loop playsinline autoplay preload="metadata" aria-label="Video"></video>`:`<img src="${esc(src)}" alt="" loading="lazy">`}</div>`).join("")}</div>${many?`<button class="sb prev" aria-label="Previous">‹</button><button class="sb next" aria-label="Next">›</button><div class="dots">${imgs.map((_,k)=>`<i class="${k?"":"on"}"></i>`).join("")}</div><span class="cnt">1 / ${imgs.length}</span>`:""}</div>`};
 const wireSliders=root=>root.querySelectorAll(".sl2").forEach(w=>{const t=w.querySelector(".track"),n=t.children.length;if(n<2)return;const go=d=>{const k=Math.round(t.scrollLeft/t.clientWidth);t.scrollTo({left:Math.max(0,Math.min(n-1,k+d))*t.clientWidth,behavior:"smooth"})};
