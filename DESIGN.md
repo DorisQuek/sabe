@@ -1,6 +1,6 @@
 # SABE website: design
 
-The site is calm and restrained (内敛), using the AA School front page as its reference. The idea is an archive cabinet: drawers open by year, then programme, intake and studio. There is no top bar and the content runs to the edges. Every style lives in the `<style>` blocks of `index.html`, which is the shared stylesheet. Every page is drawn by the shared templates listed below, so one change applies everywhere.
+The site is calm and restrained (内敛), using the AA School front page as its reference. The idea is an archive cabinet: drawers open by year, then programme, intake and studio. There is no top bar and the content runs to the edges. Every style lives in the `<style>` blocks of `index.html`, which is the shared stylesheet. After S1 it moves to `css/style.css`. Every page is drawn by the shared templates listed below, so one change applies everywhere.
 
 ## Type
 - **Geist** (300/400/500/600) for text and titles, and **Geist Mono** (400/500) for labels, codes and dates. Both load from Google Fonts.
