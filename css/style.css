@@ -199,12 +199,12 @@ body.home #foot{display:none}
 .mapv .maplibregl-ctrl-attrib a{color:#6b6a65}
 .mapv .maplibregl-ctrl-attrib-button{filter:invert(.7)}
 /* close-up: a short caption beside the site, and a boundary line around it that opens the studio */
-.gtabs{position:absolute;left:var(--m);bottom:22px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:60%}
-.gtabs button{display:flex;align-items:center;gap:7px;padding:7px 14px;border:1px solid #3a3a37;border-radius:999px;background:rgba(18,18,18,.8);color:#a9a8a2;font:400 12px/1 "Geist Mono",ui-monospace,monospace;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.gtabs{position:absolute;left:var(--m);bottom:22px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;max-width:60%}
+.gtabs button{display:flex;align-items:center;gap:7px;padding:6px 0 5px;border:0;border-bottom:1px solid transparent;border-radius:0;background:transparent;color:#6b6a65;font:400 12px/1 "Geist Mono",ui-monospace,monospace;cursor:pointer;transition:color .2s,border-color .2s}
 .gtabs button em{font-style:normal;font-size:15px;line-height:0}
-.gtabs button:hover{color:#f2f2ee;border-color:#6b6a65}
-.gtabs button[aria-pressed=true]{color:#121212;background:#e9e8e3;border-color:#e9e8e3}
-.glmap.lc .gcl{display:none}
+.gtabs button:hover{color:#c9c8c2}
+.gtabs button[aria-pressed=true]{color:#e9e8e3;border-bottom-color:#e9e8e3}
+.glmap.lc .gcl,.glmap.zin .gcl{display:none}
 .gcl{position:absolute;inset:0;pointer-events:none;z-index:3}
 .gclab{position:absolute;pointer-events:auto;padding:2px 4px;border:0;background:transparent;color:#a9a8a2;font:400 11px/14px "Geist Mono",ui-monospace,monospace;letter-spacing:.02em;cursor:pointer;white-space:nowrap}
 .gclab:hover,.gclab.on,.gclab:focus-visible{color:#fff}
@@ -214,9 +214,10 @@ body.home #foot{display:none}
 .glmap.lc .garr{opacity:0!important}
 .gd,.gx,.garr{transition:opacity .3s}
 #tip .tgo{display:block;font-style:normal;margin-top:6px;font-size:12px;opacity:.8}
-.gx{width:22px;height:22px;padding:0;margin:0;border:0;background:transparent;cursor:pointer;color:#e9e8e3;font:300 16px/22px Geist,sans-serif}
+.gx{width:22px;height:22px;padding:0;margin:0;border:0;background:transparent;cursor:pointer;color:#7a7973;font:300 16px/22px Geist,sans-serif}
+.gx:hover,.gx:focus-visible{color:#e9e8e3} /* projects sit back so the studio dots lead */
 .gx::before{content:"×"}
-.gx.go::before{content:"";display:block;width:8px;height:8px;margin:6px;border:1.3px solid #e9e8e3;border-radius:50%;box-sizing:border-box}
+.gx.go::before{content:"";display:block;width:8px;height:8px;margin:6px;border:1.3px solid currentColor;border-radius:50%;box-sizing:border-box}
 .garr{width:0;height:0;pointer-events:none}
 .glh{position:absolute;z-index:6;pointer-events:none;transform:translate(12px,-130%);padding:3px 8px;border-radius:3px;background:#e9e8e3;color:#121212;font:500 11px/1.4 "Geist Mono",ui-monospace,monospace;white-space:nowrap;opacity:0;transition:opacity .15s}
 .glh.on{opacity:1}
@@ -226,7 +227,7 @@ body.home #foot{display:none}
 .garr span{opacity:0;transition:opacity .25s}.garr.on span{opacity:1}
 .garr span{position:absolute;font:400 11px/1 "Geist Mono",ui-monospace,monospace;color:#c9c8c2;white-space:nowrap;letter-spacing:.02em}
 
-@media(max-width:700px){.gtabs{left:16px;bottom:18px}}
+@media(max-width:700px){.gtabs{left:16px;bottom:18px;gap:4px 18px}}
 .gcap{width:min(300px,70vw);color:#e9e8e3;font:400 13px/1.5 Geist,"Helvetica Neue",Arial,sans-serif;pointer-events:auto;cursor:default;animation:gcap .45s ease}
 @keyframes gcap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .gcap b{display:block;font-weight:500;font-size:13px}

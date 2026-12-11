@@ -25,7 +25,9 @@ The site is calm and restrained (内敛), using the AA School front page as its 
 - **Header:** `.logo` (the s·a·b·e `MARK` and the school name) top left and `.tnav` top right, both floating (`position:absolute`), with no bar.
   - Hovering a menu item opens a dropdown (`.tdd`/`.tsub`) with no box. On touch screens, the first tap opens it.
   - The footer `#foot` holds the links and the school address.
-- **Home `vMap`:** a full-screen map with the tabs Studios / Projects / Collaboration as pill buttons bottom left, and zoom controls bottom right.
+- **Home `vMap`:** a full-screen map with the tabs Studios / Projects / Collaboration bottom left, and zoom controls bottom right.
+  - The tabs are plain grey Geist Mono text: a tab that is on turns light, with a thin underline. Studios and Projects start on, Collaboration starts off.
+  - Coming back to the home page from any page, and "← Back" in a close-up, return to the opening view for that screen size.
 - **Studios `vPicker`:** buttons for the year, a row of only the intake months (Jan, Mar, May, Sep), then the programmes and their studios as `.sts` lists.
   - Intakes start at September 2025 (`FIRST` in `js/base.js`); earlier semesters ran in January and July and wait for S2.
   - Each studio is a book cover: label on top (Design Studio 1 … Unit A), title at the foot. On desktop the covers sit in one row and the hovered one widens to show its one-line description; on phones two per row, description shown.
@@ -44,12 +46,12 @@ The site is calm and restrained (内敛), using the AA School front page as its 
 ## Map style (MapLibre GL 4.7.1 + MapTiler vector tiles)
 - Sea `#121212`. Land is `#1b1b1a` for Malaysia and `#151514` for other countries. Coast lines are `#4a4a46` for Malaysia and `#262624` for others. Rivers and lakes from zoom 9 are `#121212`.
 - Roads from zoom 9 are thin warm grey. Buildings from zoom 14 are `#e9e8e3` at 5% fill.
-- **Studio site:** a small round dot `.gd`. A **project** is an × `.gx`, and books and press are marked `.gx.go`.
+- **Studio site:** a small round dot `.gd`, light. A **project** is an × `.gx`, and books and press are marked `.gx.go`; both are a dimmer grey (`#7a7973`) and turn light on hover, so the studio dots lead.
   - Labels are Geist Mono. The tooltip `#tip` shows the title, the place and the year.
 - **Site close-up:**
   - A dashed 120 m circle `bnd`, `#e9e8e3` at 55%, which opens the studio on click.
   - Building outlines `outl`, a 1.2 px line, shown from zoom 14.
-- **Collaboration:** dotted lines to partner cities. Hovering shows the partner's country `.glh`.
+- **Collaboration:** dotted lines to partner cities, with the city names at the edge of the map. They show only when the Collaboration tab is on, and the city names hide from zoom 9 (never in a close-up). Hovering a line shows the partner's country `.glh`.
 - **Motion:** smooth fly-ins of 1.6–1.8 s, a "dive" fade into a studio, and no motion when reduced motion is on.
 
 ## Images
