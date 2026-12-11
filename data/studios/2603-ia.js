@@ -9,7 +9,9 @@ const S=[
  ex:["Each student observes a real person performing a daily ritual, such as a family member, a housemate or a café worker, and records its sequence, pauses and measurements. They then build a 1:1 micro-architectural fragment that the body leans on, sits in, steps onto or passes through, and that changes how the ritual is performed in measurable ways.",
      "In groups, the calibrated rituals meet in one shared 1.5 × 1.5 m station. Postures intersect and calibrations compete, so the group finds one ordering principle and a shared datum, and builds the station at 1:1 in timber with clear joints.",
      "The persona then withdraws, and the measured heights, reaches and clearances become spatial facts. Groups design a 50–75 sqm inhabitable timber structure for three to four ritual zones on the campus path between Block A and Block B, its grassy slope and the covered corridor, for the anonymous passer-by."],
- work:[{who:"Lwee Sio Yin",imgs:["img/p/2603-ia-sem-1/lwee-sio-yin/01.jpg","img/p/2603-ia-sem-1/lwee-sio-yin/02.jpg","img/p/2603-ia-sem-1/lwee-sio-yin/03.jpg","img/p/2603-ia-sem-1/lwee-sio-yin/04.jpg","img/p/2603-ia-sem-1/lwee-sio-yin/05.jpg"]}],
+ work:[
+  {who:"Lwee Sio Yin",imgs:["img/p/2603-ia-sem-1/lwee-sio-yin/01.jpg","img/p/2603-ia-sem-1/lwee-sio-yin/02.jpg","img/p/2603-ia-sem-1/lwee-sio-yin/03.jpg","img/p/2603-ia-sem-1/lwee-sio-yin/04.jpg","img/p/2603-ia-sem-1/lwee-sio-yin/05.jpg"]},
+  {who:"Aminath Aileen Amir",imgs:["img/p/2603-ia-sem-1/aminath-aileen-amir/01.jpg","img/p/2603-ia-sem-1/aminath-aileen-amir/02.jpg","img/p/2603-ia-sem-1/aminath-aileen-amir/03.jpg","img/p/2603-ia-sem-1/aminath-aileen-amir/04.jpg","img/p/2603-ia-sem-1/aminath-aileen-amir/05.jpg"]}],
  p:[{w:20,t:"Operated Spatial Fragment",site:[]},{w:30,t:"Collective Station",site:[]},{w:50,t:"Inhabitable Threshold",site:["ucsi-bridge"]}]},
 {id:"sem-2",y:1,no:"Semester 2",name:"Design Studio 2",code:"BEI1055",lead:"Lim Ker Chwing and Doris Quek",town:"KL",sites:["minang-shophouse"],pins:["minang-shophouse"],
  title:"Living Systems",sub:"interiors as systems shaped by everyday use",site:"Shophouse at Pinggiran Minang 1, Taman Minang, Cheras",
@@ -19,6 +21,10 @@ const S=[
  ex:["Each student studies two shelving or carpentry systems at 1:1, one from IKEA and one from another retailer, for their components, modules, joints and adjustability, and for how people reach, load, adjust and overflow them. In groups, students measure a shophouse and build a site model of its structural frame, bay rhythm, circulation and service zones.",
      "On a field trip to Ipoh, students observe real people and ways of living, and build a fictional user from those observations: routines, habits and relationships with objects, people and order. Behaviour becomes system rules, what stays fixed, what can change, what is shown or hidden, and then a behaviour-specific kit-of-parts.",
      "The system grows into an artist's live–work studio within the same footprint of the shophouse. Working, resting, daily living and hobbies overlap in one refined system, while selective interventions open non-structural walls and connect the courtyard to the levels above for light and air."],
+ work:[
+  {who:"Jamelia Liew Shin Yee",imgs:["img/p/2603-ia-sem-2/jamelia-liew-shin-yee/01.jpg","img/p/2603-ia-sem-2/jamelia-liew-shin-yee/02.jpg","img/p/2603-ia-sem-2/jamelia-liew-shin-yee/03.jpg","img/p/2603-ia-sem-2/jamelia-liew-shin-yee/04.jpg","img/p/2603-ia-sem-2/jamelia-liew-shin-yee/05.jpg","img/p/2603-ia-sem-2/jamelia-liew-shin-yee/06.jpg"]},
+  {who:"Munzira Mamedova",imgs:["img/p/2603-ia-sem-2/munzira-mamedova/01.jpg","img/p/2603-ia-sem-2/munzira-mamedova/02.jpg","img/p/2603-ia-sem-2/munzira-mamedova/03.jpg","img/p/2603-ia-sem-2/munzira-mamedova/04.jpg","img/p/2603-ia-sem-2/munzira-mamedova/05.jpg","img/p/2603-ia-sem-2/munzira-mamedova/06.jpg"]},
+  {who:"Ng Hui Qi",imgs:["img/p/2603-ia-sem-2/ng-hui-qi/01.jpg","img/p/2603-ia-sem-2/ng-hui-qi/02.jpg","img/p/2603-ia-sem-2/ng-hui-qi/03.jpg","img/p/2603-ia-sem-2/ng-hui-qi/04.jpg","img/p/2603-ia-sem-2/ng-hui-qi/05.jpg","img/p/2603-ia-sem-2/ng-hui-qi/06.jpg"]}],
  p:[{w:20,t:"Understanding Systems",site:["minang-shophouse"]},{w:30,t:"Shaping Systems",site:[]},{w:40,t:"Living Systems: Artist Live–Work Studio",site:["minang-shophouse"]}]},
 {id:"sem-3",y:2,no:"Semester 3",name:"Design Studio 3",code:"BEI2017",lead:"Baizura Bidin",town:"KL",scale:"3 m kiosk → container annexe",sites:["ucsi-block-c"],pins:["ucsi-block-c"],
  title:"Student Commons",sub:"from a pop-out kiosk to a place on campus",site:"Block C Annexe (Container Building), UCSI University, Kuala Lumpur",
@@ -28,6 +34,10 @@ const S=[
  ex:["Each student designs a pop-out educational kiosk that presents SABE-UCSI at an exhibition, within 3 × 3 × 3 m and with no more than three materials. The kiosk explores light structure joinery and mechanisms, such as joints that flip, pull, slot or roll, as a modular system that can be assembled and adapted.",
      "In groups, students study the Block C Annexe, a container building on campus, and its surroundings up to the campus boundary, with building drawings and a model of the existing structure. Each student then builds an ideation board of case studies on natural light and thermal comfort.",
      "The final project converts the container annexe into an education and student community place, with its own programme, supporting activity areas and an outdoor canopy at the entrance. Students work through ergonomics, materials, light and thermal comfort, from schematic design to detail."],
+ work:[
+  {who:"Yap Ming Ming",imgs:["img/p/2603-ia-sem-3/yap-ming-ming/01.jpg","img/p/2603-ia-sem-3/yap-ming-ming/02.jpg","img/p/2603-ia-sem-3/yap-ming-ming/03.jpg","img/p/2603-ia-sem-3/yap-ming-ming/04.jpg","img/p/2603-ia-sem-3/yap-ming-ming/05.jpg","img/p/2603-ia-sem-3/yap-ming-ming/06.jpg"]},
+  {who:"Chong Ji Xien",imgs:["img/p/2603-ia-sem-3/chong-ji-xien/01.jpg","img/p/2603-ia-sem-3/chong-ji-xien/02.jpg","img/p/2603-ia-sem-3/chong-ji-xien/03.jpg","img/p/2603-ia-sem-3/chong-ji-xien/04.jpg","img/p/2603-ia-sem-3/chong-ji-xien/05.jpg","img/p/2603-ia-sem-3/chong-ji-xien/06.jpg"]},
+  {who:"Ibrahim Arshal",imgs:["img/p/2603-ia-sem-3/ibrahim-arshal/01.jpg","img/p/2603-ia-sem-3/ibrahim-arshal/02.jpg","img/p/2603-ia-sem-3/ibrahim-arshal/03.jpg","img/p/2603-ia-sem-3/ibrahim-arshal/04.jpg","img/p/2603-ia-sem-3/ibrahim-arshal/05.jpg","img/p/2603-ia-sem-3/ibrahim-arshal/06.jpg"]}],
  p:[{w:20,t:"Pop-out Edu-Kiosk",site:[]},{w:30,t:"Place Attachment",site:["ucsi-block-c"]},{w:40,t:"Student Commons",site:["ucsi-block-c"]}]},
 {id:"sem-4",y:2,no:"Semester 4",name:"Design Studio 4",code:"BEI2067",lead:"Dr Leon W. and Dr Emma K.",leadTbc:1,town:"KL",sites:["trx-exchange"],pins:["trx-exchange"],
  title:"The Hybrid Museum-store",sub:"signs, surfaces and spectacle in retail space",site:"MUJI, The Exchange TRX, Kuala Lumpur",
@@ -37,6 +47,10 @@ const S=[
  ex:["In groups, students analyse retail façades as instruments of attraction: their graphics, surfaces, lighting and spatial layering. Together with Semester 5, they measure the double-storey MUJI store at TRX and map the mall's zoning, circulation, services and fire escape.",
      "Before programme or materials, students work with figure and ground. Through point, line and surface they compose abstract plans of solid and void, light and shadow, near and far, and turn them into three-dimensional spatial constructs.",
      "The final project reimagines the MUJI store as a hybrid museum-store, where exhibition, commerce and spectacle meet. Tessellated patterns become spatial and tectonic systems, shaping thresholds, circulation, light and atmosphere within the store."],
+ work:[
+  {who:"Low Kai Heang",imgs:["img/p/2603-ia-sem-4/low-kai-heang/01.jpg","img/p/2603-ia-sem-4/low-kai-heang/02.jpg","img/p/2603-ia-sem-4/low-kai-heang/03.jpg","img/p/2603-ia-sem-4/low-kai-heang/04.jpg","img/p/2603-ia-sem-4/low-kai-heang/05.jpg","img/p/2603-ia-sem-4/low-kai-heang/06.jpg"]},
+  {who:"Matthew Tannos",imgs:["img/p/2603-ia-sem-4/matthew-tannos/01.jpg","img/p/2603-ia-sem-4/matthew-tannos/02.jpg","img/p/2603-ia-sem-4/matthew-tannos/03.jpg","img/p/2603-ia-sem-4/matthew-tannos/04.jpg","img/p/2603-ia-sem-4/matthew-tannos/05.jpg","img/p/2603-ia-sem-4/matthew-tannos/06.jpg"]},
+  {who:"Vanessen Thumadoo",imgs:["img/p/2603-ia-sem-4/vanessen-thumadoo/01.jpg","img/p/2603-ia-sem-4/vanessen-thumadoo/02.jpg","img/p/2603-ia-sem-4/vanessen-thumadoo/03.jpg","img/p/2603-ia-sem-4/vanessen-thumadoo/04.jpg","img/p/2603-ia-sem-4/vanessen-thumadoo/05.jpg"]}],
  p:[{w:20,t:"Signs, Surfaces, Seduction: Retail Façade Analysis",site:["trx-exchange"]},{w:30,t:"Beyond Function Panic: Figure–Ground",site:[]},{w:50,t:"The Hybrid Museum-store",site:["trx-exchange"]}]},
 {id:"sem-5",y:3,no:"Semester 5",name:"Design Studio 5",label:"Design Studio 5",code:"BEI3017",lead:"John Doe",leadTbc:1,town:"KL",sites:["trx-exchange"],pins:["trx-exchange"],
  title:"Flagship Store",sub:"a local brand's home at The Exchange TRX",site:"The Exchange TRX, Kuala Lumpur",
@@ -46,6 +60,10 @@ const S=[
  ex:["In groups, students analyse The Exchange TRX and its precinct, from neighbourhood, transport and pedestrian movement to sun path, wind, rainfall and accessibility, with a site model and a short site video.",
      "Each student chooses a local fashion, lifestyle, beauty or wellness brand, studies its story, products and customers, and develops a programme and schematic design.",
      "The final project is a flagship store or a beauty and wellness hub for that brand at The Exchange TRX, developed through study models, sustainable design strategies, mood and material boards, layouts and detail design."],
+ work:[
+  {who:"Goo Shu Han",imgs:["img/p/2603-ia-sem-5/goo-shu-han/01.jpg","img/p/2603-ia-sem-5/goo-shu-han/02.jpg","img/p/2603-ia-sem-5/goo-shu-han/03.jpg","img/p/2603-ia-sem-5/goo-shu-han/04.jpg","img/p/2603-ia-sem-5/goo-shu-han/05.jpg","img/p/2603-ia-sem-5/goo-shu-han/06.jpg"]},
+  {who:"Chiam Zhi Yi",imgs:["img/p/2603-ia-sem-5/chiam-zhi-yi/01.jpg","img/p/2603-ia-sem-5/chiam-zhi-yi/02.jpg","img/p/2603-ia-sem-5/chiam-zhi-yi/03.jpg","img/p/2603-ia-sem-5/chiam-zhi-yi/04.jpg","img/p/2603-ia-sem-5/chiam-zhi-yi/05.jpg","img/p/2603-ia-sem-5/chiam-zhi-yi/06.jpg"]},
+  {who:"Elakeya Jahendran",imgs:["img/p/2603-ia-sem-5/elakeya-jahendran/01.jpg","img/p/2603-ia-sem-5/elakeya-jahendran/02.jpg","img/p/2603-ia-sem-5/elakeya-jahendran/03.jpg","img/p/2603-ia-sem-5/elakeya-jahendran/04.jpg","img/p/2603-ia-sem-5/elakeya-jahendran/05.jpg","img/p/2603-ia-sem-5/elakeya-jahendran/06.jpg"]}],
  p:[{w:20,t:"Site Analysis and Building Study",site:["trx-exchange"]},{w:30,t:"Programming and Schematic",site:[]},{w:40,t:"Flagship Store / Beauty and Wellness Hub",site:["trx-exchange"]}]},
 {id:"sem-6",y:3,no:"Semester 6",name:"Design Studio 6",label:"Design Studio 6",code:"AB618 / BEI4018",lead:"Raja Liz",town:"KL",area:1000,scale:"800–1,000 m²",sites:["ampang"],pins:["ampang"],
  title:"Ampang",sub:"an interior project from the issues of a place",site:"Buildings chosen by students in Ampang, Selangor",
@@ -55,6 +73,9 @@ const S=[
  ex:["In groups of up to five, students survey Ampang, from Kosas to Bandar Baru Ampang and Ampang Jaya, and propose buildings of about 800–1,000 m², with their context and issues. Each student puts forward at least two project proposals, and the coordinators confirm one.",
      "Each student then writes the project brief, studies precedents and the client, and sets out a design framework through the A.E.I.O.U. method (activity, environment, interaction, objective, user) and a 3D collage.",
      "The design moves from schematic strategies, programme, zoning and space planning, to detail design: furniture, materials, light and ventilation, refined from the user's point of view."],
+ work:[
+  {who:"Lee Yong Jia",imgs:["img/p/2603-ia-sem-6/lee-yong-jia/01.jpg","img/p/2603-ia-sem-6/lee-yong-jia/02.jpg","img/p/2603-ia-sem-6/lee-yong-jia/03.jpg","img/p/2603-ia-sem-6/lee-yong-jia/04.jpg"]},
+  {who:"Faiha Moosa",whoTbc:1,imgs:["img/p/2603-ia-sem-6/faiha-moosa/01.jpg","img/p/2603-ia-sem-6/faiha-moosa/02.jpg","img/p/2603-ia-sem-6/faiha-moosa/03.jpg","img/p/2603-ia-sem-6/faiha-moosa/04.jpg","img/p/2603-ia-sem-6/faiha-moosa/05.jpg"]}],
  p:[{w:15,t:"Proposal, Site and Intention",site:["ampang"]},{w:15,t:"Design Strategies",site:[]},{w:15,t:"Design Detail",site:[]}]}
 ];
 CONTENT["2603-ia"]=S;
