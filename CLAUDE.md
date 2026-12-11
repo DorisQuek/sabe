@@ -4,7 +4,9 @@ Repo: `/Users/dorisquek/Documents/GitHub/sabe`. Working branch `content/2509`. T
 
 ## Rules
 - Never delete files. Never force-push. New file names start with YYMMDD.
-- Commit on a branch freely. Push to `main` (publish) only when Doris says "publish".
+- Commit on a branch freely. Push to `main` (publish) only when Doris says "publish", and only through a P chat.
+- Doris makes every final decision. When a choice comes up, stop and ask her, and record her answer under Decisions.
+- Before closing, every chat adds one line to Status: what it did, what branch it is on, and what is left.
 - Ask before using any new photo or text on the site. Ask before downloading anything.
 - On every publish, bump `window.BUILD` in `index.html` and `version.json` (format `YYYY-MM-DD` plus a letter). Commit message: `Site update: <what> (<YYYY-MM-DD>)`.
 - The code holds no personal links, account names or local paths. The repo is moving to a SABE organisation.
@@ -130,4 +132,10 @@ Each chat does one job. Open them in this order. The words in quotes are what to
 - **D2 · Even pages:** the same text sizes and spacing on every inner page.
 - **D3 · Phone check:** every page tidy at phone width.
 
-**Order at a glance:** S1 → content chats (C1–C5, C7, C8, in any order) → S2 → C6 → S3 → S4 → D1–D3 → S5 → S6.
+**P · Publish (a chat, not a folder; open it whenever a batch is ready)**
+- It joins any separate draft branches into `content/2509` and runs the site check (every page, missing photos, phone layout, script errors).
+- It shows Doris what will go live and waits for her "yes".
+- Then it bumps the build stamp, pushes to `main`, checks the live site and updates Status.
+- Type: "P: check the draft and publish everything that's finished."
+
+**Order at a glance:** S1 → (P whenever a batch is ready) → content chats (C1–C5, C7, C8, in any order) → S2 → C6 → S3 → S4 → D1–D3 → S5 → S6.
