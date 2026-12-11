@@ -53,13 +53,13 @@ function vIntake(i,focus){
   <section class="s g" id="${s.sid}" data-y="${s.y}">
    <div class="sl"><p class="no">${esc(s.no)}${s.y===3?" · "+esc(s.name):""}</p><h2>${esc(s.title||s.name)}</h2>${s.sub?`<p class="tsub">${esc(s.sub)}</p>`:""}<p class="code lab">${esc(s.code)}${s.y<3?" · "+esc(s.name):""}</p>
     <dl>${s.lead?`<dt>Led by</dt><dd>${esc(s.lead)}</dd>`:""}<dt>Site</dt><dd>${esc(s.site||"")}</dd>${s.trips.length?`<dt>Field trips</dt><dd><ul class="trips">${s.trips.map(t=>`<li>${esc(t.t)}</li>`).join("")}</ul></dd>`:""}${s.partners?`<dt>Partners</dt><dd>${esc(s.partners)}</dd>`:""}</dl></div>
-   <div class="c"><p class="theme">${esc(s.theme)}</p><h3 class="exh lab">Studio exploration</h3>${s.ex.map(x=>`<p class="ex">${esc(x)}</p>`).join("")}${IGS[s.id]&&i.code==="2603"?`<div class="sg">${IGS[s.id].map(g=>slider(g.imgs,g.url,g.video)).join("")}</div>`:""}
+   <div class="c"><p class="theme">${esc(s.theme)}</p><h3 class="exh lab">Studio exploration</h3>${s.ex.map(x=>`<p class="ex">${esc(x)}</p>`).join("")}${IGS[s.id]&&i.code==="2603"&&i.p.id==="ar"?`<div class="sg">${IGS[s.id].map(g=>slider(g.imgs,g.url,g.video)).join("")}</div>`:""}
 </div>
   </section>`).join("")}</div>`;
  }else{
   body=`<p class="empty">Nothing filed yet for this intake. Each studio's theme, exploration, projects and sites go here once its briefs are in.</p>${Array.from({length:P.n},(_,k)=>`<div class="slot" id="${i.id}-studio-${k+1}"><b>Design Studio ${k+1}</b><p>Theme and studio exploration to add · studio leaders · sites</p></div>`).join("")}`;
  }
- view.innerHTML=head([["Home","#home"],["Studios","#studios"],[String(i.y),"#studios"],[`${P.lvl} · ${P.name}`,"#studios"],[`${label(i)} · ${i.code}`,"#"+i.id]],`${esc(P.full)}, ${label(i)}`,`${st.length&&st.length<P.n?`${st.length} design studios so far, from this semester's briefs. Unit B of Semesters 5 and 6 is still to be added.`:`${P.n} design studios. ${st.length?"Semesters 5 and 6 share two vertical units.":""}`} Other intakes: ${sibs.map(x=>x.id===i.id?`<b>${x.code}</b>`:`<a href="#${x.id}">${x.code}</a>`).join(" · ")}`)+`<div class="wrap">${body}</div>`;
+ view.innerHTML=head([["Home","#home"],["Studios","#studios"],[String(i.y),"#studios"],[`${P.lvl} · ${P.name}`,"#studios"],[`${label(i)} · ${i.code}`,"#"+i.id]],`${esc(P.full)}, ${label(i)}`,`${st.length&&st.length<P.n?`${st.length} design studio${st.length>1?"s":""} so far, from this semester's briefs.${st.some(s=>s.id==="unit-a")&&!st.some(s=>s.id==="unit-b")?" Unit B of Semesters 5 and 6 is still to be added.":""}`:`${P.n} design studios. ${st.length?"Semesters 5 and 6 share two vertical units.":""}`} Other intakes: ${sibs.map(x=>x.id===i.id?`<b>${x.code}</b>`:`<a href="#${x.id}">${x.code}</a>`).join(" · ")}`)+`<div class="wrap">${body}</div>`;
  wireSliders(view);
  const bar=view.querySelector(".sibs");
  if(bar)bar.addEventListener("click",e=>{const b=e.target.closest("button[data-y]");if(!b)return;bar.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));view.querySelectorAll("section.s").forEach(sec=>sec.hidden=!(b.dataset.y==="all"||sec.dataset.y===b.dataset.y))});
