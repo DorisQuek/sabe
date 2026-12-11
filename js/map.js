@@ -295,16 +295,22 @@ async function glMap(mv,ids,uses){
  const O=[SITES["ucsi-bridge"].ll[1],SITES["ucsi-bridge"].ll[0]];
  const CL={type:"FeatureCollection",features:PARTNERS.map((P,k)=>({type:"Feature",id:k,properties:{c:P.c},geometry:{type:"LineString",coordinates:[O,[P.ll[1],P.ll[0]]]}}))};
  const clw=document.createElement("div");clw.className="gcl";box.appendChild(clw);
- const cls=PARTNERS.map((P,k)=>{const b=document.createElement("button");b.type="button";b.className="gclab";b.textContent=P.k||P.c;b.setAttribute("aria-label",`${P.c}: ${P.u}`);
-  // hover the country name or its line: the line brightens and the name turns to the partner's city
-  const hov=on=>{map.getSource("clines")&&map.setFeatureState({source:"clines",id:k},{hover:on});b.classList.toggle("on",on);b.textContent=on?P.c:(P.k||P.c);placeCL()};b.hov=hov;
-  b.addEventListener("mouseenter",()=>hov(true));b.addEventListener("mouseleave",()=>hov(false));b.addEventListener("focus",()=>hov(true));b.addEventListener("blur",()=>hov(false));
-  b.addEventListener("click",e=>{e.stopPropagation();location.hash=P.ev[0].cat});clw.appendChild(b);return b});
- // country names sit just above their line, turned to its angle, where the line leaves the screen
- const placeCL=()=>{const W=box.clientWidth,H=box.clientHeight,small=W<700,L=small?14:40,T=small?120:110,R=W-(small?14:40),Bt=H-(small?150:80),p1=map.project(O),used=[];
-  PARTNERS.forEach((P,k)=>{const p2=map.project([P.ll[1],P.ll[0]]),dx=p2.x-p1.x,dy=p2.y-p1.y,d=Math.hypot(dx,dy)||1;let t=1;
-   if(dx>0)t=Math.min(t,(R-p1.x)/dx);if(dx<0)t=Math.min(t,(L-p1.x)/dx);if(dy>0)t=Math.min(t,(Bt-p1.y)/dy);if(dy<0)t=Math.min(t,(T-p1.y)/dy);t=Math.max(t,.15);
-   const b=cls[k],w=b.offsetWidth||60,back=Math.min(w*.6+10,d*t*.5);
+ // one name per partner country on its line (China, Taiwan, UK, Singapore, Thailand): the workshop lines from the school
+ // (clines) and the project lines (plines). Hover the name or its line: the line brightens and the name turns to the city.
+ const SHORT={"United Kingdom":"UK"},labs={},LBL=[];
+ const addLab=(src,id,from,to,country,city,go)=>{const k=SHORT[country]||country;if(LBL.some(x=>x.k===k))return;
+  const b=document.createElement("button");b.type="button";b.className="gclab";b.textContent=k;b.setAttribute("aria-label",`${city}, ${country}`);
+  const L={src,id,from,to,k,city,b};
+  b.hov=on=>{map.getSource(src)&&map.setFeatureState({source:src,id},{hover:on});b.classList.toggle("on",on);b.textContent=on?city:k;placeCL()};
+  b.addEventListener("mouseenter",()=>b.hov(true));b.addEventListener("mouseleave",()=>b.hov(false));b.addEventListener("focus",()=>b.hov(true));b.addEventListener("blur",()=>b.hov(false));
+  b.addEventListener("click",e=>{e.stopPropagation();location.hash=go});clw.appendChild(b);labs[src+":"+id]=b;LBL.push(L)};
+ PARTNERS.forEach((P,k)=>addLab("clines",k,O,[P.ll[1],P.ll[0]],P.k||P.c,P.c,P.ev[0].cat));
+ xms.filter(x=>x.P.to).forEach(x=>addLab("plines",x.k,x.at,[x.P.to.ll[1],x.P.to.ll[0]],x.P.to.c||x.P.to.n,x.P.to.n,x.P.url.slice(1)));
+ // the names sit just above their line, turned to its angle: where the line leaves the screen, or near its far end
+ const placeCL=()=>{const W=box.clientWidth,H=box.clientHeight,small=W<700,L=small?14:40,T=small?120:110,R=W-(small?14:40),Bt=H-(small?150:80),used=[];
+  LBL.forEach(Q=>{const p1=map.project(Q.from),p2=map.project(Q.to),dx=p2.x-p1.x,dy=p2.y-p1.y,d=Math.hypot(dx,dy)||1;let t=1;
+   if(dx>0)t=Math.min(t,(R-p1.x)/dx);if(dx<0)t=Math.min(t,(L-p1.x)/dx);if(dy>0)t=Math.min(t,(Bt-p1.y)/dy);if(dy<0)t=Math.min(t,(T-p1.y)/dy);t=Math.max(t,Math.min(1,60/d));
+   const b=Q.b,w=b.offsetWidth||60,back=Math.min(w*.6+10,d*t*.5);
    let x=p1.x+dx*t-dx/d*back,y=p1.y+dy*t-dy/d*back;
    for(let n=0;n<8&&used.some(q=>Math.hypot(q[0]-x,q[1]-y)<20);n++){x-=dx/d*24;y-=dy/d*24}used.push([x,y]);
    let deg=Math.atan2(dy,dx)*180/Math.PI;if(deg>90)deg-=180;if(deg<-90)deg+=180;
@@ -318,11 +324,11 @@ async function glMap(mv,ids,uses){
  const glh=document.createElement("div");glh.className="glh";box.appendChild(glh);let lh=null;
  const addHit=()=>{[["plines","plines-hit"],["clines","clines-hit"]].forEach(([src,id])=>{if(!map.getSource(src)||map.getLayer(id))return;
    map.addLayer({id,type:"line",source:src,layout:{"line-cap":"round"},paint:{"line-color":"#000","line-width":16,"line-opacity":0}});
-   map.on("mousemove",id,e=>{const f=e.features&&e.features[0];if(!f)return;if(lh&&(lh.s!==src||lh.id!==f.id)){map.setFeatureState({source:lh.s,id:lh.id},{hover:false});if(lh.s==="clines")cls[lh.id]?.hov(false)}
-    if(src==="clines"){lh={s:src,id:f.id};cls[f.id]?.hov(true);map.getCanvas().style.cursor="default";glh.classList.remove("on");return}
+   map.on("mousemove",id,e=>{const f=e.features&&e.features[0];if(!f)return;if(lh&&(lh.s!==src||lh.id!==f.id)){map.setFeatureState({source:lh.s,id:lh.id},{hover:false});labs[lh.s+":"+lh.id]?.hov(false)}
+    if(labs[src+":"+f.id]){lh={s:src,id:f.id};labs[src+":"+f.id].hov(true);map.getCanvas().style.cursor="default";glh.classList.remove("on");return}
     lh={s:src,id:f.id};map.setFeatureState({source:src,id:f.id},{hover:true});map.getCanvas().style.cursor="default";
     glh.textContent=f.properties.c;glh.style.left=e.point.x+"px";glh.style.top=e.point.y+"px";glh.classList.add("on")});
-   map.on("mouseleave",id,()=>{if(lh){map.setFeatureState({source:lh.s,id:lh.id},{hover:false});if(lh.s==="clines")cls[lh.id]?.hov(false)}lh=null;glh.classList.remove("on");map.getCanvas().style.cursor=""})})};
+   map.on("mouseleave",id,()=>{if(lh){map.setFeatureState({source:lh.s,id:lh.id},{hover:false});labs[lh.s+":"+lh.id]?.hov(false)}lh=null;glh.classList.remove("on");map.getCanvas().style.cursor=""})})};
  if(map.loaded())addHit();else map.once("load",()=>setTimeout(addHit,0));
  map.on("move",placeCL);map.on("resize",placeCL);
  const zin=()=>box.classList.toggle("zin",map.getZoom()>=9);map.on("zoom",zin);zin();
