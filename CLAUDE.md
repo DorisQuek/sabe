@@ -7,6 +7,11 @@ Repo: `/Users/dorisquek/Documents/GitHub/sabe`. Working branch `content/2509`. T
 - Commit on a branch freely. Push to `main` (publish) only when Doris says "publish", and only through a P chat.
 - Doris makes every final decision. When a choice comes up, stop and ask her, and record her answer under Decisions.
 - Before closing, every chat adds one line to Status: what it did, what branch it is on, and what is left.
+- Keep chats light. Hand over to a new chat with the next letter (e.g. "C.About b") when any of these happens:
+  1. one section of the task list, or about 3 commits, is done
+  2. the chat has been summarised once (it got too long)
+  3. the work moves to a different topic or folder
+  When one happens, tell Doris in one line which one and wait for her OK. Then run `/sabe-handover`. The next chat starts from the Status line, the task list and the branch, not from the old conversation.
 - Ask before using any new photo or text on the site. Ask before downloading anything.
 - On every publish, bump `window.BUILD` (and every `?v=` with it) in `index.html`, and `version.json` (format `YYYY-MM-DD` plus a letter). Commit message: `Site update: <what> (<YYYY-MM-DD>)`.
 - The code holds no personal links, account names or local paths. The repo is moving to a SABE organisation.
