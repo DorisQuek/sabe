@@ -52,7 +52,9 @@ async function glMap(mv,ids,uses){
  // Coming back to the home page: put the same map back at once (before any waiting, so the drawn map and its
  // labels never flash). From the SABE logo it returns to the opening view; otherwise to the site you left from.
  if(window.__gl){mv.querySelector("svg")?.remove();mv.prepend(window.__glBox);window.__gl.resize();window.__glRO.disconnect();window.__glRO.observe(mv);
-  const home=window.__glWantHome;window.__glWantHome=false;window.__glHome?.(home?1400:0);window.__glMode?.();return}
+  const home=window.__glWantHome,site=window.__glWantSite;window.__glWantHome=false;window.__glWantSite=null;window.__glHome?.(home&&!site?1400:0);window.__glMode?.();
+  if(site&&SITES[site])window.__glFocus?.(site); // from a studio page's key map: fly in to its site
+  return}
  const KEY=(await loadKey()||"").trim();if(!KEY||!ids.length)return;
  try{await loadML()}catch(e){return}
  if(!document.body.contains(mv))return;
@@ -188,7 +190,8 @@ async function glMap(mv,ids,uses){
   map.flyTo({center:ll(id),zoom:small?16.4:17,offset:small?[0,-150]:[-200,0],duration:1100,essential:true});map.once("moveend",()=>{if(focus===id)addCap(id)})};
  // SABE logo: the opening view of the whole map
  window.__glHome=(d=1400)=>{hide();unhover?.();back=null;clearFocus();xFocus=null;if(sel){fs(sel,{sel:false});sel=null;selZ=0}
-  moved=false;map.setMinZoom(null);map.fitBounds(b,{padding:pad(),maxZoom:9,duration:d,essential:true});map.once("moveend",()=>{if(!moved)fitAll()})};
+  moved=false;if(!d)return fitAll(); // at once: no waiting "moveend" left behind to undo a fly-in that follows
+  map.setMinZoom(null);map.fitBounds(b,{padding:pad(),maxZoom:9,duration:d,essential:true});map.once("moveend",()=>{if(!moved)fitAll()})};
  // ---- States: hover outlines a state and lists its sites; click zooms to the state so its dots spread apart ----
  const stSites={},siteState={};let hov=null,sel=null;
  const fs=(code,st)=>code&&map.setFeatureState({source:"c",sourceLayer:"administrative",id:code},st);
@@ -266,6 +269,9 @@ async function glMap(mv,ids,uses){
  let spreadAll=()=>spreadSet(pms);
  const mode=()=>{const ov=overview();MV().classList.toggle("ov",ov);spreadAll()};
  map.on("zoom",mode);map.on("moveend",mode);mode();window.__glMode=mode;
+ // a studio page's key map asks for its site: fly in once the map has loaded (first visit) or at once (window.__glFocus)
+ window.__glFocus=id=>{if(!els[id])return;const f=()=>focusSite(id);loaded?f():map.once("load",()=>setTimeout(f,50))};
+ {const site=window.__glWantSite;window.__glWantSite=null;window.__glWantHome=false;if(site&&SITES[site])window.__glFocus(site)}
  // Projects tab: an × for each community project; a dashed line points towards a partner city abroad
  const merc=ll=>maplibregl.MercatorCoordinate.fromLngLat([ll[1],ll[0]]);
  let xFocus=null;map.on("dragstart",()=>{xFocus=null});

@@ -67,7 +67,7 @@ function vIntake(i,focus){
   <section class="s g" id="${s.sid}" data-y="${s.y}">
    <div class="sl"><p class="no">${esc(slotLab(s.id,P.id))}${s.id.startsWith("unit-")?" · "+esc(s.name):""}</p><h2>${esc(s.title||s.name)}</h2>${s.sub?`<p class="tsub">${esc(s.sub)}</p>`:""}<p class="code lab">${esc(s.code)} · ${esc(s.no.replace(/ · Unit [A-Z]$/,""))}</p>
     <dl><dt>Led by</dt><dd>${!s.lead?`<span class="tbc" title="To confirm">to confirm</span>`:s.leadTbc?`<span class="tbc" title="To confirm">${esc(s.lead)}</span>`:esc(s.lead)}</dd><dt>Site</dt><dd>${esc(s.site||"")}</dd>${s.trips.length?`<dt>Field trips</dt><dd><ul class="trips">${s.trips.map(t=>`<li>${esc(t.t)}</li>`).join("")}</ul></dd>`:""}${s.partners?`<dt>Partners</dt><dd>${esc(s.partners)}</dd>`:""}</dl></div>
-   <div class="c"><p class="theme">${esc(s.theme)}</p><h3 class="exh lab">Studio exploration</h3>${s.ex.map(x=>`<p class="ex">${esc(x)}</p>`).join("")}${IGS[s.id]&&i.code==="2603"&&i.p.id==="ar"?`<div class="sg">${IGS[s.id].map(g=>slider(g.imgs,g.url,g.video)).join("")}</div>`:""}${s.work&&s.work.length?`<h3 class="exh lab">Student work</h3><div class="sw">${s.work.map(w=>`<figure>${slider(w.imgs,"",false,"4/3")}<figcaption class="lab">${w.whoTbc?`<span class="tbc" title="To confirm">${esc(w.who)}</span>`:esc(w.who)}</figcaption></figure>`).join("")}</div>`:""}
+   <div class="c">${keyMap(s)}<p class="theme">${esc(s.theme)}</p><h3 class="exh lab">Studio exploration</h3>${s.ex.map(x=>`<p class="ex">${esc(x)}</p>`).join("")}${IGS[s.id]&&i.code==="2603"&&i.p.id==="ar"?`<div class="sg">${IGS[s.id].map(g=>slider(g.imgs,g.url,g.video)).join("")}</div>`:""}${s.work&&s.work.length?`<h3 class="exh lab">Student work</h3><div class="sw">${s.work.map(w=>`<figure>${slider(w.imgs,"",false,"4/3")}<figcaption class="lab">${w.whoTbc?`<span class="tbc" title="To confirm">${esc(w.who)}</span>`:esc(w.who)}</figcaption></figure>`).join("")}</div>`:""}
 </div>
   </section>`).join("")}</div>`;
  }else{
@@ -75,7 +75,20 @@ function vIntake(i,focus){
  }
  view.innerHTML=head([["Home","#home"],["Studios","#studios"],[label(i),"#"+i.code]],`${esc(P.full)}, ${label(i)}`,`${st.length&&st.length<P.n?`${st.length} design studio${st.length>1?"s":""} so far, from this semester's briefs.${st.some(s=>s.id==="unit-a")&&!st.some(s=>s.id==="unit-b")?" Unit B of Semesters 5 and 6 is still to be added.":""}`:`${P.n} design studios. ${st.some(s=>s.id==="unit-a")?"Semesters 5 and 6 share two vertical units.":""}`} Other intakes: ${sibs.map(x=>x.id===i.id?`<b>${label(x)}</b>`:`<a href="#${x.id}">${label(x)}</a>`).join(" · ")}`)+`<div class="wrap">${body}</div>`;
  wireSliders(view);
+ view.querySelectorAll(".kmap").forEach(a=>a.addEventListener("click",()=>{window.__glWantSite=a.dataset.site}));
 }
+// Key map: a small locator of the studio's site, drawn from the outline map (MAPD, already loaded, so no extra download).
+// Clicking it goes back to the home map, flown in to that site as if its dot had been clicked. Sites beyond the
+// outline (Ho Chi Minh City) get a dotted line from the school to the edge, like the Collaboration lines.
+const keyMap=s=>{const ids=(s.pins||[]).filter(id=>SITES[id]);if(!ids.length)return "";
+ const P=([lat,lon])=>[(lon-MAPD.L0)*MAPD.K*MAPD.S,(MAPD.A1-lat)*MAPD.S],W=+MAPD.W,H=+MAPD.H;
+ const pts=ids.map(id=>P(SITES[id].ll)),inside=([x,y])=>x>=0&&x<=W&&y>=0&&y<=H;
+ const home=P(SITES["ucsi-bridge"].ll);
+ const marks=pts.filter(inside).map(([x,y])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15"/><circle class="kh" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="34"/>`).join("");
+ const far=pts.filter(p=>!inside(p)).slice(0,1).map(([x,y])=>{const k=Math.min((W-6-home[0])/(x-home[0]),y<home[1]?(home[1]-6)/(home[1]-y):1);
+  return `<line x1="${home[0].toFixed(1)}" y1="${home[1].toFixed(1)}" x2="${(home[0]+(x-home[0])*k).toFixed(1)}" y2="${(home[1]+(y-home[1])*k).toFixed(1)}"/><circle cx="${home[0].toFixed(1)}" cy="${home[1].toFixed(1)}" r="7"/>`}).join("");
+ const S=SITES[ids[0]],town=S.town.replace(/ \(.*\)$/,"");
+ return `<a class="kmap" href="#home" data-site="${ids[0]}" aria-label="Key map: ${esc(S.n)}. Show it on the home map."><svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path class="kn" d="${MAPD.th}"/><path class="kn" d="${MAPD.id}"/><path class="kn" d="${MAPD.sg}"/><path class="kl" d="${MAPD.my}"/>${far}${marks}</svg><span class="lab">${esc(town)}${pts.some(p=>!inside(p))?" ↗":""}</span></a>`};
 const slider=(imgs,url,video,ratio,mp4)=>{if(!imgs||!imgs.length)return "";const many=imgs.length>1;return `<div class="sl2" style="--r:${ratio||"4/5"}"><div class="track" tabindex="0">${imgs.map((src,k)=>`<div class="sld">${!k&&mp4?`<video src="${esc(mp4)}" poster="${esc(src)}" muted loop playsinline autoplay preload="metadata" aria-label="Video"></video>`:`<img src="${esc(src)}" alt="" loading="lazy">`}</div>`).join("")}</div>${many?`<button class="sb prev" aria-label="Previous">‹</button><button class="sb next" aria-label="Next">›</button><div class="dots">${imgs.map((_,k)=>`<i class="${k?"":"on"}"></i>`).join("")}</div><span class="cnt">1 / ${imgs.length}</span>`:""}</div>`};
 const wireSliders=root=>root.querySelectorAll(".sl2").forEach(w=>{const t=w.querySelector(".track"),n=t.children.length;if(n<2)return;const go=d=>{const k=Math.round(t.scrollLeft/t.clientWidth);t.scrollTo({left:Math.max(0,Math.min(n-1,k+d))*t.clientWidth,behavior:"smooth"})};
  w.querySelector(".prev").addEventListener("click",()=>go(-1));w.querySelector(".next").addEventListener("click",()=>go(1));

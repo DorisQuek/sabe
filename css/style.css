@@ -300,6 +300,14 @@ section.s{border-top:1px solid var(--ink);padding:clamp(40px,5vw,72px) 0 clamp(7
 .pjg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(48px,6vw,80px)}.pjg a{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--rule)}.pjg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.pjg a:hover img{transform:scale(1.03)}.pjdh{margin-top:clamp(48px,6vw,80px)}.pjd{margin-top:16px}.pjd a{background:#fff;border:1px solid var(--rule)}.pjd img{object-fit:contain}.pjb{margin:28px 0 clamp(60px,8vw,100px)}
 .card .more{display:inline-block;margin-top:12px;text-decoration:none}.card .more:hover{text-decoration:underline}.card h3 a{text-decoration:none;color:inherit}.card h3 a:hover{text-decoration:underline}
 @media(max-width:760px){.pjg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+/* key map: a small locator at the top right of each studio, leading back to its site on the home map */
+.kmap{float:right;width:112px;margin:4px 0 20px 28px;text-decoration:none;color:var(--mute)}
+.kmap svg{display:block;width:100%;height:auto;border:1px solid var(--rule);background:var(--bg);transition:border-color .2s}
+.kmap .kn{fill:none;stroke:var(--rule);stroke-width:2.5}.kmap .kl{fill:var(--rule);stroke:none}
+.kmap circle{fill:var(--ink)}.kmap .kh{fill:none;stroke:var(--ink);stroke-width:2.5;opacity:.5}.kmap line{stroke:var(--ink);stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round}
+.kmap .lab{display:block;margin-top:6px;text-align:right}
+.kmap:hover svg,.kmap:focus-visible svg{border-color:var(--mute)}.kmap:hover .lab{color:var(--ink)}
+@media(max-width:900px){section.s{position:relative}.kmap{position:absolute;top:clamp(40px,5vw,72px);right:0;width:64px;margin:0}.kmap .lab{display:none}.s:has(.kmap) .sl{padding-right:80px}}
 .theme{font:400 19px/1.6 Geist,"Helvetica Neue",Arial,sans-serif;margin:0;max-width:58ch}
 .theme b{font-weight:600}
 .exh{margin:44px 0 0;font-weight:500}
