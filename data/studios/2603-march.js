@@ -1,4 +1,4 @@
-/* March 2026 semester (2603), Master of Architecture. Sources: the MEA1018 Integrated Architecture Design 1 briefs P1–P3 by Michael Gibert, the Design Thesis Manual for MEA2018 and MEA2068 (SharePoint E-Filing, March–July 2026), and the students' work. Template: data/README.md */
+/* March 2026 semester (2603), Master of Architecture. Sources: the MEA1018 Integrated Architecture Design 1 briefs P1–P3 by Michael Gibert, the Design Thesis Manual for MEA2018 and MEA2068 (SharePoint E-Filing, March–July 2026), and the students' work. Leads from each course's CO and TP: MEA1018 coordinator Michael Gibert; MEA2018 and MEA2068 Chia Lin Lin. Template: data/README.md */
 {
 const S=[
 {id:"sem-1",y:1,no:"Semester 1",name:"Integrated Architecture Design 1",code:"MEA1018",lead:"Michael Gibert",town:"TPG",sites:["taiping-corridor"],pins:["taiping-corridor"],
@@ -10,7 +10,7 @@ const S=[
      "Working with Semester 5 and 6 Architecture students, the studio documents the sites as base maps, digital models and a shared site analysis. Each student then re-imagines the corridor through visionary spatial planning, weighing heritage controls, low-carbon urban form, tourism, community engagement and an age-friendly city.",
      "Each student turns that vision into a masterplan for a selected site and the schematic design of a new public building of about 4,000–4,500 sqm, within local planning rules, and ends with a portfolio."],
  p:[{w:20,t:"Mapping the Discourse",site:[]},{w:30,t:"Re-imagining the Taiping Greater Corridor",site:["taiping-corridor"]},{w:50,t:"Masterplan and Schematic Architectural Design",site:["taiping-corridor"]}]},
-{id:"sem-3",y:2,no:"Semester 3",name:"Design Thesis 1",code:"MEA2018",lead:"Chia Lin Lin",leadTbc:1,town:"KL",sites:["kampung-kuantan","gertak-sanggul"],pins:["kampung-kuantan","gertak-sanggul"],
+{id:"sem-3",y:2,no:"Semester 3",name:"Design Thesis 1",code:"MEA2018",lead:"Chia Lin Lin",town:"KL",sites:["kampung-kuantan","gertak-sanggul"],pins:["kampung-kuantan","gertak-sanggul"],
  title:"Design Thesis 1",sub:"a thesis topic, a site and a schematic design",site:"Sites chosen by each student",
  trips:[],
  head:"Each student finds a critical issue and the kind of building that could answer it.",
@@ -22,7 +22,7 @@ const S=[
   {who:"Tong Lai Mun Joanne",imgs:["img/p/2603-march-sem-3/tong-lai-mun-joanne/01.jpg","img/p/2603-march-sem-3/tong-lai-mun-joanne/02.jpg","img/p/2603-march-sem-3/tong-lai-mun-joanne/03.jpg"]},
   {who:"Lau Zi Yi",imgs:["img/p/2603-march-sem-3/lau-zi-yi/01.jpg","img/p/2603-march-sem-3/lau-zi-yi/02.jpg","img/p/2603-march-sem-3/lau-zi-yi/03.jpg","img/p/2603-march-sem-3/lau-zi-yi/04.jpg","img/p/2603-march-sem-3/lau-zi-yi/05.jpg"]}],
  p:[{w:20,t:"Design Topic Declaration",site:[]},{w:30,t:"Pre-Design Studies",site:["kampung-kuantan","gertak-sanggul"]},{w:50,t:"Schematic Design Proposal",site:[]}]},
-{id:"sem-4",y:2,no:"Semester 4",name:"Design Thesis 2",code:"MEA2068",lead:"Chia Lin Lin",leadTbc:1,town:"KL",sites:["plaza-rakyat","taman-connaught"],pins:["plaza-rakyat","taman-connaught"],
+{id:"sem-4",y:2,no:"Semester 4",name:"Design Thesis 2",code:"MEA2068",lead:"Chia Lin Lin",town:"KL",sites:["plaza-rakyat","taman-connaught","xiao-en-nilai"],pins:["plaza-rakyat","taman-connaught","xiao-en-nilai"],
  title:"Design Thesis 2",sub:"from schematic design to a resolved building",site:"Sites chosen by each student",
  trips:[],
  head:"The thesis is carried through to a competent design at LAM Part II level.",
