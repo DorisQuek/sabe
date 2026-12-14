@@ -48,6 +48,37 @@ const loadKey=()=>keyP||(keyP=new Promise(res=>{if(window.MAPTILER_KEY!==undefin
 const loadML=()=>mlP||(mlP=new Promise((res,rej)=>{if(window.maplibregl)return res();
  const l=document.createElement("link");l.rel="stylesheet";l.href=ML+".css";document.head.insertBefore(l,document.querySelector('link[href^="css/style.css"]')) /* before the site styles, so ours win */;
  const sc=document.createElement("script");sc.src=ML+".js";sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)}));
+/* ---------- key maps on studio pages ----------
+   Each studio's key map starts as the outline drawing (instant, no download). If the map key and MapLibre load, one
+   small hidden map draws a real snippet of each site's area (roads, rivers, coast; about 20 km across) in the page's
+   light or dark colours and swaps it in as a picture. Pictures are kept for the visit, so each site is drawn once. */
+const KM={cache:{},busy:null};
+const kmStyle=(KEY,dark)=>{const T=id=>`https://api.maptiler.com/tiles/${id}/tiles.json?key=${encodeURIComponent(KEY)}`;
+ const c=dark?{land:"#1d1d1b",sea:"#111110",water:"#111110",road:"#363633",major:"#4e4e4a",green:"#1f201d"}:{land:"#efeee9",sea:"#ffffff",water:"#ffffff",road:"#d9d8d1",major:"#b9b8b0",green:"#e9eae2"};
+ return {version:8,sources:{o:{type:"vector",url:T("v3")},c:{type:"vector",url:T("countries")}},layers:[
+  {id:"sea",type:"background",paint:{"background-color":c.sea}},
+  {id:"land",type:"fill",source:"c","source-layer":"administrative",filter:["==",["get","level"],0],paint:{"fill-color":c.land}},
+  {id:"green",type:"fill",source:"o","source-layer":"landcover",filter:["in",["get","class"],["literal",["wood","forest"]]],paint:{"fill-color":c.green}},
+  {id:"water",type:"fill",source:"o","source-layer":"water",paint:{"fill-color":c.water}},
+  {id:"river",type:"line",source:"o","source-layer":"waterway",paint:{"line-color":c.water,"line-width":1.2}},
+  {id:"roads",type:"line",source:"o","source-layer":"transportation",filter:["in",["get","class"],["literal",["primary","secondary"]]],paint:{"line-color":c.road,"line-width":.6}},
+  {id:"major",type:"line",source:"o","source-layer":"transportation",filter:["in",["get","class"],["literal",["motorway","trunk"]]],paint:{"line-color":c.major,"line-width":1.1}}]}};
+async function kmapSnap(root){
+ const links=[...root.querySelectorAll(".kmap[data-ll]")];if(!links.length)return;
+ const dark=matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.dataset.theme!=="light"||document.documentElement.dataset.theme==="dark";
+ const put=(a,url)=>{const b=a.querySelector(".kbox");if(!b||b.querySelector("img"))return;const im=new Image();im.alt="";im.src=url;im.onload=()=>b.classList.add("real");b.appendChild(im)};
+ const todo=links.filter(a=>{const u=KM.cache[a.dataset.ll+(dark?"d":"l")];if(u)put(a,u);return !u});if(!todo.length)return;
+ const KEY=(await loadKey()||"").trim();if(!KEY)return;
+ try{await loadML()}catch(e){return}
+ if(KM.busy)await KM.busy;let done;KM.busy=new Promise(r=>done=r);
+ const box=document.createElement("div");box.style.cssText="position:fixed;left:-9999px;top:0;width:224px;height:250px";document.body.appendChild(box);
+ const map=new maplibregl.Map({container:box,style:kmStyle(KEY,dark),center:[0,0],zoom:9,interactive:false,attributionControl:false,preserveDrawingBuffer:true,pixelRatio:1,fadeDuration:0});
+ try{await new Promise((res,rej)=>{map.once("load",res);map.once("error",rej);setTimeout(()=>rej("slow"),12000)});
+  for(const a of todo){if(!a.isConnected)continue;const k=a.dataset.ll+(dark?"d":"l");
+   if(!KM.cache[k]){const [lat,lng]=a.dataset.ll.split(",").map(Number);map.jumpTo({center:[lng,lat],zoom:+(a.dataset.z||9.6)});
+    await new Promise(r=>{map.once("idle",r);setTimeout(r,8000)});KM.cache[k]=map.getCanvas().toDataURL("image/png")}
+   put(a,KM.cache[k])}
+ }catch(e){}finally{map.remove();box.remove();done();KM.busy=null}}
 async function glMap(mv,ids,uses){
  // Coming back to the home page: put the same map back at once (before any waiting, so the drawn map and its
  // labels never flash). From the SABE logo it returns to the opening view; otherwise to the site you left from.
