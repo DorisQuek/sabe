@@ -3,7 +3,7 @@
 const PROG=[
  {id:"ar",lvl:"Degree",name:"Architecture",full:"B.Sc. (Hons) in Architecture",months:[3,9],n:6,yrs:3},
  {id:"ia",lvl:"Degree",name:"Interior Architecture",full:"Degree in Interior Architecture",months:[3,9],n:6,yrs:3,tbc:1},
- {id:"march",lvl:"Master",name:"Architecture",full:"Master of Architecture",months:[3,9],n:4,yrs:2,tbc:1},
+ {id:"march",lvl:"Master",name:"Architecture",full:"Master of Architecture",months:[3,9],n:4,yrs:2,tbc:1,slots:["Integrated Architecture Design 1","Integrated Architecture Design 2","Design Thesis 1","Design Thesis 2"]},
  {id:"dar",lvl:"Diploma",name:"Architecture",full:"Diploma in Architecture",months:[1,5,9],n:4,yrs:2,tbc:1},
  {id:"dia",lvl:"Diploma",name:"Interior Architecture",full:"Diploma in Interior Architecture",months:[1,5,9],n:4,yrs:2,tbc:1}
 ];

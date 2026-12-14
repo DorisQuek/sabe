@@ -1,7 +1,8 @@
 /* Page builders: vPicker (studios), vProj (project), vIntake (studio pages), vPub and vGroup (sections), vSites, vPeople. */
 /* Studios page helpers: a studio's cover label (Design Studio 1 … Unit A), whether a programme's full name only restates its heading, and every studio slot of an intake (filed or still to add) in order */
-/* Degree Interior Architecture calls its studios "Design 1 …" (Doris, S7); the others "Design Studio 1 …" */
-const slotLab=(id,pid)=>id.startsWith("unit-")?"Unit "+id.slice(5).toUpperCase():(pid==="ia"?"Design ":"Design Studio ")+id.replace("sem-","");
+/* Degree Interior Architecture calls its studios "Design 1 …" (Doris, S7); the others "Design Studio 1 …"; a programme with course names per semester (PROG slots, e.g. M.Arch) uses those (Doris, C.MA b) */
+const slotLab=(id,pid)=>{const sl=(PROG.find(p=>p.id===pid)||{}).slots,k=+id.replace("sem-","");if(sl&&sl[k-1])return sl[k-1];
+ return id.startsWith("unit-")?"Unit "+id.slice(5).toUpperCase():(pid==="ia"?"Design ":"Design Studio ")+id.replace("sem-","")};
 const restates=p=>p.full.startsWith(p.lvl)&&p.full.endsWith(" "+p.name);
 const slots=i=>{const st=i.studios,ids=st.some(s=>s.id==="unit-a")?["sem-1","sem-2","sem-3","sem-4","unit-a","unit-b"]:Array.from({length:i.p.n},(_,k)=>"sem-"+(k+1));
  return ids.map(id=>st.find(s=>s.id===id)||{todo:1,lab:slotLab(id,i.p.id)}).concat(st.filter(s=>!ids.includes(s.id)))};
