@@ -303,7 +303,7 @@ section.s{border-top:1px solid var(--ink);padding:clamp(40px,5vw,72px) 0 clamp(7
 /* key map: a small locator at the top right of each studio, leading back to its site on the home map */
 .kmap{float:right;width:112px;margin:4px 0 20px 28px;text-decoration:none;color:var(--mute)}
 .kmap svg{display:block;width:100%;height:auto;border:1px solid var(--rule);background:var(--bg);transition:border-color .2s}
-.kmap .kn{fill:none;stroke:var(--rule);stroke-width:2.5}.kmap .kl{fill:var(--rule);stroke:none}
+.kmap .kn{fill:none;stroke:var(--rule);stroke-width:2.5}.kmap .kl{fill:light-dark(var(--rule),#3d3d39);stroke:none}
 .kmap circle{fill:var(--ink)}.kmap .kh{fill:none;stroke:var(--ink);stroke-width:2.5;opacity:.5}.kmap line{stroke:var(--ink);stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round}
 .kmap .lab{display:block;margin-top:6px;text-align:right}
 .kmap:hover svg,.kmap:focus-visible svg{border-color:var(--mute)}.kmap:hover .lab{color:var(--ink)}
