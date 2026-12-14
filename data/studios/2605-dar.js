@@ -1,0 +1,41 @@
+/* May 2026 semester (2605), Diploma in Architecture. Sources: the briefs of AI113 (Project 1), AD414 (P1–P4), AD514 (PB01–PB03) and AD614 (PB01–PB02) (SharePoint Diploma 2.0 E-Filing, May–September 2026, Architecture Design Stream). Course titles and leads from each course outline (CO) and teaching plan (TP) (Doris, 2026-12-14). Template: data/README.md */
+{
+const S=[
+{id:"sem-1",y:1,no:"Semester 1",name:"Introduction to Design Principles",code:"AI113",lead:"Yushazila Yusuf",town:"KL",sites:[],pins:[],
+ title:"Observing",sub:"point, line, plane and volume, read from a musical instrument",site:"Studio-based, UCSI University, Kuala Lumpur",
+ trips:[],
+ head:"The first design course starts by looking closely at one object.",
+ theme:"The course introduces the primary elements of architecture, point, line, plane and volume, with ordering principles and anthropometrics. Students study the form, structure and geometry of a musical instrument and abstract it, step by step, into architectural compositions, all drawn and modelled by hand.",
+ ex:["In small groups, students choose instruments from three families, strings, percussion, and wind and brass, and make an A2 research poster on each one's origin, shape, structure, proportion, material, rhythm and the keywords it suggests.",
+     "Working alone, each student abstracts their instrument into nine 21 cm squares: an image of the element, then point, line, their combination, contrast as plane in levels and in mass, vertical and horizontal elements, a volume and an inverted volume, arranged on an A1 board."],
+ p:[{w:100,t:"Observing",site:[]}]},
+{id:"sem-2",y:1,no:"Semester 2",name:"Architecture Design Studio 1",code:"AD414",lead:"Sukhjit Sidhu",town:"GPG",area:150,scale:"1:100 → 150 sqm",sites:["gopeng-himalaya"],pins:["gopeng-himalaya"],
+ title:"The Animal, the Human, the Boundary",sub:"a dwelling in the jungle of Gopeng, where animals roam free",site:"Jungle landscape of Gopeng, Perak",
+ trips:[{t:"Gopeng, a full day of site observation, from dawn to dusk"}],
+ head:"The first design is not a building but a boundary.",
+ theme:"Set in the jungle around Gopeng, the studio sets architecture between human vulnerability and animal presence. Each student studies one Malaysian animal, such as the Malayan tiger, the sun bear or the reticulated python, and its behaviour, territory, movement and senses become the spatial driver for how a dwelling keeps distance, encloses, screens and protects.",
+ ex:["Each student maps the behaviour of their animal and designs a boundary as an architectural system: a tectonic detail of materials and joints that separates, filters and mediates between species.",
+     "After a full day observing the site, its climate, terrain, vegetation, sound, light and traces of animals and people, each student chooses a micro-site and develops a dwelling strategy for humans who stay protected while animals move freely around them.",
+     "The strategy becomes a resolved dwelling of 100–150 sqm built mainly in timber, metal or brick, showing how it stands, touches the ground, is constructed, protects its occupants and works passively in the tropical jungle, ending in a portfolio and a class exhibition."],
+ p:[{w:15,t:"The Animal, the Human, the Boundary",site:[]},{w:25,t:"Dwelling as Negotiation",site:["gopeng-himalaya"]},{w:50,t:"Dwelling as Tectonic Apparatus",site:["gopeng-himalaya"]},{w:10,t:"Portfolio and Exhibition",site:[]}]},
+{id:"sem-3",y:2,no:"Semester 3",name:"Architectural Design Studio II",code:"AD514",lead:"Noor Fatehah Mat Sood and Nor Syawallina Azman",town:"GPG",scale:"1:100 / 1:75, two floors",sites:["gopeng-himalaya"],pins:["gopeng-himalaya"],
+ title:"Reimagining Gopeng",sub:"a retail and experience hub for an adventure town",site:"Himalaya Glamping Park, Gopeng, Perak",
+ trips:[{t:"Himalaya Glamping Park, Gopeng, group site analysis"}],
+ head:"Tin-mining memories and a future as a place for caves, rivers and the outdoors.",
+ theme:"The studio reads Gopeng through two stories: the heritage of tin mining, the railway and the old shophouse town, and its future as a centre for ecotourism and adventure among limestone hills, caves, rivers and forest. Both lead to a building that tells the town's past and present through retail and experience.",
+ ex:["Each student makes eight thematic collages on half-A3 boards, from \"Echoes of Old Gopeng\" to \"Reimagining Gopeng\", as conceptual generators for the design.",
+     "In six groups, students analyse the glamping park and its surroundings, from location and zoning to circulation, site measurements, natural features, views and climate, before each sets out a design position.",
+     "The final project is a two-storey Glamping Branding Retail and Experience Hub for outdoor brands, with display and feature zones, an experience centre for workshops and immersive media, and the spaces that support them."],
+ p:[{w:15,t:"Contextual Narratives: Reimagining Gopeng",site:[]},{w:25,t:"Fragments of Gopeng: A Site Study",site:["gopeng-himalaya"]},{w:50,t:"Glamping Branding Retail and Experience Hub",site:["gopeng-himalaya"]}]},
+{id:"sem-4",y:2,no:"Semester 4",name:"Architectural Design Studio 3",code:"AD614",lead:"Munzir Mahazir",town:"GPG",sites:["gopeng-himalaya"],pins:["gopeng-himalaya"],
+ title:"Site as Generator",sub:"from joints and assemblies to an intervention in Gopeng",site:"Himalaya Glamping Park, Gopeng, Perak",
+ trips:[{t:"Himalaya Glamping Park, Gopeng, group site investigation"}],
+ head:"Architecture is assembled before it is designed.",
+ theme:"The studio moves from architecture without a site to architecture shaped by one. It begins with physical making, joints, modules and transformable assemblies, and then reads the landscape of Gopeng, its terrain, movement, climate, atmosphere and tin-mining history, as forces that can generate form, structure and space.",
+ ex:["Each student builds five or six study models and a final transformable spatial assembly, starting from a cube, frame, plane, bar or cylinder and working through cutting, folding, rotating, interlocking and layering. This is not yet a building, but it must suggest occupation.",
+     "In groups, students investigate one site force each, topography, movement, climate, experience or culture, and translate it into spatial responses in an analytical site atlas. Each student then states an individual design position.",
+     "The final project brings architecture, programme, user and site together in a complete proposal."],
+ p:[{w:15,t:"Spatial Configuration and Joint Exploration",site:[]},{w:25,t:"Reading Gopeng: Site as Generator",site:["gopeng-himalaya"]},{w:50,t:"Architectural Intervention",site:["gopeng-himalaya"]}]}
+];
+CONTENT["2605-dar"]=S;
+}
