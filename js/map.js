@@ -183,7 +183,9 @@ async function glMap(mv,ids,uses){
   map.addLayer({id:"outl-line",type:"line",source:"outl",minzoom:14,paint:{"line-color":"#e9e8e3","line-opacity":.85,"line-width":1.2}})};
  if(map.loaded())addOutl();else map.once("load",addOutl);
  // in a close-up, a click anywhere outside the boundary goes back to the view from before
- map.on("click",e=>{if(!focus||entering||!map.getLayer("bnd-fill"))return;
+ // in a state view (no close-up), a click on the empty map goes back to the grouped opening view
+ map.on("click",e=>{if(entering)return;if(!focus){if(sel)window.__glHome();return}
+  if(!map.getLayer("bnd-fill"))return;
   if(!map.queryRenderedFeatures(e.point,{layers:["bnd-fill"]}).length)unfocus()});
  let back=null,focus=null,focusTo=null,cap=null,moved=false;
  const capHTML=id=>{const rows=[...new Map(uses[id].map(u=>[u.s.sid,u])).values()].sort((a,c)=>a.s.sid.localeCompare(c.s.sid));
@@ -259,8 +261,9 @@ async function glMap(mv,ids,uses){
   const one=stSites[code].ids.length===1;
   map.fitBounds(stateBox(code),{padding:pad(),maxZoom:one?10:13,duration:1600,essential:true});map.once("moveend",()=>selZ=map.getZoom())};
  map.on("click","st-fill",e=>{if(!STATES_ON||!overview())return;const c=e.features[0]?.properties.code;if(stSites[c])goState(c)});
- map.on("zoomend",()=>{if(sel&&selZ&&map.getZoom()<selZ-1.2){fs(sel,{sel:false});sel=null;selZ=0}});
- addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(focus)unfocus();else if(sel){fs(sel,{sel:false});sel=null;map.fitBounds(b,{padding:pad(),duration:1400})}});
+ // zooming back out of a state (or to the widest zoom) ends the state view, so the marks group again
+ map.on("zoomend",()=>{if(sel&&selZ&&(map.getZoom()<selZ-1.2||map.getZoom()<=map.getMinZoom()+.35)){fs(sel,{sel:false});sel=null;selZ=0;window.__glMode?.()}});
+ addEventListener("keydown",e=>{if(e.key!=="Escape"||!window.__gl)return;if(focus)unfocus();else if(sel)window.__glHome()});
  map.on("zoomend",()=>{if(focus&&map.getZoom()<13){back=null;clearFocus()}});
  const IA=p=>p==="ia"||p==="dia"; // Interior Architecture studios: a ring; Architecture: a solid dot
  const sms=[];
@@ -285,7 +288,7 @@ async function glMap(mv,ids,uses){
   el.addEventListener("dblclick",e=>{e.stopPropagation();e.preventDefault();clearTimeout(t);focusSite(id0)});
   const mk=new maplibregl.Marker({element:el}).setLngLat(at).addTo(map);
   el.setAttribute("aria-label",`${P.u.s.title||P.u.s.name}, ${label(P.u.i)}. Click to zoom in to the state.`);
-  return {mk,at}});
+  return {mk,at,k:"studio",ia:IA(P.u.i.p.id),pins:P.pins}});
  // keep marks (dots and ×) at least SP px apart on screen: marks on the same spot start on a small ring, then
  // overlapping ones are pushed apart a few times. Each mark's offset is applied to its marker (and its city label).
  const SP=14;
@@ -293,8 +296,8 @@ async function glMap(mv,ids,uses){
   const same={};q.forEach((p,k)=>{const key=Math.round(p.x)+","+Math.round(p.y);(same[key]=same[key]||[]).push(k)});
   Object.values(same).forEach(m=>{if(m.length<2)return;m.forEach((k,n)=>{const a=-Math.PI/2+n*2*Math.PI/m.length;q[k].x+=SP*.6*Math.cos(a);q[k].y+=SP*.6*Math.sin(a)})});
   for(let it=0;it<40;it++){let moved=false;
-   for(let a=0;a<q.length;a++)for(let b=a+1;b<q.length;b++){const dx=q[b].x-q[a].x,dy=q[b].y-q[a].y,d=Math.hypot(dx,dy)||.01;
-    if(d<SP){const f=(SP-d)/2/d;q[a].x-=dx*f;q[a].y-=dy*f;q[b].x+=dx*f;q[b].y+=dy*f;moved=true}}
+   for(let a=0;a<q.length;a++)for(let b=a+1;b<q.length;b++){const dx=q[b].x-q[a].x,dy=q[b].y-q[a].y,d=Math.hypot(dx,dy)||.01,sp=SP*((list[a].gr?1.6:.5)+(list[b].gr?1.6:.5)); // group marks need room for their count
+    if(d<sp){const f=(sp-d)/2/d;q[a].x-=dx*f;q[a].y-=dy*f;q[b].x+=dx*f;q[b].y+=dy*f;moved=true}}
    if(!moved)break}
   list.forEach((p,k)=>{const off=[q[k].x-o[k].x,q[k].y-o[k].y];p.mk.setOffset(off);p.arr?.setOffset(off)})};
  let spreadAll=()=>spreadSet(pms);
@@ -385,13 +388,53 @@ async function glMap(mv,ids,uses){
  if(map.loaded())addHit();else map.once("load",()=>setTimeout(addHit,0));
  map.on("move",placeCL);map.on("resize",placeCL);
  const zin=()=>box.classList.toggle("zin",map.getZoom()>=9);map.on("zoom",zin);zin();
- // On the opening map, marks in Kuala Lumpur (UCSI and the city) are left out so the other states read; they show once zoomed in.
- const KLre=/Kuala Lumpur/i;
- const tagKL=()=>{if(!map.getLayer("st-fill"))return;[...pms,...xms].forEach(m=>{const p=map.project(m.at);let f=map.queryRenderedFeatures(p,{layers:["st-fill"]})[0];
-   for(let r=4;!f&&r<=16;r+=4)f=map.queryRenderedFeatures([[p.x-r,p.y-r],[p.x+r,p.y+r]],{layers:["st-fill"]})[0];
-   m.kl=!!f&&KLre.test(f.properties.name||f.properties["name:en"]||"");m.mk.getElement().classList.toggle("kl",m.kl)});spreadAll()};
- map.once("idle",tagKL);
- spreadAll=()=>{const ov=overview();spreadSet([...(ov?pms:sms),...xms].filter(m=>!(ov&&m.kl)));xms.forEach(x=>x.arr?.getElement().place())};
+ // ---- State groups (S9): on the opening map, the marks in one Malaysian state (or one country abroad) become one
+ // mark with a small count beside it. Clicking it zooms to the state, where every dot and × shows on its own. ----
+ xms.forEach(m=>m.k="project");
+ // the state under a mark, read from the map's own boundaries (only for marks on screen; the rest are read when panned to)
+ // Kuala Lumpur is too small for the map's own boundaries at the opening zoom (a triangle there), so it is checked
+ // first against this simplified outline (OpenStreetMap relation 2939672, simplified to ~400 m).
+ const KLPOLY=[[101.6151,3.153],[101.6295,3.1307],[101.6465,3.1283],[101.6433,3.1185],[101.6526,3.1098],[101.6591,3.1129],[101.6637,3.0862],[101.646,3.0713],[101.6517,3.0672],[101.6481,3.0571],[101.6594,3.0587],[101.6593,3.0495],[101.6513,3.0461],[101.6786,3.0415],[101.7081,3.046],[101.7134,3.0539],[101.7235,3.0334],[101.7307,3.0352],[101.7305,3.0549],[101.7496,3.055],[101.7448,3.0846],[101.7535,3.1044],[101.7381,3.1136],[101.7409,3.1241],[101.735,3.1356],[101.7509,3.1604],[101.7351,3.1644],[101.7311,3.1736],[101.734,3.1782],[101.7502,3.1758],[101.7585,3.1874],[101.7386,3.216],[101.7439,3.2282],[101.74,3.2333],[101.7239,3.2291],[101.7148,3.2129],[101.7025,3.2167],[101.6968,3.2283],[101.6722,3.2281],[101.6642,3.2446],[101.6404,3.2318],[101.6364,3.2161],[101.6187,3.1967],[101.6151,3.153]];
+ const inPoly=([x,y],P)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [xi,yi]=P[i],[xj,yj]=P[j];if(yi>y!==yj>y&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
+ const regionAt=at=>{if(inPoly(at,KLPOLY))return {code:"MY-14",name:"Kuala Lumpur",my:true};
+  const p=map.project(at),W=MV().clientWidth,H=MV().clientHeight;if(p.x<0||p.y<0||p.x>W||p.y>H)return null;
+  const q=(L,R)=>{let f=map.queryRenderedFeatures(p,{layers:[L]})[0];for(let r=4;!f&&r<=R;r+=4)f=map.queryRenderedFeatures([[p.x-r,p.y-r],[p.x+r,p.y+r]],{layers:[L]})[0];return f};
+  const nm=f=>f.properties["name:en"]||f.properties.name||"";
+  let f=q("st-fill",24);if(f&&String(f.properties.code)==="MY-14")return {code:"MY-10",name:"Selangor",my:true}; // round KL, outside its outline
+  if(f)return {code:String(f.properties.code||f.id),name:nm(f).replace(/^(Wilayah Persekutuan|Federal Territory of)\s+/i,""),my:true};
+  f=q("land",16);if(f&&f.properties.iso_a2!=="MY")return {code:String(f.properties.code||f.id),name:nm(f),my:false};return null};
+ const G={};let gms=[];
+ const kOn=k=>tabs.querySelector(`[data-l=${k}]`).getAttribute("aria-pressed")==="true";
+ const nOf=(n,w)=>n+" "+w+(n===1?"":"s");
+ const regroup=()=>{gms.forEach(g=>g.mk.remove());gms=[];Object.keys(G).forEach(k=>delete G[k]);
+  [...pms,...xms].forEach(m=>{m.gin=false;m.mk.getElement().classList.remove("gin");if(m.st)(G[m.st.code]=G[m.st.code]||{...m.st,ms:[]}).ms.push(m)});
+  Object.entries(G).forEach(([code,g])=>{if(g.ms.length<2)return; // a state with one mark keeps it as it is
+   const on=g.ms.filter(m=>kOn(m.k)),ss=on.filter(m=>m.k==="studio"),ns=ss.length,nx=on.length-ns,n=on.length||g.ms.length;
+   const dot=ns>0||!on.length&&g.ms.some(m=>m.k==="studio");
+   const el=document.createElement("button");el.type="button";
+   el.className=(dot?"gd pd":"gx")+" gg"+(dot&&ns&&ss.every(m=>m.ia)?" gi":"")+(on.length?"":" off");
+   el.innerHTML=`<span class="gn" aria-hidden="true">${n}</span>`;
+   // the group sits on the real mark nearest the middle of its marks
+   const cx=g.ms.reduce((a,m)=>a+m.at[0],0)/g.ms.length,cy=g.ms.reduce((a,m)=>a+m.at[1],0)/g.ms.length;
+   const at=g.ms.map(m=>m.at).sort((a,c)=>Math.hypot(a[0]-cx,a[1]-cy)-Math.hypot(c[0]-cx,c[1]-cy))[0];
+   const what=[ns||!on.length?nOf(ns||g.ms.filter(m=>m.k==="studio").length,"studio"):"",nx?nOf(nx,"project"):""].filter(x=>x&&!/^0 /.test(x)).join(" · ");
+   el.addEventListener("mouseenter",()=>{if(focus)return;const tip=$("#tip");tip.innerHTML=`<div><b>${esc(g.name)}</b><i>${esc(what)}</i><span>Click to see them all</span></div>`;tip.classList.add("on");placeTip(el)});
+   el.addEventListener("mouseleave",hide);el.addEventListener("focus",()=>el.dispatchEvent(new Event("mouseenter")));el.addEventListener("blur",hide);
+   el.addEventListener("click",e=>{e.stopPropagation();goGroup(code)});el.addEventListener("dblclick",e=>{e.stopPropagation();e.preventDefault()});
+   const mk=new maplibregl.Marker({element:el}).setLngLat(at).addTo(map);el.setAttribute("aria-label",`${g.name}: ${what}. Click to zoom in to the state.`);
+   g.ms.forEach(m=>{m.gin=true;m.mk.getElement().classList.add("gin")});gms.push({mk,at,code,gr:1})})};
+ // a state group: zoom to fit the state (its outline shows faintly) with all its marks
+ const goGroup=code=>{const g=G[code];if(!g)return;hide();clearFocus();back=null;if(sel)fs(sel,{sel:false});sel=code;selZ=0;if(g.my)fs(code,{sel:true});moved=true;
+  const bb=new maplibregl.LngLatBounds();
+  if(code==="MY-14")KLPOLY.forEach(pt=>bb.extend(pt));else if(g.my)map.querySourceFeatures("c",{sourceLayer:"administrative",filter:["==",["get","code"],code]}).forEach(f=>{
+   const gm=f.geometry,polys=gm.type==="Polygon"?[gm.coordinates]:gm.coordinates;polys.forEach(p=>p[0].forEach(pt=>bb.extend(pt)))});
+  g.ms.forEach(m=>bb.extend(m.at));
+  mode();map.fitBounds(bb,{padding:pad(),maxZoom:13,duration:1600,essential:true});map.once("moveend",()=>{if(sel===code)selZ=map.getZoom()})};
+ const tagAll=()=>{if(!map.getLayer("st-fill")||!overview())return;let n=0;
+  [...pms,...xms].forEach(m=>{if(m.st)return;const r=regionAt(m.at);if(r){m.st=r;n++}});if(n){regroup();spreadAll()}};
+ map.on("idle",tagAll);
+ tabs.addEventListener("click",()=>{regroup();spreadAll()});
+ spreadAll=()=>{const ov=overview();spreadSet(ov?[...pms,...xms].filter(m=>!m.gin).concat(gms):[...sms,...xms]);xms.forEach(x=>x.arr?.getElement().place())};
  map.on("zoom",spreadAll);map.on("moveend",spreadAll);spreadAll();
  map.on("movestart",hide);
  map.on("dragstart",()=>moved=true);map.on("zoomstart",e=>{if(e.originalEvent)moved=true});

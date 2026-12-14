@@ -196,7 +196,11 @@ body.home #foot{display:none}
 .gd::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;border:1px solid #e9e8e3;opacity:0;transition:opacity .25s}
 .gd.on::after,.gd:focus-visible::after{opacity:1}
 .mapv.ov .gd:not(.pd),.mapv:not(.ov) .gd.pd{visibility:hidden;pointer-events:none}
-.mapv.ov .kl{visibility:hidden;pointer-events:none} /* opening map: Kuala Lumpur marks wait until zoomed in */
+/* opening map: the marks of a state with several sit inside one group mark (.gg) with a small count (.gn); zoomed in, they show on their own */
+.mapv.ov .gin,.mapv:not(.ov) .gg{visibility:hidden;pointer-events:none}
+.gg .gn{position:absolute;left:calc(50% + 7px);top:-2px;font:400 10px/1 "Geist Mono",monospace;letter-spacing:0;color:#8f8e88;pointer-events:none;transition:color .25s}
+.gx.gg .gn{left:calc(50% + 6px)}
+.gg:hover .gn,.gg:focus-visible .gn{color:#e9e8e3}
 .gd.pd:hover::after{opacity:1}
 .tip span.me{color:#f2f2ee}
 .mapv.hov .gd:not(.on):not(:focus-visible)::before{background:#6b6a65}
