@@ -407,12 +407,18 @@ section.s{border-top:1px solid var(--ink);padding:clamp(40px,5vw,72px) 0 clamp(7
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 /* People (S10 b): the A–Z list and a person's grid */
 .stf{list-style:none;margin:0;padding:0;columns:3 260px;column-gap:28px}
-.stf li{break-inside:avoid;border-top:1px solid var(--rule)}
-.stf a{display:block;padding:10px 0 12px;text-decoration:none}
-.stf a:hover b{text-decoration:underline}
+.stf>li{break-inside:avoid;border-top:1px solid var(--rule)}
+.stf summary{display:block;list-style:none;cursor:pointer;padding:10px 0 12px}
+.stf summary::-webkit-details-marker{display:none}
+.stf summary:hover b,.stf details[open] summary b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .stf b{display:block;font-weight:400;font-size:15px;line-height:1.4}
-.stf .lab{display:block}
-.stf .rl{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:12px}.stf .rl>span:last-child{margin-left:auto}.stf .rl>span:last-child{white-space:nowrap}
+.stf b .nw{white-space:nowrap}.stf b .n{display:inline-block;margin-left:4px;font-size:10px;letter-spacing:0;color:var(--mute);opacity:.75;white-space:nowrap;vertical-align:1px}
+.stf summary>.lab{display:block}
+.stf details ul{list-style:none;margin:0 0 14px;padding:0}
+.stf details li a{display:block;padding:5px 0;font-size:14px;line-height:1.4;text-decoration:none}
+.stf details li a:hover{text-decoration:underline}
+.stf details li .lab{display:block}
+.stf details li.all a{padding-top:8px}
 .vh .lede .sub{color:var(--mute)}
 .stw{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px 14px}
 .stw a{display:block;text-decoration:none}
