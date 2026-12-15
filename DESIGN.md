@@ -45,7 +45,7 @@ The site is calm and restrained (内敛), using the AA School front page as its 
   - A back link `.pjb`.
 - **Sections `vGroup`/`vPub`:** a side menu `.pmenu` with counts, then cards `.card` by year (an image slider, h3, date and place, a short text, and "Open project →").
 - **Sites `vSites`:** plain table `.reg.stack`.
-- **People `vPeople`** (menu, after Publication): `#people` is an A–Z list in three columns (`.stf`: name, job title and count in mono grey, a hairline above each); `#people-<id>` has the name as the title, job title and roles from the site as the lede, then a grid of square thumbnails (`.stw`, 200 px min, two across on phones): a project photo or the studio's first student image, or a black cover with the white slot label when a studio has none; date and section in mono grey, title below. On phones under 480 px the five menu items wrap to two right-aligned rows.
+- **People `vPeople`** (menu, after Publication): `#people` is an A–Z list in three columns (`.stf`: name, then job title with the short count "Studio 4 · Project 3" at the right of the same mono grey line, a hairline above each); `#people-<id>` has the name as the title, job title and roles from the site as the lede, then a grid of square thumbnails (`.stw`, 200 px min, two across on phones): a project photo or the studio's first student image, or a black cover with the white slot label when a studio has none; date and section in mono grey, title below. On phones under 480 px the five menu items wrap to two right-aligned rows.
 
 ## Map style (MapLibre GL 4.7.1 + MapTiler vector tiles)
 - Sea `#121212`. Land is `#1b1b1a` for Malaysia and `#151514` for other countries. Coast lines are `#4a4a46` for Malaysia and `#262624` for others. Rivers and lakes from zoom 9 are `#121212`.

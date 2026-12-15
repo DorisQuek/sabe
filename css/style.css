@@ -410,6 +410,7 @@ section.s{border-top:1px solid var(--ink);padding:clamp(40px,5vw,72px) 0 clamp(7
 .stf a:hover b{text-decoration:underline}
 .stf b{display:block;font-weight:400;font-size:15px;line-height:1.4}
 .stf .lab{display:block}
+.stf .rl{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:12px}.stf .rl>span:last-child{margin-left:auto}.stf .rl>span:last-child{white-space:nowrap}
 .vh .lede .sub{color:var(--mute)}
 .stw{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px 14px}
 .stw a{display:block;text-decoration:none}
