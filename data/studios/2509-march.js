@@ -1,7 +1,7 @@
 /* September 2025 semester (2509), Master of Architecture. Sources: the MEA1058 Integrated Architecture Design 2 briefs for Projects 1–3, and the Design Thesis Manual for MEA2018 and MEA2068 (SharePoint E-Filing, Sep 2025 – Jan 2026). Leads from each course's CO and TP: MEA1058 coordinator Teoh Chee Keong; MEA2018 (TP) and MEA2068 (CO) Chia Lin Lin. Template: data/README.md */
 {
 const S=[
-{id:"sem-2",y:1,no:"Semester 2",name:"Integrated Architecture Design 2",code:"MEA1058",lead:"Teoh Chee Keong",town:"KL",sites:["kampung-baru"],pins:["kampung-baru"],
+{id:"sem-2",y:1,no:"Semester 2",name:"Integrated Architecture Design 2",code:"MEA1058",lead:"Assistant Professor Teoh Chee Keong",town:"KL",sites:["kampung-baru"],pins:["kampung-baru"],
  title:"Placemaking in the High-Rise City",sub:"vertical housing that keeps the spirit of the kampung",site:"Kampung Baru, Kuala Lumpur",
  trips:[{t:"International Workshop with Universitas Multimedia Nusantara, on Kampung Baru"}],
  head:"A low-rise Malay enclave surrounded by the Kuala Lumpur skyline, and the towers that may come next.",
@@ -10,7 +10,7 @@ const S=[
      "Each student then proposes a 20–30 storey mixed-use tower, Housing + 1: housing forms at least half of the floor area, with 15–20% of it affordable, and one more function such as a market, library, gallery, co-working space or school opens the building to the neighbourhood. A master plan with concept, low-carbon, services, structural and feasibility strategies goes to an open jury.",
      "The scheme is developed with a direct link to public transport, multi-level public spaces, sky gardens and communal terraces, coordinated drawings and construction details, and building-services diagrams prepared with the Integrated Building Systems module, ending in a 1:200 or 1:100 model and a portfolio."],
  p:[{w:20,t:"High-Rise Architecture: Issues Framework",site:[]},{w:30,t:"Contextual Analysis and Urban Design Strategies in Kampung Baru",site:["kampung-baru"]},{w:30,t:"Schematic Design Development: Placemaking in the High-Rise City",site:["kampung-baru"]}]},
-{id:"sem-3",y:2,no:"Semester 3",name:"Design Thesis 1",code:"MEA2018",lead:"Chia Lin Lin",town:"KL",sites:["plaza-rakyat","taman-connaught","xiao-en-nilai"],pins:["plaza-rakyat","taman-connaught","xiao-en-nilai"],
+{id:"sem-3",y:2,no:"Semester 3",name:"Design Thesis 1",code:"MEA2018",lead:"Assistant Professor Ar. Chia Lin Lin",town:"KL",sites:["plaza-rakyat","taman-connaught","xiao-en-nilai"],pins:["plaza-rakyat","taman-connaught","xiao-en-nilai"],
  title:"Design Thesis 1",sub:"a thesis topic, a site and a schematic design",site:"Sites chosen by each student",
  trips:[],
  head:"Each student finds a critical issue and the kind of building that could answer it.",
@@ -23,7 +23,7 @@ const S=[
   {who:"Puveryanca Priya",imgs:["img/p/2509-march-sem-3/puveryanca-priya/01.jpg","img/p/2509-march-sem-3/puveryanca-priya/02.jpg","img/p/2509-march-sem-3/puveryanca-priya/03.jpg","img/p/2509-march-sem-3/puveryanca-priya/04.jpg","img/p/2509-march-sem-3/puveryanca-priya/05.jpg"]},
   {who:"Gwendolyn Chan Mei Yee",imgs:["img/p/2509-march-sem-3/gwendolyn-chan-mei-yee/01.jpg","img/p/2509-march-sem-3/gwendolyn-chan-mei-yee/02.jpg","img/p/2509-march-sem-3/gwendolyn-chan-mei-yee/03.jpg","img/p/2509-march-sem-3/gwendolyn-chan-mei-yee/04.jpg","img/p/2509-march-sem-3/gwendolyn-chan-mei-yee/05.jpg"]}],
  p:[{w:20,t:"Design Topic Declaration",site:[]},{w:30,t:"Pre-Design Studies",site:[]},{w:50,t:"Schematic Design Proposal",site:[]}]},
-{id:"sem-4",y:2,no:"Semester 4",name:"Design Thesis 2",code:"MEA2068",lead:"Chia Lin Lin",town:"KL",sites:["miri","bakar-batu"],pins:["miri","bakar-batu"],
+{id:"sem-4",y:2,no:"Semester 4",name:"Design Thesis 2",code:"MEA2068",lead:"Assistant Professor Ar. Chia Lin Lin",town:"KL",sites:["miri","bakar-batu"],pins:["miri","bakar-batu"],
  title:"Design Thesis 2",sub:"from schematic design to a resolved building",site:"Sites chosen by each student",
  trips:[],
  head:"The thesis is carried through to a competent design at LAM Part II level.",

@@ -169,7 +169,8 @@ function vSites(){
 
 function vPeople(){
  const ppl={};Object.values(INT).forEach(i=>i.studios.forEach(s=>s.lead.replace(/^.*?with /,m=>m.replace(/, with /,", ")).split(/,\s*|\s+and\s+|\s+with\s+/).map(x=>x.trim()).filter(Boolean).forEach(n=>(ppl[n]=ppl[n]||[]).push(`<a href="#${s.sid}">${i.code} ${esc(s.no.replace("Semesters 5–6 · ",""))} · ${esc(s.name)}</a>`))));
- const names=Object.keys(ppl).sort((a,b)=>a.replace(/^(Ms|Mr|Dr|Ar\.?|AP|Asst Prof\.?)\s+/,"").localeCompare(b.replace(/^(Ms|Mr|Dr|Ar\.?|AP|Asst Prof\.?)\s+/,"")));
+ const bare=n=>n.replace(/^(?:(?:(?:Assistant|Associate|Asst\.?|Assoc\.?) )?Prof(?:essor|\.)?\s+|(?:Ms|Mr|I?Dr|Ar\.?|AP|Ts\.?|Sr)\s+)+/,"");
+ const names=Object.keys(ppl).sort((a,b)=>bare(a).localeCompare(bare(b)));
  view.innerHTML=head([["Home","#home"],["People","#people"]],"People","Everyone who has led or taught a studio, A to Z, with the studios they ran. Names are as printed on the briefs.")+
  `<div class="wrap"><table class="reg stack"><thead><tr><th>Name</th><th>Studios</th></tr></thead><tbody>${names.map(n=>`<tr><td><b>${esc(n)}</b></td><td>${ppl[n].join("<br>")}</td></tr>`).join("")}</tbody></table></div>`;
 }

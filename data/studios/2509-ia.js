@@ -1,7 +1,7 @@
 /* September 2025 semester (2509), Degree Interior Architecture. Source: AB416 IA Design 4 briefs PB01–PB03. Template: data/README.md */
 {
 const S=[
-{id:"sem-4",y:2,no:"Semester 4",name:"Design Studio 4",code:"AB416",lead:"Lim Ker Chwing and Doris Quek",town:"TPG",sites:["ksp-warehouse"],pins:["ksp-warehouse"],
+{id:"sem-4",y:2,no:"Semester 4",name:"Design Studio 4",code:"AB416",lead:"Lim Ker Chwing and Doris Quek Shu Han",town:"TPG",sites:["ksp-warehouse"],pins:["ksp-warehouse"],
  title:"Temporary Habitats",sub:"a traveller's lodge as community commons",site:"Koperasi Nelayan, the former railway warehouse, Kuala Sepetang",
  trips:[{t:"A weekend stay in a hostel, hotel or guesthouse, measured as a study site"},{t:"Kuala Sepetang: the Koperasi Nelayan warehouse and the town's commons"}],
  head:"How travellers live for a few nights, and how a stay can root itself in a town.",

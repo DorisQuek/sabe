@@ -1,7 +1,7 @@
 /* May 2026 semester (2605), Diploma in Architecture. Sources: the briefs of AI113 (Project 1), AD414 (P1–P4), AD514 (PB01–PB03) and AD614 (PB01–PB02) (SharePoint Diploma 2.0 E-Filing, May–September 2026, Architecture Design Stream). Course titles and leads from each course outline (CO) and teaching plan (TP) (Doris, 2026-12-14). Template: data/README.md */
 {
 const S=[
-{id:"sem-1",y:1,no:"Semester 1",name:"Introduction to Design Principles",code:"AI113",lead:"Yushazila Yusuf",town:"KL",sites:[],pins:[],
+{id:"sem-1",y:1,no:"Semester 1",name:"Introduction to Design Principles",code:"AI113",lead:"Yushazila Binti Yusuf",town:"KL",sites:[],pins:[],
  title:"Observing",sub:"point, line, plane and volume, read from a musical instrument",site:"Studio-based, UCSI University, Kuala Lumpur",
  trips:[],
  head:"The first design course starts by looking closely at one object.",
@@ -9,7 +9,7 @@ const S=[
  ex:["In small groups, students choose instruments from three families, strings, percussion, and wind and brass, and make an A2 research poster on each one's origin, shape, structure, proportion, material, rhythm and the keywords it suggests.",
      "Working alone, each student abstracts their instrument into nine 21 cm squares: an image of the element, then point, line, their combination, contrast as plane in levels and in mass, vertical and horizontal elements, a volume and an inverted volume, arranged on an A1 board."],
  p:[{w:100,t:"Observing",site:[]}]},
-{id:"sem-2",y:1,no:"Semester 2",name:"Architecture Design Studio 1",code:"AD414",lead:"Sukhjit Sidhu",town:"GPG",area:150,scale:"1:100 → 150 sqm",sites:["gopeng-himalaya"],pins:["gopeng-himalaya"],
+{id:"sem-2",y:1,no:"Semester 2",name:"Architecture Design Studio 1",code:"AD414",lead:"Sukhjit Kaur Sidhu",town:"GPG",area:150,scale:"1:100 → 150 sqm",sites:["gopeng-himalaya"],pins:["gopeng-himalaya"],
  title:"The Animal, the Human, the Boundary",sub:"a dwelling in the jungle of Gopeng, where animals roam free",site:"Jungle landscape of Gopeng, Perak",
  trips:[{t:"Gopeng, a full day of site observation, from dawn to dusk"}],
  head:"The first design is not a building but a boundary.",
@@ -18,7 +18,7 @@ const S=[
      "After a full day observing the site, its climate, terrain, vegetation, sound, light and traces of animals and people, each student chooses a micro-site and develops a dwelling strategy for humans who stay protected while animals move freely around them.",
      "The strategy becomes a resolved dwelling of 100–150 sqm built mainly in timber, metal or brick, showing how it stands, touches the ground, is constructed, protects its occupants and works passively in the tropical jungle, ending in a portfolio and a class exhibition."],
  p:[{w:15,t:"The Animal, the Human, the Boundary",site:[]},{w:25,t:"Dwelling as Negotiation",site:["gopeng-himalaya"]},{w:50,t:"Dwelling as Tectonic Apparatus",site:["gopeng-himalaya"]},{w:10,t:"Portfolio and Exhibition",site:[]}]},
-{id:"sem-3",y:2,no:"Semester 3",name:"Architectural Design Studio II",code:"AD514",lead:"Noor Fatehah Mat Sood and Nor Syawallina Azman",town:"GPG",scale:"1:100 / 1:75, two floors",sites:["gopeng-himalaya"],pins:["gopeng-himalaya"],
+{id:"sem-3",y:2,no:"Semester 3",name:"Architectural Design Studio II",code:"AD514",lead:"Noor Fatehah Binti Mat So'od and Nor Syawallina Binti Azman",town:"GPG",scale:"1:100 / 1:75, two floors",sites:["gopeng-himalaya"],pins:["gopeng-himalaya"],
  title:"Reimagining Gopeng",sub:"a retail and experience hub for an adventure town",site:"Himalaya Glamping Park, Gopeng, Perak",
  trips:[{t:"Himalaya Glamping Park, Gopeng, group site analysis"}],
  head:"Tin-mining memories and a future as a place for caves, rivers and the outdoors.",
