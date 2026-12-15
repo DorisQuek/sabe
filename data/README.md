@@ -85,7 +85,7 @@ Optional page parts: `draw` (drawings, `img/p/<id>/d01.jpg`…) with `drawT` (th
 
 ## Staff (the People page)
 
-`data/staff.js` holds `STAFF`: every SABE staff member as the UCSI SABE staff directory prints them, `{id, name, role}` (name with titles, job title; no emails, phones or photos). The People page lists each one who is named in the data, with a grid of their studios and projects, found by name in studio `lead`, in project-page `facts` rows Lecturer(s), Tutor(s) and Design team, and anywhere else in a project entry. Nothing else needs adding: write the name in the directory form and the studio or project appears on that person's page. A new staff member needs one line in `STAFF`; someone not in the directory is not listed (Doris, 2026-12-15).
+`data/staff.js` holds `STAFF`: every SABE staff member as the UCSI SABE staff directory prints them, `{id, name, role, rank}` (name with titles, job title; no emails, phones or photos). `rank` is optional and puts people on top of the People list, lowest first (1 Deputy Dean, 2 Heads of Department, 3 Head of Research and Postgraduate Studies, 4 Head of FIQA); people with no rank follow A–Z. The People page lists each one who is named in the data, with a grid of their studios and projects, found by name in studio `lead`, in project-page `facts` rows Lecturer(s), Tutor(s) and Design team, and anywhere else in a project entry. Nothing else needs adding: write the name in the directory form and the studio or project appears on that person's page. A new staff member needs one line in `STAFF`; someone not in the directory is not listed (Doris, 2026-12-15).
 
 ## Images
 

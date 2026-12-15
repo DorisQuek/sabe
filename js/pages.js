@@ -191,12 +191,12 @@ function staffIndex(){
  const pw=e=>({key:e.id,href:e.page?"#"+e.id:"#"+e.cat,t:e.t,when:fmtYM(e.ym),ym:e.ym,img:e.imgs&&e.imgs[0]||"",lab:CATS[e.cat].t});
  COMM.forEach(e=>(e.page&&e.page.facts||[]).forEach(f=>{const r=!f[2]&&STROLE.find(([re])=>re.test(f[0]));if(r)stSplit(f[1]).forEach(n=>put(n,pw(e),r[1]))}));
  Object.values(P).forEach(p=>{const nm=stBare(p.name);COMM.forEach(e=>{if(!p.works.some(x=>x.key===e.id)&&JSON.stringify(e).includes(nm)){p.works.push(pw(e));p.did.add("Project team")}});p.works.sort((a,b)=>b.ym.localeCompare(a.ym))});
- return Object.values(P).filter(p=>p.works.length).sort((a,b)=>stBare(a.name).localeCompare(stBare(b.name)));
+ return Object.values(P).filter(p=>p.works.length).sort((a,b)=>(a.rank||99)-(b.rank||99)||stBare(a.name).localeCompare(stBare(b.name)));
 }
 function vPeople(id){
  const all=staffIndex(),p=id&&all.find(x=>x.id===id);
  const count=p=>{const s=p.works.filter(w=>w.studio).length,j=p.works.length-s;return [s&&s+(s>1?" studios":" studio"),j&&j+(j>1?" projects":" project")].filter(Boolean).join(" · ")};
- if(!p){view.innerHTML=head([["Home","#home"],["People","#people"]],"People","Everyone at SABE who has led a studio or worked on a project, A to Z. Names and roles as the UCSI SABE staff directory gives them.")+
+ if(!p){view.innerHTML=head([["Home","#home"],["People","#people"]],"People","Everyone at SABE who has led a studio or worked on a project: the Deputy Dean and Heads first, then A to Z. Names and roles as the UCSI SABE staff directory gives them.")+
   `<div class="wrap"><ul class="stf">${all.map(p=>`<li><details><summary><b>${esc(p.name.replace(/\s+\S+$/,""))} <span class="nw">${esc(p.name.split(/\s+/).pop())}<span class="lab n">[${p.works.length}]</span></span></b><span class="lab">${esc(p.role)}</span></summary><ul>${p.works.map(w=>`<li><a href="${esc(w.href)}"><span class="lab">${esc(w.when)}</span>${esc(w.studio?w.lab+" · "+w.t:w.t)}</a></li>`).join("")}<li class="all"><a class="lab" href="#people-${p.id}">All work →</a></li></ul></details></li>`).join("")}</ul></div>`;return}
  view.innerHTML=head([["Home","#home"],["People","#people"],[stBare(p.name),"#people-"+p.id]],esc(p.name),`${esc(p.role)}<br><span class="sub">${esc([...p.did].join(" · "))}</span>`)+
   `<div class="wrap"><p class="lab">${count(p)}</p><ul class="stw">${p.works.map(w=>`<li><a href="${esc(w.href)}">${w.img?`<span class="th"><img src="${esc(w.img)}" alt="" loading="lazy"></span>`:`<span class="th blk"><b>${esc(w.lab)}</b></span>`}<span class="lab">${esc(w.when)}${w.studio?"":" · "+esc(w.lab)}</span><span class="wt">${esc(w.studio?w.lab+" · "+w.t:w.t)}</span></a></li>`).join("")}</ul></div>`;

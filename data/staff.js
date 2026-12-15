@@ -1,14 +1,15 @@
 /* SABE staff, as the UCSI SABE staff directory prints them (ucsiuniversity.edu.my › Staff › School of Architecture & Built Environment, read 2026-12-15):
  name with titles and job title only (no emails, phone numbers or photos). id = the name without titles, lowercase with hyphens.
- The People page lists every person here who is named in the data (studio leads, project staff rows), with what they worked on. */
+ The People page lists every person here who is named in the data (studio leads, project staff rows), with what they worked on.
+ rank (optional) puts people on top of the People list, lowest first: 1 Deputy Dean, 2 Heads of Department, 3 Head of Research and Postgraduate Studies, 4 Head of FIQA (Doris, 2026-12-15); the same rank sorts A–Z, and everyone without a rank follows A–Z. */
 const STAFF=[
- {id:"teoh-chee-keong",name:"Assistant Professor Teoh Chee Keong",role:"Deputy Dean"},
- {id:"wong-leong-yee",name:"Dr Wong Leong Yee",role:"Head of Research and Postgraduate Studies"},
- {id:"khoo-sui-lai",name:"Assistant Professor Ts Sr Khoo Sui Lai",role:"Head of Department, Quantity Surveying"},
- {id:"james-lim-chin-wai",name:"James Lim Chin Wai",role:"Head of Department, Architecture"},
- {id:"lim-ker-chwing",name:"Lim Ker Chwing",role:"Head of Department, Interior Architecture"},
- {id:"nor-syawallina-binti-azman",name:"Nor Syawallina Binti Azman",role:"Head of Department, Diploma Studies"},
- {id:"chan-chiew-chuen",name:"Ts Chan Chiew Chuen",role:"Head of FIQA"},
+ {id:"teoh-chee-keong",rank:1,name:"Assistant Professor Teoh Chee Keong",role:"Deputy Dean"},
+ {id:"wong-leong-yee",rank:3,name:"Dr Wong Leong Yee",role:"Head of Research and Postgraduate Studies"},
+ {id:"khoo-sui-lai",rank:2,name:"Assistant Professor Ts Sr Khoo Sui Lai",role:"Head of Department, Quantity Surveying"},
+ {id:"james-lim-chin-wai",rank:2,name:"James Lim Chin Wai",role:"Head of Department, Architecture"},
+ {id:"lim-ker-chwing",rank:2,name:"Lim Ker Chwing",role:"Head of Department, Interior Architecture"},
+ {id:"nor-syawallina-binti-azman",rank:2,name:"Nor Syawallina Binti Azman",role:"Head of Department, Diploma Studies"},
+ {id:"chan-chiew-chuen",rank:4,name:"Ts Chan Chiew Chuen",role:"Head of FIQA"},
  {id:"mohd-tajuddin-bin-mohd-rasdi",name:"Professor Dr Mohd. Tajuddin Bin Mohd. Rasdi",role:"Professor"},
  {id:"nangkula-utaberta",name:"Professor Ts Dr Nangkula Utaberta",role:"Professor"},
  {id:"michael-patrice-sebastien-gibert",name:"Assistant Professor Dr Michael Patrice Sebastien Gibert",role:"Assistant Professor"},
