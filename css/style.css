@@ -203,6 +203,8 @@ body.home #foot{display:none}
 .gg .gn{position:absolute;left:calc(50% + 7px);top:-2px;font:400 10px/1 "Geist Mono",monospace;letter-spacing:0;color:#8f8e88;pointer-events:none;transition:color .25s}
 .gx.gg .gn{left:calc(50% + 6px)}
 .gg:hover .gn,.gg:focus-visible .gn{color:#e9e8e3}
+/* Kuala Lumpur, the one group: a bigger mark */
+.gd.gk::before{width:10px;height:10px}.gd.gk::after{width:20px;height:20px}.gd.gk .gn{left:calc(50% + 9px);top:-4px;font-size:11px}
 .gd.pd:hover::after{opacity:1}
 .tip span.me{color:#f2f2ee}
 .mapv.hov .gd:not(.on):not(:focus-visible)::before{background:#6b6a65}

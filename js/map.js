@@ -409,11 +409,11 @@ async function glMap(mv,ids,uses){
  const nOf=(n,w)=>n+" "+w+(n===1?"":"s");
  const regroup=()=>{gms.forEach(g=>g.mk.remove());gms=[];Object.keys(G).forEach(k=>delete G[k]);
   [...pms,...xms].forEach(m=>{m.gin=false;m.mk.getElement().classList.remove("gin");if(m.st)(G[m.st.code]=G[m.st.code]||{...m.st,ms:[]}).ms.push(m)});
-  Object.entries(G).forEach(([code,g])=>{if(g.ms.length<2)return; // a state with one mark keeps it as it is
+  Object.entries(G).forEach(([code,g])=>{if(g.ms.length<2||code!=="MY-14")return; // only Kuala Lumpur becomes one bigger mark with a count; every other state shows each mark (Doris, 2026-12-15)
    const on=g.ms.filter(m=>kOn(m.k)),ss=on.filter(m=>m.k==="studio"),ns=ss.length,nx=on.length-ns,n=on.length||g.ms.length;
    const dot=ns>0||!on.length&&g.ms.some(m=>m.k==="studio");
    const el=document.createElement("button");el.type="button";
-   el.className=(dot?"gd pd":"gx")+" gg"+(dot&&ns&&ss.every(m=>m.ia)?" gi":"")+(on.length?"":" off");
+   el.className=(dot?"gd pd":"gx")+" gg gk"+(dot&&ns&&ss.every(m=>m.ia)?" gi":"")+(on.length?"":" off");
    el.innerHTML=`<span class="gn" aria-hidden="true">${n}</span>`;
    // the group sits on the real mark nearest the middle of its marks
    const cx=g.ms.reduce((a,m)=>a+m.at[0],0)/g.ms.length,cy=g.ms.reduce((a,m)=>a+m.at[1],0)/g.ms.length;
