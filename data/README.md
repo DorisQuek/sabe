@@ -88,3 +88,6 @@ Optional page parts: `draw` (drawings, `img/p/<id>/d01.jpg`…) with `drawT` (th
 ## Images
 
 `img/p/<id>/01.jpg`, `02.jpg`… for photos and `d01.jpg`… for drawings. JPEG, long side ~1500 px (drawings ~2000 px), ≤ ~600 KB. Clips up to ~30 s go in as `v01.mp4`, with a still `v01.jpg`. Ask Doris before adding any new photo or text.
+
+## Pedagogy (home page, below the map)
+`data/pedagogy.js` holds `PEDAGOGY`: the title, the credit line and three parts, each a list of `{slide, head, text}` captions shown beside the diagram. Edit the words there. `data/pedagogy-slides.js` holds the dean's diagrams traced from the deck "Reframing Architectural Education through University Social Responsibility" (slides 7–16 and 18): generated, do not edit by hand. Text is provisional; Doris will send the final words (2026-12-15).

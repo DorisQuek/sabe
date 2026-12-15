@@ -1,6 +1,7 @@
 /* Home map: vMap (outline SVG map) and glMap (zoomable MapLibre map). */
 function vMap(){
  view.innerHTML=$("#t-map").innerHTML;
+ window.vPedagogy&&vPedagogy($("#pedagogy"));
  const mv=$("#mv"),tip=$("#tip");
  const P=(lat,lon)=>[(lon-MAPD.L0)*MAPD.K*MAPD.S,(MAPD.A1-lat)*MAPD.S];
  const uses={};Object.values(INT).forEach(i=>i.studios.forEach(s=>(s.pins||[]).forEach(id=>{if(id&&SITES[id])(uses[id]=uses[id]||[]).push({i,s})})));

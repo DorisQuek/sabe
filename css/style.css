@@ -421,3 +421,33 @@ section.s{border-top:1px solid var(--ink);padding:clamp(40px,5vw,72px) 0 clamp(7
 .stw .th.blk b{font:400 13px/1.4 "Geist Mono",ui-monospace,monospace}
 .stw .wt{display:block;font-size:14px;line-height:1.45;margin-top:2px}
 @media(max-width:600px){.stw{grid-template-columns:1fr 1fr;gap:22px 10px}}
+/* Pedagogy below the home map (js/pedagogy.js): the dean's diagrams on black, as drawn */
+.pgw{background:#000;color:#e9e8e3;padding:clamp(64px,9vw,128px) var(--m) clamp(48px,6vw,96px)}
+.pghd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:clamp(32px,4vw,56px)}
+.pghd h2{margin:0;font-weight:500;letter-spacing:-.015em;font-size:clamp(28px,3vw,40px);line-height:1.08}
+.pghd .lab{margin:0;color:#8f8e88}
+.pgp{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(24px,3vw,48px);align-items:start;margin:0;padding:clamp(36px,5vw,64px) 0;border-top:1px solid #2c2c29}
+.pgl{grid-column:1/4;position:sticky;top:96px}
+.pgl .lab{margin:0;color:#8f8e88}
+.pgl h3{margin:6px 0 20px;font-weight:500;letter-spacing:-.015em;font-size:clamp(20px,1.8vw,26px);line-height:1.15}
+.pgcap{min-height:13em}
+.pgh{margin:0 0 6px;font-weight:500}
+.pgt{margin:0;color:#8f8e88}
+.pgs{display:flex;flex-wrap:wrap;gap:4px;margin:16px 0 0}
+.pgs button{font:inherit;color:#8f8e88;background:none;border:0;border-bottom:1px solid transparent;padding:2px 6px;cursor:pointer}
+.pgs button:hover{color:#e9e8e3}
+.pgs button[aria-current]{color:#e9e8e3;border-bottom-color:#e9e8e3}
+.pgs .pgr{margin-left:8px}
+.pgd{grid-column:4/13}
+.pgd svg{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;overflow:hidden}
+.pgsl{opacity:0;transition:opacity 0ms ease}.pgsl.on{opacity:1}
+.pgb{opacity:0;transition:opacity 1s ease}.pgb.on{opacity:1}
+.pgdown{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:max-content;z-index:5;padding:6px 0 5px;border:0;background:transparent;color:#8f8e88;font:400 12px/1 "Geist Mono",ui-monospace,monospace;cursor:pointer}
+.pgdown:hover{color:#e9e8e3}
+@media (prefers-reduced-motion:reduce){.pgsl,.pgb{transition:none!important}}
+@media(max-width:900px){.pgl,.pgd{grid-column:1/-1}.pgl{position:static}.pgcap{min-height:0}}
+@media(max-width:760px){
+ .pgl{display:contents}.pgl>*{grid-column:1/-1}.pgl>p:first-child{order:1}.pgl h3{order:2;margin:0}.pgd{order:3}.pgcap{order:4}.pgs{order:5;margin:0}
+ .pgp{row-gap:14px}.pgd{margin:0 calc(-1 * var(--m))}
+}
+@media(max-width:700px){.pgdown{left:auto;right:16px;transform:none;bottom:auto;top:calc(100svh - 164px)}}

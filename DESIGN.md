@@ -45,7 +45,7 @@ The site is calm and restrained (内敛), using the AA School front page as its 
   - A back link `.pjb`.
 - **Sections `vGroup`/`vPub`:** a side menu `.pmenu` with counts, then cards `.card` by year (an image slider, h3, date and place, a short text, and "Open project →").
 - **Sites `vSites`:** plain table `.reg.stack`.
-- **People `vPeople`** (menu, after Publication): `#people` is an A–Z list in three columns (`.stf`: name, then job title with the short count "Studio 4 · Project 3" at the right of the same mono grey line, a hairline above each); `#people-<id>` has the name as the title, job title and roles from the site as the lede, then a grid of square thumbnails (`.stw`, 200 px min, two across on phones): a project photo or the studio's first student image, or a black cover with the white slot label when a studio has none; date and section in mono grey, title below. On phones under 480 px the five menu items wrap to two right-aligned rows.
+- **People `vPeople`** (menu, after Publication): `#people` is an A–Z list in three columns (`.stf`: name, then job title with the short count "4 studios · 3 projects" at the right of the same mono grey line, a hairline above each); `#people-<id>` has the name as the title, job title and roles from the site as the lede, then a grid of square thumbnails (`.stw`, 200 px min, two across on phones): a project photo or the studio's first student image, or a black cover with the white slot label when a studio has none; date and section in mono grey, title below. On phones under 480 px the five menu items wrap to two right-aligned rows.
 
 ## Map style (MapLibre GL 4.7.1 + MapTiler vector tiles)
 - Sea `#121212`. Land is `#1b1b1a` for Malaysia and `#151514` for other countries. Coast lines are `#4a4a46` for Malaysia and `#262624` for others. Rivers and lakes from zoom 9 are `#121212`.
@@ -61,6 +61,12 @@ The site is calm and restrained (内敛), using the AA School front page as its 
   - Building outlines `outl`, a 1.2 px line, shown from zoom 14.
 - **Collaboration:** dotted lines to partner cities, shown from the opening. Each partner country has one name on its line (China, Taiwan, Vietnam, UK, Singapore, Thailand), where the line leaves the map or halfway along a line that ends on screen, never crossing another name, turned to the line's angle; hovering the name or the line brightens the line and the name turns to the city (Suzhou, Taoyuan, Ho Chi Minh City, London, Singapore, Songkhla). The names hide from zoom 9 (never in a close-up). A design studio held abroad (2509 AR Unit A with Van Lang University, Ho Chi Minh City) gets its own line from the school; its name opens the studio. A new studio town abroad needs its country in `ABROAD` in `js/map.js`.
 - **Motion:** smooth fly-ins of 1.6–1.8 s, a "dive" fade into a studio, and no motion when reduced motion is on.
+
+## Pedagogy (below the home map)
+- `#pedagogy` (`.pgw`, `vPedagogy` in `js/pedagogy.js`, called by `vMap`) follows the full-screen map; the map takes the wheel and the finger, so a quiet "Pedagogy ↓" (`.pgdown`, Geist Mono 12px grey) at the bottom centre of the map scrolls down (phones: right, above the zoom buttons).
+- On black `#000`, as the slides are: the title "Pedagogy" with the credit line "Pedagogical diagram by Asst. Prof Teoh Chee Keong" in `.lab` at the right, then three parts (`.pgp`): 01 Cultural circle (slides 7–11), 02 The Common (12–15), 03 Borderless Network (16, 18).
+- Each part: label column (number, title, caption head and text, slide numbers 1–5 and ↻) and the diagram (16:9) on the right; phones: title, diagram edge to edge, caption, numbers.
+- The diagrams are the dean's slides traced exactly, colours included, as SVG (`data/pedagogy-slides.js`, generated, never edited by hand). They play by themselves when in view, with each slide's own fade (slide 7 3 s, 8–11 0.75 s, 18 2 s, 12–16 a cut) and click builds in the deck's order (slides 8 and 9 build their rings one by one, 1 s fades). Reduced motion: each part shows its last slide complete, as a still. Calibri text uses Carlito (same widths) where Calibri is missing.
 
 ## Images
 - JPEG, long side ~1500 px (drawings ~2000 px), ≤ 600 KB, `loading="lazy"`. Folder: `img/p/<id>/01.jpg…` for photos and `d01.jpg…` for drawings.
