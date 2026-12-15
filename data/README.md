@@ -79,6 +79,8 @@ Add one line to `COMM` in `projects.js`, anywhere in the list; the pages sort by
 "page": {"lede": "One paragraph under the title.", "facts": [["When", "2026"], ["Where", "Place"], ["With", "Partners"]], "sec": [["About", ["Paragraph.", "Paragraph."]], ["Process", ["Paragraph."]]], "quote": ["A short quote.", "Who said it"], "gal": ["img/p/cl-new-project/01.jpg", "img/p/cl-new-project/02.jpg"]}
 ```
 
+A fact row can carry a third item `1`, `["Students", "names to confirm", 1]`, to show it in blue as still to confirm; the People page skips such rows. Credits use one `Lecturers` row (read by People as Project lecturer) and one `Students` row (full names only, never student IDs).
+
 Optional page parts: `draw` (drawings, `img/p/<id>/d01.jpg`…) with `drawT` (their heading), and `proc` (process steps).
 
 ## Staff (the People page)

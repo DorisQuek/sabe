@@ -44,7 +44,7 @@ function vProj(e){
  const P=e.page,c=CATS[e.cat];
  view.innerHTML=head(c.g==="studios"?[["Home","#home"],["Studios","#studios"],[String(e.y),"#studios-"+e.y]]:[["Home","#home"],[GROUPS[c.g]?.t||"Community","#"+c.g],[c.t,"#"+e.cat]],esc(e.t),esc(P.lede))+
  `<div class="wrap"><section class="s g pj"><div class="sl"><p class="no">${esc(e.date&&!/^\d{4}-\d\d$/.test(e.date)?e.date:fmtYM(e.ym))}</p><p class="tsub">${esc(e.place||"")}</p>
-  <dl>${P.facts.map(f=>`<dt>${esc(f[0])}</dt><dd>${f[1].includes("<span class=")?f[1]:esc(f[1])}</dd>`).join("")}</dl></div>
+  <dl>${P.facts.map(f=>`<dt>${esc(f[0])}</dt><dd>${f[2]?`<span class="tbc" title="To confirm">${esc(f[1])}</span>`:f[1].includes("<span class=")?f[1]:esc(f[1])}</dd>`).join("")}</dl></div>
   <div class="c">${P.gal[0]?`<figure class="pjh"><img src="${esc(P.gal[0])}" alt="${esc(e.t)}"></figure>`:""}
   ${P.proc?`<ol class="pjp" aria-label="Process">${P.proc.map((t,k)=>`<li><a href="#${esc(e.id)}" data-st="${k}"><i>${String(k+1).padStart(2,"0")}</i>${esc(t)}</a></li>`).join("")}</ol>`:""}
   ${P.sec.map(x=>`<h3 class="exh lab"${P.proc&&P.proc.findIndex(t=>x[0].includes(t))>=0?` id="st-${P.proc.findIndex(t=>x[0].includes(t))}"`:""}>${esc(x[0])}</h3>${x[1].map(t=>`<p class="ex">${esc(t)}</p>`).join("")}`).join("")}
@@ -189,7 +189,7 @@ function staffIndex(){
  const put=(n,w,did)=>{const p=P[stId(n)];if(!p)return;p.did.add(did);if(!p.works.some(x=>x.key===w.key))p.works.push(w)};
  Object.values(INT).forEach(i=>i.studios.forEach(s=>stSplit(s.lead||"").forEach(n=>put(n,{key:s.sid,studio:1,href:"#"+s.sid,lab:slotLab(s.id,i.p.id),t:s.title||s.name,when:MON[i.m].slice(0,3)+" "+i.y,ym:i.y+"-"+String(i.m).padStart(2,"0"),img:(s.work&&s.work[0]&&s.work[0].imgs[0])||""},"Studio lead"))));
  const pw=e=>({key:e.id,href:e.page?"#"+e.id:"#"+e.cat,t:e.t,when:fmtYM(e.ym),ym:e.ym,img:e.imgs&&e.imgs[0]||"",lab:CATS[e.cat].t});
- COMM.forEach(e=>(e.page&&e.page.facts||[]).forEach(f=>{const r=STROLE.find(([re])=>re.test(f[0]));if(r)stSplit(f[1]).forEach(n=>put(n,pw(e),r[1]))}));
+ COMM.forEach(e=>(e.page&&e.page.facts||[]).forEach(f=>{const r=!f[2]&&STROLE.find(([re])=>re.test(f[0]));if(r)stSplit(f[1]).forEach(n=>put(n,pw(e),r[1]))}));
  Object.values(P).forEach(p=>{const nm=stBare(p.name);COMM.forEach(e=>{if(!p.works.some(x=>x.key===e.id)&&JSON.stringify(e).includes(nm)){p.works.push(pw(e));p.did.add("Project team")}});p.works.sort((a,b)=>b.ym.localeCompare(a.ym))});
  return Object.values(P).filter(p=>p.works.length).sort((a,b)=>stBare(a.name).localeCompare(stBare(b.name)));
 }
