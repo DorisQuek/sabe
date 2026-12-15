@@ -195,7 +195,7 @@ function staffIndex(){
 }
 function vPeople(id){
  const all=staffIndex(),p=id&&all.find(x=>x.id===id);
- const count=p=>{const s=p.works.filter(w=>w.studio).length,j=p.works.length-s;return [s&&"Studio "+s,j&&"Project "+j].filter(Boolean).join(" · ")};
+ const count=p=>{const s=p.works.filter(w=>w.studio).length,j=p.works.length-s;return [s&&s+(s>1?" studios":" studio"),j&&j+(j>1?" projects":" project")].filter(Boolean).join(" · ")};
  if(!p){view.innerHTML=head([["Home","#home"],["People","#people"]],"People","Everyone at SABE who has led a studio or worked on a project, A to Z. Names and roles as the UCSI SABE staff directory gives them.")+
   `<div class="wrap"><ul class="stf">${all.map(p=>`<li><a href="#people-${p.id}"><b>${esc(p.name)}</b><span class="lab rl"><span>${esc(p.role)}</span><span>${count(p)}</span></span></a></li>`).join("")}</ul></div>`;return}
  view.innerHTML=head([["Home","#home"],["People","#people"],[stBare(p.name),"#people-"+p.id]],esc(p.name),`${esc(p.role)}<br><span class="sub">${esc([...p.did].join(" · "))}</span>`)+
