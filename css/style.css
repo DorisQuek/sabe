@@ -444,10 +444,14 @@ section.s{border-top:1px solid var(--ink);padding:clamp(40px,5vw,72px) 0 clamp(7
 .pgb{opacity:0;transition:opacity 1s ease}.pgb.on{opacity:1}
 .pgdown{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:max-content;z-index:5;padding:6px 0 5px;border:0;background:transparent;color:#8f8e88;font:400 12px/1 "Geist Mono",ui-monospace,monospace;cursor:pointer}
 .pgdown:hover{color:#e9e8e3}
+.pgdown{display:flex;flex-direction:column;align-items:center;gap:2px}
+.pgdown .chev{display:block;font-size:16px;line-height:1;transform:rotate(90deg) scaleY(1.4);animation:pgbob 2.4s ease-in-out infinite}
+@keyframes pgbob{0%,100%{translate:0 0}50%{translate:0 4px}}
+@media (prefers-reduced-motion:reduce){.pgdown .chev{animation:none}}
 @media (prefers-reduced-motion:reduce){.pgsl,.pgb{transition:none!important}}
 @media(max-width:900px){.pgl,.pgd{grid-column:1/-1}.pgl{position:static}.pgcap{min-height:0}}
 @media(max-width:760px){
  .pgl{display:contents}.pgl>*{grid-column:1/-1}.pgl>p:first-child{order:1}.pgl h3{order:2;margin:0}.pgd{order:3}.pgcap{order:4}.pgs{order:5;margin:0}
  .pgp{row-gap:14px}.pgd{margin:0 calc(-1 * var(--m))}
 }
-@media(max-width:700px){.pgdown{left:auto;right:16px;transform:none;bottom:auto;top:calc(100svh - 164px)}}
+@media(max-width:700px){.pgdown{left:auto;right:16px;transform:none;bottom:auto;top:calc(100svh - 178px)}}

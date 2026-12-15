@@ -52,7 +52,7 @@
   // the map fills the screen and takes the wheel, so a quiet link leads down
   const mv=document.getElementById("mv");
   if(mv&&!mv.querySelector(".pgdown")){
-   const a=document.createElement("button");a.type="button";a.className="pgdown";a.textContent=P.title+" ↓";
+   const a=document.createElement("button");a.type="button";a.className="pgdown";a.innerHTML=e(P.title)+'<span class="chev" aria-hidden="true">&gt;</span>';a.setAttribute("aria-label","Scroll down to "+P.title);
    ["mousedown","click","dblclick","wheel"].forEach(ev=>a.addEventListener(ev,x=>x.stopPropagation()));
    a.addEventListener("click",()=>root.scrollIntoView({behavior:RM?"auto":"smooth"}));
    mv.appendChild(a);
