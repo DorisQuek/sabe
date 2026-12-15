@@ -278,8 +278,9 @@ async function glMap(mv,ids,uses){
   el.setAttribute("aria-label",SITES[id].n+". Click to zoom in to the site.")});
  // ---- Overview: one dot per project, spread apart where projects share a town; zoomed in: one dot per real site ----
  const proj={};ids.forEach(id=>uses[id].forEach(u=>{(proj[u.s.sid]=proj[u.s.sid]||{u,pins:[]}).pins.push(id)}));
- const pms=Object.entries(proj).map(([sid,P])=>{const el=document.createElement("button");el.type="button";el.className="gd pd"+(IA(P.u.i.p.id)?" gi":"");
-  const at=[P.pins.reduce((a,id)=>a+ll(id)[0],0)/P.pins.length,P.pins.reduce((a,id)=>a+ll(id)[1],0)/P.pins.length],id0=P.pins[0];
+ // a studio with sites in two places shows a mark at each place, never one in the middle (Doris, 2026-12-15)
+ const pms=Object.entries(proj).flatMap(([sid,P])=>P.pins.map(id0=>[sid,P,id0])).map(([sid,P,id0])=>{const el=document.createElement("button");el.type="button";el.className="gd pd"+(IA(P.u.i.p.id)?" gi":"");
+  const at=ll(id0);
   let t=0;
   el.addEventListener("mouseenter",()=>{if(focus)return;const u=P.u,tip=$("#tip");
    tip.innerHTML=`<div><b>${esc(u.s.title||u.s.name)}</b><i>${esc(slab(u))}</i><span>${P.pins.map(x=>esc(PINLOC[x]||SITES[x].n)).join(" · ")}</span></div>`;
@@ -289,7 +290,7 @@ async function glMap(mv,ids,uses){
   el.addEventListener("dblclick",e=>{e.stopPropagation();e.preventDefault();clearTimeout(t);focusSite(id0)});
   const mk=new maplibregl.Marker({element:el}).setLngLat(at).addTo(map);
   el.setAttribute("aria-label",`${P.u.s.title||P.u.s.name}, ${label(P.u.i)}. Click to zoom in to the state.`);
-  return {mk,at,k:"studio",ia:IA(P.u.i.p.id),pins:P.pins}});
+  return {mk,at,k:"studio",sid,ia:IA(P.u.i.p.id),pins:[id0]}});
  // keep marks (dots and ×) at least SP px apart on screen: marks on the same spot start on a small ring, then
  // overlapping ones are pushed apart a few times. Each mark's offset is applied to its marker (and its city label).
  const SP=14;
@@ -410,7 +411,7 @@ async function glMap(mv,ids,uses){
  const regroup=()=>{gms.forEach(g=>g.mk.remove());gms=[];Object.keys(G).forEach(k=>delete G[k]);
   [...pms,...xms].forEach(m=>{m.gin=false;m.mk.getElement().classList.remove("gin");if(m.st)(G[m.st.code]=G[m.st.code]||{...m.st,ms:[]}).ms.push(m)});
   Object.entries(G).forEach(([code,g])=>{if(g.ms.length<2||code!=="MY-14")return; // only Kuala Lumpur becomes one bigger mark with a count; every other state shows each mark (Doris, 2026-12-15)
-   const on=g.ms.filter(m=>kOn(m.k)),ss=on.filter(m=>m.k==="studio"),ns=ss.length,nx=on.length-ns,n=on.length||g.ms.length;
+   const on=g.ms.filter(m=>kOn(m.k)),ss=on.filter(m=>m.k==="studio"),ns=new Set(ss.map(m=>m.sid)).size,nx=on.filter(m=>m.k!=="studio").length,n=ns+nx||g.ms.length;
    const dot=ns>0||!on.length&&g.ms.some(m=>m.k==="studio");
    const el=document.createElement("button");el.type="button";
    el.className=(dot?"gd pd":"gx")+" gg gk"+(dot&&ns&&ss.every(m=>m.ia)?" gi":"")+(on.length?"":" off");
@@ -418,7 +419,7 @@ async function glMap(mv,ids,uses){
    // the group sits on the real mark nearest the middle of its marks
    const cx=g.ms.reduce((a,m)=>a+m.at[0],0)/g.ms.length,cy=g.ms.reduce((a,m)=>a+m.at[1],0)/g.ms.length;
    const at=g.ms.map(m=>m.at).sort((a,c)=>Math.hypot(a[0]-cx,a[1]-cy)-Math.hypot(c[0]-cx,c[1]-cy))[0];
-   const what=[ns||!on.length?nOf(ns||g.ms.filter(m=>m.k==="studio").length,"studio"):"",nx?nOf(nx,"project"):""].filter(x=>x&&!/^0 /.test(x)).join(" · ");
+   const what=[ns||!on.length?nOf(ns||new Set(g.ms.filter(m=>m.k==="studio").map(m=>m.sid)).size,"studio"):"",nx?nOf(nx,"project"):""].filter(x=>x&&!/^0 /.test(x)).join(" · ");
    el.addEventListener("mouseenter",()=>{if(focus)return;const tip=$("#tip");tip.innerHTML=`<div><b>${esc(g.name)}</b><i>${esc(what)}</i><span>Click to see them all</span></div>`;tip.classList.add("on");placeTip(el)});
    el.addEventListener("mouseleave",hide);el.addEventListener("focus",()=>el.dispatchEvent(new Event("mouseenter")));el.addEventListener("blur",hide);
    el.addEventListener("click",e=>{e.stopPropagation();goGroup(code)});el.addEventListener("dblclick",e=>{e.stopPropagation();e.preventDefault()});
