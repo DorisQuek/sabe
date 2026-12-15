@@ -81,6 +81,10 @@ Add one line to `COMM` in `projects.js`, anywhere in the list; the pages sort by
 
 Optional page parts: `draw` (drawings, `img/p/<id>/d01.jpg`…) with `drawT` (their heading), and `proc` (process steps).
 
+## Staff (the People page)
+
+`data/staff.js` holds `STAFF`: every SABE staff member as the UCSI SABE staff directory prints them, `{id, name, role}` (name with titles, job title; no emails, phones or photos). The People page lists each one who is named in the data, with a grid of their studios and projects, found by name in studio `lead`, in project-page `facts` rows Lecturer(s), Tutor(s) and Design team, and anywhere else in a project entry. Nothing else needs adding: write the name in the directory form and the studio or project appears on that person's page. A new staff member needs one line in `STAFF`; someone not in the directory is not listed (Doris, 2026-12-15).
+
 ## Images
 
 `img/p/<id>/01.jpg`, `02.jpg`… for photos and `d01.jpg`… for drawings. JPEG, long side ~1500 px (drawings ~2000 px), ≤ ~600 KB. Clips up to ~30 s go in as `v01.mp4`, with a still `v01.jpg`. Ask Doris before adding any new photo or text.

@@ -15,7 +15,7 @@ function route(){
  else if(/^studios-\d{4}$/.test(h)){vPicker(null,+h.slice(8));where="studios"}
  else if(CATS[h]){vGroup(CATS[h].g,h);where=CATS[h].g}
  else if(h==="sites"||h.startsWith("site-")){vSites();where="sites";if(h!=="sites")focus=h}
- else if(h==="people"){vPeople();where="people"}
+ else if(h==="people"||h.startsWith("people-")){vPeople(h==="people"?null:h.slice(7));where="people"}
  else if(COMM.some(e=>e.id===h&&e.page)){const e=COMM.find(e=>e.id===h);vProj(e);where=CATS[e.cat].g}
  else if(h.startsWith("cl-")&&COMM.some(e=>e.id===h)){const e=COMM.find(e=>e.id===h);vGroup(CATS[e.cat].g,e.cat);where=CATS[e.cat].g;focus="c-"+h}
  else{vMap()}

@@ -44,6 +44,8 @@ body{position:relative;min-height:100svh}
 @media(max-width:760px){.tsub{left:auto;right:-10px;min-width:190px}.tdd:first-child .tsub{left:-14px;right:auto}}
 body.home{--bg:#121212;--ink:#e9e8e3;--mute:#8f8e88;--rule:#2c2c29;--hl:#1e1e1c;background:#121212;color:#e9e8e3}
 @media(max-width:760px){.logo span{display:none}.tnav{font-size:13px;gap:12px}}
+/* five menu items: on narrow phones they wrap to a second row, right-aligned, clear of the logo (S10 b) */
+@media(max-width:480px){.tnav{max-width:calc(100% - 2*var(--m) - 64px);flex-wrap:wrap;justify-content:flex-end;row-gap:2px;min-height:0;padding-top:6px}.tnav>a,.tnav>.tdd>a{display:inline-block;padding:4px 0}}
 
 footer{border-top:1px solid var(--rule);padding:36px 0 72px;color:var(--mute);font-size:13px;margin-top:40px}
 footer p{margin:0 0 8px;max-width:92ch}
@@ -401,3 +403,20 @@ section.s{border-top:1px solid var(--ink);padding:clamp(40px,5vw,72px) 0 clamp(7
 .stop{font-size:13.5px;color:var(--mute);text-decoration:none;display:grid;grid-template-columns:6.2em minmax(0,1fr)}
 .stop:hover{color:var(--ink)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+/* People (S10 b): the A–Z list and a person's grid */
+.stf{list-style:none;margin:0;padding:0;columns:3 260px;column-gap:28px}
+.stf li{break-inside:avoid;border-top:1px solid var(--rule)}
+.stf a{display:block;padding:10px 0 12px;text-decoration:none}
+.stf a:hover b{text-decoration:underline}
+.stf b{display:block;font-weight:400;font-size:15px;line-height:1.4}
+.stf .lab{display:block}
+.vh .lede .sub{color:var(--mute)}
+.stw{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px 14px}
+.stw a{display:block;text-decoration:none}
+.stw .th{display:block;aspect-ratio:1;overflow:hidden;background:var(--hl);margin-bottom:8px}
+.stw .th img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .25s}
+.stw a:hover .th img{opacity:.85}
+.stw .th.blk{background:var(--ink);color:var(--bg);padding:14px}
+.stw .th.blk b{font:400 13px/1.4 "Geist Mono",ui-monospace,monospace}
+.stw .wt{display:block;font-size:14px;line-height:1.45;margin-top:2px}
+@media(max-width:600px){.stw{grid-template-columns:1fr 1fr;gap:22px 10px}}
