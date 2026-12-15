@@ -102,7 +102,7 @@ img/         pictures and short clips: Content (C) chats
   - `programmes.js`: `PROG`, `YEARS`, `MON`, `PSHORT`, `GROUPS`, `CATS`, and an empty `CONTENT`.
   - `studios/2509-ar.js`, `studios/2603-ar.js`: one file per intake. Each adds itself to `CONTENT`. A new intake also needs its script line in `index.html`.
   - `sites.js`: `SITES`, `PIN0`, `PINLOC`, `TOWNS`.
-  - `projects.js`: `COMM`, one entry per line (97 entries).
+  - `projects.js`: `COMM`, one entry per line (98 entries).
   - `instagram.js`: `IGS`. `map-outline.js`: `MAPD`, the old SVG map.
 - Images live in `img/p/<id>/` (projects), `img/` (`ig-*`), `img/books`, `img/colllab` and `img/old`. `img/community` and `_drafts/` are local only and unused.
 - Duplicates (waiting for Doris, listed by S1):
