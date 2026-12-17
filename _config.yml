@@ -1,0 +1,8 @@
+# GitHub Pages settings. The site itself is plain HTML, CSS and JavaScript (no Jekyll pages).
+# These notes are for the people and chats who edit the site, not for visitors: keep them off the published site.
+# They stay in the repository. (Files and folders starting with "." or "_" are skipped by GitHub Pages anyway.)
+exclude:
+  - CLAUDE.md
+  - DESIGN.md
+  - README.md
+  - data/README.md
