@@ -21,7 +21,7 @@ The argument is the chat's name: `S1`, `C.AR (25-26)`, `C.IA Older b`, `D1`, `P`
    - Content chats need S1 done. "Older" chats also need S2. Design chats need S4 done.
    - If a step it needs isn't done, say so and stop.
 4. **Check the files.**
-   - In `/Users/dorisquek/Documents/GitHub/sabe`, use the branch named in Status (normally `content/2509`). Pull it, and make sure `git status` shows nothing unexpected.
+   - In the local copy of the repo (the folder `sabe`), use the branch named in Status (normally `content/2509`). Pull it, and make sure `git status` shows nothing unexpected.
    - If the chat needs the SSD (`/Volumes/DQ Archive`), check it is connected.
 5. **Say where you start**, in two lines: the task, then the first thing you'll do. Then begin.
 
