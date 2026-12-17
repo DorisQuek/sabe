@@ -289,7 +289,7 @@ async function glMap(mv,ids,uses){
   el.addEventListener("click",e=>{e.stopPropagation();clearTimeout(t);t=setTimeout(()=>focusSite(id0),250)});
   el.addEventListener("dblclick",e=>{e.stopPropagation();e.preventDefault();clearTimeout(t);focusSite(id0)});
   const mk=new maplibregl.Marker({element:el}).setLngLat(at).addTo(map);
-  el.setAttribute("aria-label",`${P.u.s.title||P.u.s.name}, ${label(P.u.i)}. Click to zoom in to the state.`);
+  el.setAttribute("aria-label",`${P.u.s.title||P.u.s.name}, ${label(P.u.i)}. Click to zoom in to the site.`);
   return {mk,at,k:"studio",sid,ia:IA(P.u.i.p.id),pins:[id0]}});
  // keep marks (dots and ×) at least SP px apart on screen: marks on the same spot start on a small ring, then
  // overlapping ones are pushed apart a few times. Each mark's offset is applied to its marker (and its city label).
@@ -423,7 +423,7 @@ async function glMap(mv,ids,uses){
    el.addEventListener("mouseenter",()=>{if(focus)return;const tip=$("#tip");tip.innerHTML=`<div><b>${esc(g.name)}</b><i>${esc(what)}</i><span>Click to see them all</span></div>`;tip.classList.add("on");placeTip(el)});
    el.addEventListener("mouseleave",hide);el.addEventListener("focus",()=>el.dispatchEvent(new Event("mouseenter")));el.addEventListener("blur",hide);
    el.addEventListener("click",e=>{e.stopPropagation();goGroup(code)});el.addEventListener("dblclick",e=>{e.stopPropagation();e.preventDefault()});
-   const mk=new maplibregl.Marker({element:el}).setLngLat(at).addTo(map);el.setAttribute("aria-label",`${g.name}: ${what}. Click to zoom in to the state.`);
+   const mk=new maplibregl.Marker({element:el}).setLngLat(at).addTo(map);el.setAttribute("aria-label",`${g.name}: ${what}. Click to zoom in to ${g.name}.`);
    g.ms.forEach(m=>{m.gin=true;m.mk.getElement().classList.add("gin")});gms.push({mk,at,code,gr:1})})};
  // a state group: zoom to fit the state (its outline shows faintly) with all its marks
  const goGroup=code=>{const g=G[code];if(!g)return;hide();clearFocus();back=null;if(sel)fs(sel,{sel:false});sel=code;selZ=0;if(g.my)fs(code,{sel:true});moved=true;
