@@ -1,6 +1,6 @@
 # SABE website (UCSI School of Architecture and Built Environment)
 
-Repo: `/Users/dorisquek/Documents/GitHub/sabe`. Working branch `content/2509`. The live site is `main`, served by GitHub Pages at `<owner>.github.io/sabe`. It sits under Doris's account for now and will move to a SABE organisation later. Look and layout are in `DESIGN.md`.
+Repo: `sabe-ucsi/sabe-ucsi.github.io` on GitHub (moved from Doris's account to the SABE organisation `sabe-ucsi` in S6, 2026-12-17), checked out locally at `/Users/dorisquek/Documents/GitHub/sabe`. Working branch `content/2509`. The live site is `main`, served by GitHub Pages at https://sabe-ucsi.github.io/. Look and layout are in `DESIGN.md`.
 
 ## Rules
 - Never delete files. Never force-push. New file names start with YYMMDD.
@@ -67,7 +67,7 @@ img/         pictures and short clips: Content (C) chats
 - Reuse the s·a·b·e logo (the `MARK` paths).
 - Semesters before September 2025 ran in January and July (01, 07), so codes such as 2501 and 2407 are real semesters. S2 must teach the site that calendar for older years. (C.IA (25-26), 2026-12-11)
 - Degree IA 2025–26 studios are led by Lim Ker Chwing and Doris Quek. Living Systems (2603-ia) measures the shophouse at Pinggiran Minang 1, Taman Minang, Cheras. (C.IA (25-26), 2026-12-11)
-- Built under Doris's account for now, to be transferred to a SABE organisation later.
+- Built under Doris's account, moved to the SABE organisation `sabe-ucsi` as `sabe-ucsi.github.io` on 2026-12-17 (Doris said yes, S6).
 - C.AR (25-26) files nothing from the SSD for now: leave the February 2025 Design Studio 3 (Reel Life Archival, Kuala Sepetang charcoal factory) and the other Architecture gaps until Doris says otherwise. (C.AR (25-26), 2026-12-11)
 - C.MA (25-26) filed nothing at first: Doris chose to leave Master of Architecture 2025–26 until she says where the briefs are. (C.MA (25-26), 2026-12-11)
 - M.Arch 2025–26 comes from SharePoint E-Filing (SABE-1C-PGRAT › 02. E-Filing › 2025-09 and 2026-03 › Design), downloaded file by file through Doris's signed-in Chrome. Briefs (PB) and student work (SW) only; marking sheets, forms, RA and OBEM files are not used. Student work shows all students with usable images, not two per studio (Doris, 2026-12-14). Leads not named in the briefs show Chia Lin Lin, who files the courses, in blue (`leadTbc:1`). (C.MA (25-26) b, 2026-12-14)

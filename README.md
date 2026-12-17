@@ -7,7 +7,7 @@ The website of the School of Architecture and Built Environment (SABE), UCSI Uni
 - **People:** the staff named in the work, each with a page of their studios and projects.
 - **The home page** is a map of the places the studios and projects worked in, with the school's pedagogy diagram below it.
 
-Address: https://sabe-ucsi.github.io/ (after the move to the `sabe-ucsi` organisation on GitHub).
+Address: https://sabe-ucsi.github.io/. The code is in the GitHub repository `sabe-ucsi/sabe-ucsi.github.io`.
 
 The site is plain HTML, CSS and JavaScript. There is nothing to install or build: the files in this folder are the website.
 
